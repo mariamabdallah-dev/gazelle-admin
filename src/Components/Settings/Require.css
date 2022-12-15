@@ -1,0 +1,10 @@
+.required1 {
+    border-color: red;
+    box-shadow: red !important;
+    outline: red;
+  }
+  .required:focus {
+    border-color: red;
+    box-shadow: 0px 0px 0px red !important;
+    outline: red;
+  }

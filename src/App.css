@@ -1,0 +1,119 @@
+input:focus{
+  outline: none!important;
+  outline-width: 0;
+  box-shadow: none!important;
+}
+.text-right{
+  text-align: right;
+}
+.ml-3{
+  margin-left:0.3em
+}
+.ml-5{
+  margin-left:0.5em
+}
+.mr-5{
+  margin-right:0.5em
+}
+.mt-5{
+  margin-top:0.5em;
+}
+.required{
+  color:red;
+}
+
+
+/***********************************/
+/*********** Header ****************/
+/***********************************/
+.logo{
+  max-width: 80px;
+}
+
+
+
+/**********************************/
+/*********** Products *************/
+/**********************************/
+.productCard {
+  padding: 0!important;
+}
+.productCard .item{
+  padding:15px;
+}
+.productSideBar{
+  padding:0;
+  list-style: none;
+  background: #fafafa;
+  margin:0;
+}
+.productSideBar button{
+  width:100%;
+  background: transparent;
+  border:0;
+  text-align: left;
+  padding: 8px 15px;
+}
+
+.subCat{
+  margin-left:15px;
+}
+.productCategories .card-body .card-items{
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.productBrands{
+  height: 250px;
+  overflow-y: auto;
+}
+.productBrands label{
+  margin-left:0.3em;
+}
+/***********************************/
+/************* Dropzone ************/
+/***********************************/
+.dropzone{
+  flex: 1;
+display: flex;
+flex-direction: column;
+align-items: center;
+border-radius: 2px;
+    border: 2px dashed #ccc;
+    padding: 8px;
+    background-color: #fafafa;
+color: #bdbdbd;
+}
+.dropzone:hover{
+  cursor: pointer;
+}
+
+
+/**********************************/
+/************** Table *************/
+/**********************************/
+.rdt_ExpanderRow{
+  margin-left:25px;
+  max-width:calc(100% - 25px);
+}
+.rdt_ExpanderRow .iEmSDR  button:first-child{
+  display: none;
+}
+
+
+
+
+.float-right{
+  float: right;
+}
+
+.required1 {
+  border-color: red;
+  box-shadow: red !important;
+  outline: red;
+}
+.required:focus {
+  border-color: red;
+  box-shadow: 0px 0px 0px red !important;
+  outline: red;
+}
