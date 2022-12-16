@@ -818,6 +818,7 @@ const ProductVariation = (props) => {
       }
     });
 
+
     props.setVariations(array);
   };
 

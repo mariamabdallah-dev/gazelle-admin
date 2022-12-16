@@ -51,14 +51,14 @@ function VariationGallery(props) {
     } else {
       // updatedList=updatedList.filter((item) => item.MediaId != id)
       for (var i = 0; i < updatedList.length; i++) {
-        if (updatedList[i].MediaId == id) {
+        if (updatedList[i].MediaId == id && updatedList[i].index==props.index) {
           updatedList.splice(i, 1);
         }
       }
     }
+
     props.setAllMedia(updatedList);
   }
-
   const handleDrop = async (files) => {
     debugger;
     var count = 0;
@@ -141,8 +141,15 @@ function VariationGallery(props) {
       }
     }
     if (updatedList.length > 5) {
-      toast.error("Please choose 5 pictures only");
-    } else {
+  
+      toast.error("Please choose 5 images only");
+
+    }else if(updatedList.length<2){
+      toast.error("Please choose at least 2 images");
+
+    }
+    
+    else {
       for (var j = 0; j < array.length; j++) {
         if (array[j].index == props.index) {
           for (var i = 0; i < 5; i++) {
@@ -156,7 +163,6 @@ function VariationGallery(props) {
           }
         }
       }
-
       props.setVariations(array);
       setShow(false);
     }
@@ -164,9 +170,9 @@ function VariationGallery(props) {
   const handleSearch = (event) => {
     let value = event.target.value.toLowerCase();
     let result = [];
-    result = Media.filter((data) => {
-      return data.ImageTitle.search(value) != -1;
-    });
+result = Media.filter((child) =>
+        child.ImageTitle.toLowerCase().includes(value)
+      );
     setFilteredData(result);
   };
 
@@ -207,7 +213,7 @@ function VariationGallery(props) {
         <BiImage />{" "}
       </Button>
 
-      <Modal show={show}  onHide={() => setShow(false)}>
+      <Modal show={show}  onHide={() => {handleChoose()}}>
         <Modal.Header closeButton>
           <Modal.Title>Add images to variation gallery</Modal.Title>
         </Modal.Header>
