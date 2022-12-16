@@ -21,7 +21,7 @@ const ManageWidget = () => {
   const [unassignedAttributeValues, setUnassignedAttributeValues] = useState([]);
   const [filteredUnassignedAttributeValues, setFilteredUnassignedAttributeValues] = useState([]);
   const [isOpenUnAssignedAttributeValues, setisOpenUnAssignedAttributeValues] = useState(false)
-
+  const[url,setUrl]=useState("")
 
 
   const unassignedAttributeValuesColumns = [
@@ -205,7 +205,8 @@ const ManageWidget = () => {
             },
             body: JSON.stringify({
               Title: name,
-              IsPublished: false
+              IsPublished: false,
+              Url:url
             }),
           });
           let result = await response.json();
@@ -255,6 +256,7 @@ const ManageWidget = () => {
           },
           body: JSON.stringify({
             Title: name,
+            Url:url
 
           })
         }).then(response => {
@@ -300,7 +302,8 @@ const ManageWidget = () => {
     const response = await fetch(URL);
     if (!response.ok) throw Error("Did Not Receive expected data");
     const listItems = await response.json();
-    setName(listItems.Title)
+    setName(listItems.Title);
+    setUrl(listItems.Url)
     setAllCategories(listItems.Categories)
   }
   async function GetCategories() {
@@ -361,11 +364,15 @@ const ManageWidget = () => {
                   </div>
                 </div>
                 <div className="row">
-                  <div className="col-lg-4">
+                  <div className="col-lg-12">
                     <div className="row">
-                      <div className="col-lg-12">
+                      <div className="col-lg-6">
                         <label className="mb-2">Widget Title <span className="required">*</span></label>
-                        <input className="form-control" id="name" onChange={(e) => setName(e.target.value)} value={name !== '' ? name : ""} />
+                        <input className="form-control" id="name" onChange={(e) => setName(e.target.value)} value={name} placeholder="Widget Title"/>
+                      </div>
+                      <div className="col-lg-6">
+                        <label className="mb-2">Widget Url <span className="required">*</span></label>
+                        <input className="form-control" id="url" onChange={(e) => setUrl(e.target.value)} value={url} placeholder="Widget Url" />
                       </div>
                       <div className="col-lg-12 mt-3">
                         <label className="mb-2">Categories</label>
