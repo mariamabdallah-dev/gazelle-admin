@@ -24,23 +24,27 @@ const ProductVariation = (props) => {
         element[name] = value;
 
         if (value == 0 || value === "") {
-          var element = document.getElementById(name + i);
-          element.classList.add("is-invalid");
-          element.focus();
-        } else {
-          var element = document.getElementById(name + i);
-          element.classList.remove("is-invalid");
-        }
+          // var element = document.getElementById(name + i);
+          // element.classList.add("is-invalid");
+          // element.focus();
+          toast.error("Quantity is required");
+        } 
+        // else {
+        //   var element = document.getElementById(name + i);
+        //   element.classList.remove("is-invalid");
+        // }
       } else if (name == "RegularPrice") {
         element[name] = value;
         if (value == 0 || value === "") {
-          var element = document.getElementById(name + i);
-          element.classList.add("is-invalid");
-          element.focus();
-        } else {
-          var element = document.getElementById(name + i);
-          element.classList.remove("is-invalid");
+          toast.error("Regular Price is required");
+          // var element = document.getElementById(name + i);
+          // element.classList.add("is-invalid");
+          // element.focus();
         }
+        //  else {
+        //   var element = document.getElementById(name + i);
+        //   element.classList.remove("is-invalid");
+        // }
       } else {
         element[name] = value;
       }
@@ -74,9 +78,10 @@ const ProductVariation = (props) => {
     if (props.variations.length > 0) {
       props.variations.forEach((item) => {
         if (item.RegularPrice == 0 || item.RegularPrice == "") {
-          var element = document.getElementById("RegularPrice" + counter);
-          element.classList.add("is-invalid");
-          element.focus();
+          toast.error("Regular Price is required")
+          // var element = document.getElementById("RegularPrice" + counter);
+          // element.classList.add("is-invalid");
+          // element.focus();
           price = true;
         }
         counter++;
@@ -92,9 +97,10 @@ const ProductVariation = (props) => {
     if (props.variations.length > 0) {
       props.variations.forEach((item) => {
         if (item.Quantity == 0 || item.Quantity == "") {
-          var element = document.getElementById("Quantity" + counter);
-          element.classList.add("is-invalid");
-          element.focus();
+          toast.error("Quantity is required")
+          // var element = document.getElementById("Quantity" + counter);
+          // element.classList.add("is-invalid");
+          // element.focus();
           quantity = true;
         }
         counter++;
@@ -589,23 +595,27 @@ const ProductVariation = (props) => {
     array.forEach((element, i) => {
       if (i == variationIndex && name == "Quantity") {
         if (value == 0 || value === "") {
-          var element = document.getElementById(name + i);
-          element.classList.add("is-invalid");
-          element.focus();
-        } else {
-          var element = document.getElementById(name + i);
-          element.classList.remove("is-invalid");
+          // var element = document.getElementById(name + i);
+          // element.classList.add("is-invalid");
+          // element.focus();
+          toast.error("Quantity is required")
         }
+        //  else {
+        //   var element = document.getElementById(name + i);
+        //   element.classList.remove("is-invalid");
+        // }
       }
       if (i == variationIndex && name == "RegularPrice") {
         if (value == 0 || value === "") {
-          var element = document.getElementById(name + i);
-          element.classList.add("is-invalid");
-          element.focus();
-        } else {
-          var element = document.getElementById(name + i);
-          element.classList.remove("is-invalid");
+          // var element = document.getElementById(name + i);
+          // element.classList.add("is-invalid");
+          // element.focus();
+          toast.error("Regular Price is required")
         }
+        //  else {
+        //   var element = document.getElementById(name + i);
+        //   element.classList.remove("is-invalid");
+        // }
       }
     });
 
@@ -720,17 +730,19 @@ const ProductVariation = (props) => {
     for (var i = 0; i < array.length; i++) {
       if (array[i].index === index) {
         if (AttributeValueId == 0) {
-          var element = document.getElementById(
-            "Variation" + ind + "Value" + index
-          );
-          element.classList.add("is-invalid");
-          element.focus();
-        } else {
-          var element = document.getElementById(
-            "Variation" + ind + "Value" + index
-          );
-          element.classList.remove("is-invalid");
-        }
+          toast.error("Please choose all Attributes");
+          // var element = document.getElementById(
+          //   "Variation" + ind + "Value" + index
+          // );
+          // element.classList.add("is-invalid");
+          // element.focus();
+        } 
+        // else {
+        //   var element = document.getElementById(
+        //     "Variation" + ind + "Value" + index
+        //   );
+        //   element.classList.remove("is-invalid");
+        // }
 
         if (array[i].ProductVariationAttributes.length == 0) {
           array[i].ProductVariationAttributes.push(attribute);

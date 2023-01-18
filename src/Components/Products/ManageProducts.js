@@ -320,16 +320,16 @@ function ManageProducts() {
       return false;
     }
     if (piece == 0 || isNaN(piece)) {
-      var element = document.getElementById("piece");
-      element.classList.add("is-invalid");
-      element.focus();
+      // var element = document.getElementById("piece");
+      // element.classList.add("is-invalid");
+      // element.focus();
       toast.error("Number of pieces is required");
       return false;
     }
     if (piece < 0) {
-      var element = document.getElementById("piece");
-      element.classList.add("is-invalid");
-      element.focus();
+      // var element = document.getElementById("piece");
+      // element.classList.add("is-invalid");
+      // element.focus();
       toast.error("Number of pieces cannot be a negative value");
       return false;
     }
