@@ -6,8 +6,7 @@ import Col from "react-bootstrap/Col";
 import Card from "react-bootstrap/Col";
 import DataTable from "react-data-table-component";
 import { Variables } from "../../Variations/Variations";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import { BiEdit, BiShowAlt, BiHide, BiTrash } from 'react-icons/bi';
 import { AiOutlineCheck, AiOutlineClose, AiOutlineRight } from 'react-icons/ai';
 import ReactTooltip from "react-tooltip";
@@ -363,13 +362,6 @@ const ListAttributes = () => {
           </div>
         </div>
       </div>
-      <ToastContainer
-        position="top-right"
-        autoClose={5000}
-        hideProgressBar={true}
-        newestOnTop={false}
-        closeOnClick
-      />
     </div>
   );
 };

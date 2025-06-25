@@ -5,8 +5,7 @@ import { Accordion } from "react-bootstrap";
 import PagesMediaModal from "./PagesMediaModal";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Variables } from "../../Variations/Variations";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import Util from "../../Classes/Util";
 import { AiOutlineRight } from 'react-icons/ai'
 
@@ -294,13 +293,7 @@ const ManagePages = () => {
             </div>
           </div>
         </div>
-        <ToastContainer
-          position="top-right"
-          autoClose={5000}
-          hideProgressBar={true}
-          newestOnTop={false}
-          closeOnClick
-        />
+       
       </div>
     </div>
   );

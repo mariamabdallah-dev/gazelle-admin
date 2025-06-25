@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import DataTable from "react-data-table-component";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import Util from "../../Classes/Util";
 import { Variables } from "../../Variations/Variations";
 import { Link, useNavigate } from "react-router-dom";
@@ -240,17 +239,7 @@ function AuditOrderLogs() {
             </div>
           </div>
         </div>
-        <ToastContainer
-          position="top-right"
-          autoClose={5000}
-          hideProgressBar={false}
-          newestOnTop={true}
-          closeOnClick
-          rtl={false}
-          pauseOnFocusLoss
-          draggable
-          pauseOnHover
-        />
+       
       </div>
     </div>
   );

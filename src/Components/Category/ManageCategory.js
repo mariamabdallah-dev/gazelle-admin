@@ -1,8 +1,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { Link, NavLink, useNavigate, useParams } from "react-router-dom";
 import { Variables } from "../../Variations/Variations";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import { Modal } from "react-bootstrap";
@@ -1210,13 +1209,6 @@ const ManageCategory = () => {
 
           </div>
 
-          <ToastContainer
-            position="top-right"
-            autoClose={5000}
-            hideProgressBar={true}
-            newestOnTop={false}
-            closeOnClick
-          />
         </div>
       </div >
       );

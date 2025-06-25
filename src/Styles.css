@@ -1067,3 +1067,9 @@ input::-webkit-inner-spin-button {
 input[type=number] {
   -moz-appearance: textfield;
 }
+.active>.page-link, .page-link.active{
+  color: white !important;
+}
+.page-link{
+  color: #da0035 !important;
+}

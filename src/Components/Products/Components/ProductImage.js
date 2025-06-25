@@ -1,34 +1,34 @@
 import React from "react";
-import { useEffect, useState,useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Button, Modal, Tabs, Tab } from "react-bootstrap";
 import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import { Variables } from "../../../Variations/Variations";
-import { PaginatedList } from "react-paginated-list";
+import ReactPaginate from "react-paginate";
 import Dropzone from "react-dropzone";
 
 function ProductImage(props) {
   const [Media, setMedia] = useState([]);
   const [show, setShow] = useState(false);
   const [filteredData, setFilteredData] = useState(Media);
-
+  const [currentPage, setCurrentPage] = useState(0);
+  const LIMIT = 12;
+  const offset = currentPage * LIMIT;
+  const currentData = filteredData.slice(offset, offset + LIMIT);
+  const pageCount = Math.ceil(filteredData.length / LIMIT);
 
   function handleShow(breakpoint) {
     setShow(true);
   }
 
-  function handleImage(id,image) {
- 
-  props.setProductImage(id)
-  props.setShowingProductImage(image)
-  setShow(false)
+  function handleImage(id, image) {
+    props.setProductImage(id);
+    props.setShowingProductImage(image);
+    setShow(false);
   }
 
-
-
   const handleDrop = async (files) => {
-    debugger
+    debugger;
     var count = 0;
     for (let i = 0; i < files.length; i++) {
       let file = files[i];
@@ -101,7 +101,7 @@ function ProductImage(props) {
       .then((Response) => Response.json())
       .then((Result) => {
         setMedia(Result);
-        setFilteredData(Result)
+        setFilteredData(Result);
       });
   }
   useEffect(() => {
@@ -118,11 +118,10 @@ function ProductImage(props) {
         className="me-2 btn btn-secondary btn-sm"
         onClick={() => handleShow(true)}
       >
-       Add Product Images
+        Add Product Images
       </Button>
-     
 
-      <Modal show={show}  onHide={() => setShow(false)}>
+      <Modal show={show} onHide={() => setShow(false)}>
         <Modal.Header closeButton>
           <Modal.Title>Add images to product gallery</Modal.Title>
         </Modal.Header>
@@ -156,7 +155,7 @@ function ProductImage(props) {
               </div>
             </Tab>
             <Tab eventKey="Library" title="Media Library">
-            <div className="col-12">
+              <div className="col-12">
                 <div className="container-fluid">
                   <div className="row">
                     <div className="col-3">
@@ -171,41 +170,41 @@ function ProductImage(props) {
                   <br />
                 </div>
               </div>
-                  <div className="col-12">
+              <div className="col-12">
+                {/* Grid */}
                 <div className="row">
-                    <PaginatedList
-                      list={filteredData}
-                      itemsPerPage={18}
-                      displayRange={2}
-                      showPrev={false}
-                      showNext={false}
-                      renderList={(list) => (
-                        <>
-                            <div className="row">
-                          {list.map((image, id) => {
-                            return (
-                              <div className="col-2" key={image.MediaId}>
-                              <div className="imagecontainer">
-                                 <div className="form-check">
-         <button className="btn btn-light" onClick={()=>handleImage(image.MediaId,image.Image)}>
-         
-         
-           <img
-                                     alt="media"
-                                     className="form-control"
-                                     src={Variables.API_PUBLISHED + image.Image}
-                                   />
-           </button>
-         </div>
-                                 </div>
-                             </div>
-                            );
-                          })}
-                          </div>
-                        </>
-                      )}
-                    />
-                  </div>
+                  {currentData.map((image) => (
+                    <div className="col-2" key={image.MediaId}>
+                      <div className="imagecontainer">
+                        <div className="form-check">
+                          <button className="btn">
+                            <img
+                              alt="media"
+                              className="form-control"
+                              src={Variables.API_PUBLISHED + image.Image}
+                            />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                {/* Pagination */}
+                <div className="d-flex justify-content-center mt-4">
+                  <ReactPaginate
+                    pageCount={pageCount}
+                    onPageChange={({ selected }) => setCurrentPage(selected)}
+                    pageRangeDisplayed={4}
+                    marginPagesDisplayed={1}
+                    previousLabel={null}
+                    nextLabel={null}
+                    containerClassName="pagination"
+                    pageClassName="page-item"
+                    pageLinkClassName="page-link"
+                    activeClassName="active"
+                    breakLabel="..."
+                  />
+                </div>
               </div>
             </Tab>
           </Tabs>

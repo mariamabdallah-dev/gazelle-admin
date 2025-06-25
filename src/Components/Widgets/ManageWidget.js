@@ -3,8 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate, useParams } from "react-router-dom";
 import { Button, Modal } from "react-bootstrap";
 import { Variables } from "../../Variations/Variations";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import Multiselect from "multiselect-react-dropdown";
 import DataTable from "react-data-table-component";
 import { MdOutlineAssignmentReturned, MdOutlineDelete, MdManageSearch } from 'react-icons/md'
@@ -500,13 +499,6 @@ const ManageWidget = () => {
           </div>
         </div>
       </div>
-      <ToastContainer
-        position="top-right"
-        autoClose={5000}
-        hideProgressBar={true}
-        newestOnTop={false}
-        closeOnClick
-      />
     </div >
   )
 };

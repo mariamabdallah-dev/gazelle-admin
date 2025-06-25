@@ -1,8 +1,7 @@
 import { Accordion, useAccordionButton } from "react-bootstrap";
 import React, { useState, useEffect } from "react";
 import { Variables } from "../../Variations/Variations";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import MenuCategories from "./MenuCategories";
 import { stubFalse } from "lodash";
@@ -2368,13 +2367,6 @@ const ManageMenu = () => {
             </div>
           </div>
         </div>
-        <ToastContainer
-          position="top-right"
-          autoClose={5000}
-          hideProgressBar={true}
-          newestOnTop={false}
-          closeOnClick
-        />
       </div>
     </div>
   );

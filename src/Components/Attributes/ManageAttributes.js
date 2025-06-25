@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { NavLink, useParams, useNavigate } from "react-router-dom";
 import { Variables } from "../../Variations/Variations"
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from "react-toastify";
 const ManageAttributes = () => {
     let { AttributeID } = useParams();
     let navigate = useNavigate();
@@ -80,11 +79,6 @@ const ManageAttributes = () => {
                     </form>
                 </div>
             </div>
-            <ToastContainer position="top-right"
-                autoClose={5000}
-                hideProgressBar={true}
-                newestOnTop={false}
-                closeOnClick />
         </div>
         </div>
     )

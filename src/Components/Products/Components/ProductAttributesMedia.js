@@ -4,8 +4,7 @@ import { Button, Modal, Tabs, Tab } from "react-bootstrap";
 import Dropzone from "react-dropzone";
 import { useNavigate } from "react-router";
 import { NavLink } from "react-router-dom";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import axios from "axios";
 import { Variables } from "../../../Variations/Variations";
 

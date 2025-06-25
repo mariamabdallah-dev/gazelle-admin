@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Input, Button } from "reactstrap";
 import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import validator from "validator";
 import { Variables } from "../Variations/Variations";
 import { useNavigate } from "react-router-dom";

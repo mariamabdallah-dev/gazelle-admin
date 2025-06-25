@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate, useParams } from "react-router-dom";
 import { Variables } from "../../Variations/Variations";
-import "react-toastify/dist/ReactToastify.css";
 import { toast } from "react-toastify";
 import './Require.css'
 import { AiOutlineRight } from "react-icons/ai";

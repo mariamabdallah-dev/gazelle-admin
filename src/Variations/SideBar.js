@@ -10,7 +10,7 @@ import {SiBrandfolder,SiGroupon,SiMaterialdesign} from 'react-icons/si';
 import {BiCategoryAlt,BiSlideshow,BiLogOut} from 'react-icons/bi'
 import {AiOutlineTags,AiFillSliders,AiOutlineAreaChart,AiFillFlag,AiOutlineAudit} from 'react-icons/ai';
 import {MdOutlineCardGiftcard,MdWidgets,MdOutlineNotificationsActive,MdContentCopy} from 'react-icons/md';
-import {GoFileMedia,GoPlusSmall} from 'react-icons/go';
+import {GoFileMedia,GoPlus } from 'react-icons/go';
 import {GiPriceTag} from 'react-icons/gi';
 import logo from '../Images/Logo.png';
 
@@ -95,7 +95,7 @@ const SideBar = (props) => {
 
 {(permissions.Pages || permissions.Menus || permissions.Groups || permissions.Sliders || permissions.Slides || permissions.Widgets) &&  (
           <li className="mt-20">
-              <span className="title">Layout <button className="btn plusSideBar" onClick={()=>setLayout(!layout)}>{layout==false ? <GoPlusSmall/>:<BiMinus/> } </button></span>
+              <span className="title">Layout <button className="btn plusSideBar" onClick={()=>setLayout(!layout)}>{layout==false ? <GoPlus />:<BiMinus/> } </button></span>
               </li>
                 )}
               {layout && (
@@ -177,7 +177,7 @@ const SideBar = (props) => {
 
 {(permissions.Products || permissions.Attributes || permissions.Brands || permissions.Categories || permissions.Materials || permissions.Tags || permissions.Media || permissions.Measurements || permissions.SizeCharts) && (
           <li className="mt-20">
-              <span className="title">Product   <button className="btn plusSideBar" onClick={()=>setProduct(!product)}> {product==false ? <GoPlusSmall/>:<BiMinus/>} </button></span>
+              <span className="title">Product   <button className="btn plusSideBar" onClick={()=>setProduct(!product)}> {product==false ? <GoPlus />:<BiMinus/>} </button></span>
               </li>
               )}
             {product  && (
@@ -270,7 +270,7 @@ const SideBar = (props) => {
 
 {(permissions.Coupons || permissions.CouponGroups || permissions.PriceRules) && (
           <li className="mt-20">
-              <span className="title">Coupon<button className="btn plusSideBar" onClick={()=>setCoupon(!coupon)}>{coupon==false ? <GoPlusSmall/>:<BiMinus/> }</button></span>
+              <span className="title">Coupon<button className="btn plusSideBar" onClick={()=>setCoupon(!coupon)}>{coupon==false ? <GoPlus />:<BiMinus/> }</button></span>
             </li>
             )}
             {coupon && ( <>
@@ -314,7 +314,7 @@ const SideBar = (props) => {
 
 
           {/* <li className="mt-20">
-              <span className="title">Shipping <button className="btn plusSideBar" onClick={()=>setShipping(!shipping)}> {shipping ==false ?  <GoPlusSmall/> : <BiMinus/>} </button></span>
+              <span className="title">Shipping <button className="btn plusSideBar" onClick={()=>setShipping(!shipping)}> {shipping ==false ?  <GoPlus /> : <BiMinus/>} </button></span>
             </li>
             {shipping && (<>
           <li>
@@ -328,7 +328,7 @@ const SideBar = (props) => {
           </>)} */}
           {(permissions.Customers || permissions.Orders ) && (
           <li className="mt-20">
-              <span className="title">Customer  <button className="btn plusSideBar" onClick={()=>setCustomer(!customer)}>{customer ==false?  <GoPlusSmall/>: <BiMinus/>}  </button></span>
+              <span className="title">Customer  <button className="btn plusSideBar" onClick={()=>setCustomer(!customer)}>{customer ==false?  <GoPlus />: <BiMinus/>}  </button></span>
             </li>
             )}
             {customer && (
@@ -367,7 +367,7 @@ const SideBar = (props) => {
           {permissions.Settings && (
             <>
           <li className="mt-20">
-              <span className="title">Settings <button className="btn plusSideBar" onClick={()=>setSettings(!settings)}> {settings==false ? <GoPlusSmall/>:<BiMinus/> } </button></span>
+              <span className="title">Settings <button className="btn plusSideBar" onClick={()=>setSettings(!settings)}> {settings==false ? <GoPlus />:<BiMinus/> } </button></span>
             </li>
                   {settings && (<>
           <li>

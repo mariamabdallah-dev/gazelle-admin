@@ -3,8 +3,7 @@ import { Link, NavLink, useNavigate, useParams } from "react-router-dom";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import { Variables } from "../../Variations/Variations";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import { Tab, Row, Col, Nav, Button, Collapse } from "react-bootstrap";
 import Multiselect from "multiselect-react-dropdown";
 import ProductBrands from "./Components/ProductBrands";
@@ -1193,13 +1192,6 @@ function ManageProducts() {
           </div>
           {/* </form> */}
         </div>
-        <ToastContainer
-          position="top-right"
-          autoClose={5000}
-          hideProgressBar={true}
-          newestOnTop={false}
-          closeOnClick
-        />
       </div>
     </div>
   );

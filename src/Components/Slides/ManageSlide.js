@@ -1,17 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { Variables } from "../../Variations/Variations";
 import { Link, NavLink, useNavigate, useParams } from "react-router-dom";
-import Multiselect from "multiselect-react-dropdown";
+import Select from "react-select";
 import SlideGallery from "./SlideGallery";
 import { toast } from "react-toastify";
 import Util from "../../Classes/Util";
-import { AiOutlineRight } from 'react-icons/ai'
+import { AiOutlineRight } from "react-icons/ai";
 
 const ManageSlider = () => {
   const permissions = Util.decrypt(localStorage.getItem("Permissions"));
-  let { SlideID } = useParams();
+  const { SlideID } = useParams();
   const navigate = useNavigate();
+
   const [title, setTitle] = useState("");
+  const [subtitle, setSubtitle] = useState("");
+  const [url, setUrl] = useState("");
   const [showContent, setShowContent] = useState(false);
   const [publishDate, setPublishDate] = useState("");
   const [isPublished, setIsPublished] = useState(false);
@@ -19,326 +22,280 @@ const ManageSlider = () => {
   const [showingMedia, setShowingMedia] = useState("");
   const [sliders, setSliders] = useState([]);
   const [selectedSliders, setSelectedSliders] = useState([]);
-  const [subtitle, setSubtitle] = useState("");
-  const [url, setUrl] = useState("");
 
-  function handleContent(e) {
+  // Build react-select options
+  const sliderOptions = sliders.map(s => ({
+    value: s.SliderId,
+    label: s.SliderName
+  }));
+
+  const handleContent = e => {
     setShowContent(e.target.checked);
-  }
-  function IsValid() {
-    if (title === "") {
+  };
+  console.log(selectedSliders)
+
+  const handlePublish = e => {
+    if (e.target.value) {
+      setPublishDate(e.target.value);
+      setIsPublished(true);
+    }
+  };
+
+  const isValid = () => {
+    if (!title.trim()) {
       toast.error("Slide Name Required");
       document.getElementById("title").focus();
       return false;
     }
-    if (media === "") {
+    if (!media) {
       toast.error("Please choose a media for your slide");
-      document.getElementById("media").focus();
+      // Assuming SlideGallery sets media via an element with id "media"
+      return false;
     }
     return true;
-  }
+  };
 
-  function handlePublish(e) {
-    if (e.target.value !== "") {
-      setPublishDate(e.target.value);
-      setIsPublished(true);
-    }
-  }
+  const handleSubmit = () => {
+    if (!isValid()) return;
 
-  function handleSubmit() {
-    if (IsValid()) {
-      if (SlideID == 0) {
-        const addSlider = async () => {
-          let response = await fetch(Variables.API_URL + "Slide/AddSlide", {
-            method: "Post",
-            headers: {
-              Accept: "application/json",
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              Title: title,
-              PublishDate: publishDate,
-              IsPublished: isPublished,
-              Media: media,
-              ShowContent: showContent,
-              Subtitle: subtitle,
-              Url: url,
-            }),
-          });
-          let result = await response.json();
-          if (response.status === 200) {
-            const URL =
-              Variables.API_URL + "Slide/AssignSlidersToSlide/" + result;
-            fetch(URL, {
-              method: "Post",
-              headers: {
-                Accept: "application/json",
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify(
-                selectedSliders.map((item) => ({
-                  SlideID: result,
-                  SliderId: item.SliderId,
-                }))
-              ),
-            }).then((response) => {
-              if (response.ok) {
-                toast.success("Added Successfully");
-                navigate("/Slides");
-              } else {
-                toast.error(response);
-              }
-            });
+    const payload = {
+      Title: title,
+      PublishDate: publishDate,
+      IsPublished: isPublished,
+      Media: media,
+      ShowContent: showContent,
+      Subtitle: subtitle,
+      Url: url
+    };
+
+    const assignBody = selectedSliders.map(opt => ({
+      SlideID: SlideID === "0" ? null : parseInt(SlideID, 10),
+      SliderId: opt.value
+    }));
+
+    const doAssign = newId =>
+      fetch(
+        `${Variables.API_URL}Slide/AssignSlidersToSlide/${newId}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(
+            assignBody.map(item => ({
+              SlideID: item.SlideID ?? newId,
+              SliderId: item.SliderId
+            }))
+          )
+        }
+      );
+
+    if (SlideID === "0") {
+      // Add new slide
+      fetch(`${Variables.API_URL}Slide/AddSlide`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(res => res.json())
+        .then(newId => doAssign(newId))
+        .then(res => {
+          if (res.ok) {
+            toast.success("Added Successfully");
+            navigate("/Slides");
           } else {
-            toast.error(result);
+            toast.error("Failed to assign sliders");
           }
-        };
-        setTimeout(() => {
-          (async () => await addSlider())();
-        }, 100);
-      } else {
-        const URL = Variables.API_URL + "Slide/UpdateSlide/" + SlideID;
-        fetch(URL, {
-          method: "Put",
-          headers: {
-            Accept: "application/json",
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            Title: title,
-            PublishDate: publishDate,
-            IsPublished: isPublished,
-            Media: media,
-            ShowContent: showContent,
-            Subtitle: subtitle,
-            Url: url,
-          }),
-        }).then((response) => {
-          if (response.ok) {
-            const URL =
-              Variables.API_URL + "Slide/AssignSlidersToSlide/" + SlideID;
-            fetch(URL, {
-              method: "Post",
-              headers: {
-                Accept: "application/json",
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify(
-                selectedSliders.map((item) => ({
-                  SlideID: SlideID,
-                  SliderId: item.SliderId,
-                }))
-              ),
-            }).then((response) => {
-              if (response.ok) {
-                toast.success("Updated Successfully");
-                navigate("/Slides");
-              } else {
-                toast.error(response);
-              }
-            });
+        })
+        .catch(() => toast.error("Failed to add slide"));
+    } else {
+      // Update existing slide
+      fetch(`${Variables.API_URL}Slide/UpdateSlide/${SlideID}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(res => {
+          if (!res.ok) throw new Error();
+          return doAssign(SlideID);
+        })
+        .then(res => {
+          if (res.ok) {
+            toast.success("Updated Successfully");
+            navigate("/Slides");
           } else {
-            toast.error(response);
+            toast.error("Failed to assign sliders");
           }
-        });
-      }
+        })
+        .catch(() => toast.error("Failed to update slide"));
     }
+  };
+
+  // Fetch slide data for edit
+  async function getSlide() {
+    const resp = await fetch(`${Variables.API_URL}Slide/GetSlide/${SlideID}`);
+    if (!resp.ok) throw new Error();
+    const data = await resp.json();
+    setTitle(data.Title);
+    setSubtitle(data.Subtitle);
+    setUrl(data.Url);
+    setMedia(data.Media);
+    setShowingMedia(data.Image);
+    setShowContent(data.ShowContent);
+    setPublishDate(data.PublishDate);
+    setIsPublished(data.IsPublished);
   }
 
-  async function GetSlide() {
-    const URL = Variables.API_URL + "Slide/GetSlide/" + SlideID;
-    const response = await fetch(URL);
-    if (!response.ok) throw Error("Did Not Receive expected data");
-    const listItems = await response.json();
-    setIsPublished(listItems.IsPublished);
-    setPublishDate(listItems.PublishDate);
-    setMedia(listItems.Media);
-    setShowingMedia(listItems.Image);
-    setShowContent(listItems.ShowContent);
-    setTitle(listItems.Title);
-    setSubtitle(listItems.Subtitle);
-    setUrl(listItems.Url);
-  }
-  async function GetSliders() {
-    const URL = Variables.API_URL + "Slider/GetSliders";
-    const response = await fetch(URL);
-    if (!response.ok) throw Error("Did Not Receive expected data");
-    const listItems = await response.json();
-    setSliders(listItems);
-    if (listItems.length != 0) {
-      if (SlideID != 0) {
-        GetAssignedSliders();
-      }
+  // Fetch all sliders and, if editing, the assigned ones
+  async function getSliders() {
+    const resp = await fetch(`${Variables.API_URL}Slider/GetSliders`);
+    if (!resp.ok) throw new Error();
+    const list = await resp.json();
+    setSliders(list);
+    if (SlideID !== "0") {
+      const aResp = await fetch(
+        `${Variables.API_URL}Slide/GetAssignedSliders/${SlideID}`
+      );
+      if (!aResp.ok) throw new Error();
+      const assigned = await aResp.json();
+      setSelectedSliders(
+        assigned.map(item => ({ value: item.SliderId, label: item.SliderName }))
+      );
     }
-  }
-
-  async function GetAssignedSliders() {
-    const URL = Variables.API_URL + "Slide/GetAssignedSliders/" + SlideID;
-    const response = await fetch(URL);
-    if (!response.ok) throw Error("Did Not Receive expected data");
-    const listItems = await response.json();
-    setSelectedSliders(listItems);
-  }
-  function handleSliders(e) {
-    setSelectedSliders(e);
   }
 
   useEffect(() => {
-    if (SlideID != 0) {
-      GetSlide();
+    if (SlideID !== "0") {
+      getSlide().catch(() => toast.error("Failed to load slide"));
     }
-    GetSliders();
+    getSliders().catch(() => toast.error("Failed to load sliders"));
   }, []);
+
   return (
     <div className="rightSide">
       <div className="container-fluid mt-3">
-        <div className="row">
+        <div className="row mb-3">
           <div className="col-12">
-            <h2>{SlideID == "0" ? "Add" : "Manage " + title + " Slide"}</h2>
+            <h2>{SlideID === "0" ? "Add Slide" : `Manage ${title} Slide`}</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Slides">Slides <AiOutlineRight /></Link></li>
-              <li>Manage Slide</li>
+              <li>
+                <Link to="/Slides">Slides <AiOutlineRight /></Link>
+              </li>
+              <li>{SlideID === "0" ? "Add Slide" : "Manage Slide"}</li>
             </ul>
           </div>
         </div>
-        <div className="row">
-          <div className="col-12">
-            {/* <form> */}
-            <div className="card">
-              {/* <div className="card-header">
-                <div className="row">
-                  <div className="col-lg-8">
-                    <h3>{SlideID == "0" ? "Add" : "Update"} Slide</h3>
-                  </div>
 
-                </div>
-              </div> */}
-              <div className="card-body">
-                <div className="row">
-                  <div className="col-12 text-end">
-                    <NavLink to="/Slides" className="btn btn-secondary">
-                      Cancel
-                    </NavLink>
-                    {permissions.ManageSlide === true &&( <button
-                      type="submit"
-                      className="btn btn-primary m-1 "
-                      onClick={handleSubmit}
-                    >
-                      Save
-                    </button>)}
-                  </div>
-                </div>
-                <div className="row">
-                  <div className="col-lg-12">
-                    <div className="row">
-                      <div className="col-12">
-                        <div className="row mb-4">
-                          <div className="col-12">
-                            <label className="mb-2">
-                              Slide Name <span className="required">*</span>
-                            </label>
-                            <input
-                              className="form-control"
-                              id="title "
-                              onChange={(e) => setTitle(e.target.value)}
-                              value={title !== "" ? title : ""}
-                            />
-                          </div>
-                        </div>
-                        <div className="row mb-4">
-                          <div className="col-12">
-                            <label className="mb-2">Slide Subtitle </label>
-                            <input
-                              className="form-control"
-                              id="subtitle "
-                              onChange={(e) => setSubtitle(e.target.value)}
-                              value={subtitle !== "" ? subtitle : ""}
-                            />
-                          </div>
-                        </div>
-                        <div className="row mb-4">
-                          <div className="col-12 ">
-                            <label className="mb-2">Slide Url </label>
-                            <input
-                              className="form-control"
-                              id="url "
-                              onChange={(e) => setUrl(e.target.value)}
-                              value={url !== "" ? url : ""}
-                            />
-                          </div>
-                        </div>
-
-                        {permissions.ManageSlide === true &&(<div className="row mb-4">
-                          <div className="col-12">
-                            <SlideGallery
-                              setMedia={setMedia}
-                              setShowingMedia={setShowingMedia}
-                            />
-                          </div>
-                        </div> )}
-                        {showingMedia !== "" ? (
-                          <div className="row">
-                            <div className="col-12">
-                              <img
-                                src={Variables.API_PUBLISHED + showingMedia}
-                                className="img-thumbnail"
-                              />
-                            </div>
-                          </div>
-                        ) : null}
-
-                        {permissions.PublishSlide === true ? (
-                          <div className="row mb-4">
-                            <div className="col-12">
-                              <label className="mb-2">Published Date</label>
-                              <input
-                                type="datetime-local"
-                                className="form-control"
-                                value={publishDate}
-                                onChange={(e) => handlePublish(e)}
-                              />
-                            </div>
-                          </div>
-                        ) : null}
-                        <div className="row mb-4">
-                          <div className="col-12">
-                            <label className="mb-2">Sliders</label>
-                            <Multiselect
-                              options={sliders}
-                              selectedValues={selectedSliders}
-                              displayValue="SliderName"
-                              onSelect={handleSliders}
-                              onRemove={handleSliders}
-                              placeholder="Select slides"
-                            />
-                          </div>
-                        </div>
-                        <div className="row">
-                          <div className="col-12">
-                            <div className="form-check">
-                              <input
-                                className="form-check-input"
-                                type="checkbox"
-                                value={showContent}
-                                id="flexCheckDefault"
-                                onChange={(e) => handleContent(e)}
-                                checked={showContent}
-                              />
-                              <label
-                                className="form-check-label"
-                                htmlFor="flexCheckDefault"
-                              >
-                                show Content
-                              </label>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+        <div className="card">
+          <div className="card-body">
+            <div className="row mb-4">
+              <div className="col-12 text-end">
+                <NavLink to="/Slides" className="btn btn-secondary">
+                  Cancel
+                </NavLink>
+                {permissions.ManageSlide && (
+                  <button
+                    type="button"
+                    className="btn btn-primary ms-2"
+                    onClick={handleSubmit}
+                  >
+                    Save
+                  </button>
+                )}
               </div>
+            </div>
+
+            {/* Slide Name */}
+            <div className="mb-4">
+              <label className="form-label">Slide Name <span className="required">*</span></label>
+              <input
+                id="title"
+                type="text"
+                className="form-control"
+                value={title}
+                onChange={e => setTitle(e.target.value)}
+              />
+            </div>
+
+            {/* Slide Subtitle */}
+            <div className="mb-4">
+              <label className="form-label">Slide Subtitle</label>
+              <input
+                type="text"
+                className="form-control"
+                value={subtitle}
+                onChange={e => setSubtitle(e.target.value)}
+              />
+            </div>
+
+            {/* Slide URL */}
+            <div className="mb-4">
+              <label className="form-label">Slide URL</label>
+              <input
+                type="text"
+                className="form-control"
+                value={url}
+                onChange={e => setUrl(e.target.value)}
+              />
+            </div>
+
+            {/* SlideGallery (media picker) */}
+            {permissions.ManageSlide && (
+              <div className="mb-4">
+                <SlideGallery
+                  setMedia={setMedia}
+                  setShowingMedia={setShowingMedia}
+                />
+              </div>
+            )}
+
+            {/* Preview */}
+            {showingMedia && (
+              <div className="mb-4">
+                <img
+                  src={Variables.API_PUBLISHED + showingMedia}
+                  className="img-thumbnail"
+                  alt="Slide preview"
+                />
+              </div>
+            )}
+
+            {/* Publish Date */}
+            {permissions.PublishSlide && (
+              <div className="mb-4">
+                <label className="form-label">Published Date</label>
+                <input
+                  type="datetime-local"
+                  className="form-control"
+                  value={publishDate}
+                  onChange={handlePublish}
+                />
+              </div>
+            )}
+
+            {/* Sliders multi-select */}
+            <div className="mb-4">
+              <label className="form-label">Sliders</label>
+              <Select
+                options={sliderOptions}
+                value={selectedSliders}
+                onChange={setSelectedSliders}
+                isMulti
+                placeholder="Select slides…"
+              />
+            </div>
+
+            {/* Show content checkbox */}
+            <div className="form-check mb-4">
+              <input
+                id="showContent"
+                type="checkbox"
+                className="form-check-input"
+                checked={showContent}
+                onChange={handleContent}
+              />
+              <label className="form-check-label" htmlFor="showContent">
+                Show Content
+              </label>
             </div>
           </div>
         </div>

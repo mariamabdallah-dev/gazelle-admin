@@ -3,11 +3,10 @@ import { useEffect, useState } from "react";
 import { Button, Modal, Tabs, Tab } from "react-bootstrap";
 import Dropzone from "react-dropzone";
 import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import { Variables } from "../../../Variations/Variations";
 import { BiImage } from "react-icons/bi";
-import { PaginatedList } from "react-paginated-list";
+import ReactPaginate from "react-paginate";
 function VariationGallery(props) {
   const values = [true, "sm-down", "md-down", "lg-down", "xl-down", "xxl-down"];
   const [fullscreen, setFullscreen] = useState(true);
@@ -15,6 +14,8 @@ function VariationGallery(props) {
   const [showMore, setShowMore] = useState(true);
   const [showImageDetails, setShowImageDetails] = useState(false);
   const [imageDetails, setImageDetails] = useState({});
+
+
   function handleShow(breakpoint) {
     setFullscreen(breakpoint);
     setShow(true);
@@ -22,14 +23,12 @@ function VariationGallery(props) {
   }
   const [Media, setMedia] = useState([]);
   const [filteredData, setFilteredData] = useState(Media);
-
+  const [currentPage, setCurrentPage] = useState(0);
+  const LIMIT = 12;
+  const offset = currentPage * LIMIT;
+  const currentData = filteredData.slice(offset, offset + LIMIT);
+  const pageCount = Math.ceil(filteredData.length / LIMIT);
   let NUM_OF_RECORDS = Media.length;
-  let LIMIT = 12;
-  const [currentPage, setCurrentPage] = useState(1);
-  const currentData = filteredData.slice(
-    (currentPage - 1) * LIMIT,
-    (currentPage - 1) * LIMIT + LIMIT
-  );
 
   const onPageChanged = useCallback(
     (event, page) => {
@@ -51,7 +50,10 @@ function VariationGallery(props) {
     } else {
       // updatedList=updatedList.filter((item) => item.MediaId != id)
       for (var i = 0; i < updatedList.length; i++) {
-        if (updatedList[i].MediaId == id && updatedList[i].index==props.index) {
+        if (
+          updatedList[i].MediaId == id &&
+          updatedList[i].index == props.index
+        ) {
           updatedList.splice(i, 1);
         }
       }
@@ -141,15 +143,10 @@ function VariationGallery(props) {
       }
     }
     if (updatedList.length > 5) {
-  
       toast.error("Please choose 5 images only");
-
-    }else if(updatedList.length<2){
+    } else if (updatedList.length < 2) {
       toast.error("Please choose at least 2 images");
-
-    }
-    
-    else {
+    } else {
       for (var j = 0; j < array.length; j++) {
         if (array[j].index == props.index) {
           for (var i = 0; i < 5; i++) {
@@ -170,9 +167,9 @@ function VariationGallery(props) {
   const handleSearch = (event) => {
     let value = event.target.value.toLowerCase();
     let result = [];
-result = Media.filter((child) =>
-        child.ImageTitle.toLowerCase().includes(value)
-      );
+    result = Media.filter((child) =>
+      child.ImageTitle.toLowerCase().includes(value)
+    );
     setFilteredData(result);
   };
 
@@ -213,7 +210,12 @@ result = Media.filter((child) =>
         <BiImage />{" "}
       </Button>
 
-      <Modal show={show}  onHide={() => {handleChoose()}}>
+      <Modal
+        show={show}
+        onHide={() => {
+          handleChoose();
+        }}
+      >
         <Modal.Header closeButton>
           <Modal.Title>Add images to variation gallery</Modal.Title>
         </Modal.Header>
@@ -263,67 +265,42 @@ result = Media.filter((child) =>
                 </div>
               </div>
               <div className="col-12">
+                {/* Grid */}
                 <div className="row">
-                    <PaginatedList
-                      list={filteredData}
-                      itemsPerPage={18}
-                      displayRange={2}
-                      showPrev={false}
-                      showNext={false}
-                      renderList={(list) => (
-                        <>
-                            <div className="row">
-                          {list.map((image, id) => {
-                            return (
-                              <div className="col-2" key={image.MediaId}>
-                              <div className="imagecontainer">
-                                <div className="form-check">
-                                  <input
-                                    className="form-check-input"
-                                    type="checkbox"
-                                    value={image.MediaId}
-                                    id={image.MediaId}
-                                    onChange={(e) =>
-                                      handleImages(e, image.MediaId, image.Image)
-                                    }
-                                    checked={
-                                      props.allMedia.filter(
-                                        (value) =>
-                                          value.MediaId == image.MediaId &&
-                                          value.index == props.index
-                                      ).length !== 0
-                                        ? props.allMedia.filter(
-                                            (value) =>
-                                              value.MediaId == image.MediaId &&
-                                              value.index == props.index
-                                          )[0].MediaId
-                                        : false
-                                    }
-                                  />
-                                  <button
-                                    className="btn "
-                                    onClick={() => handleShowImageDetails(image)}
-                                  >
-                                    <label className="form-check-label">
-                                      <img
-                                        alt="media"
-                                        className="form-control"
-                                        src={Variables.API_PUBLISHED + image.Image}
-                                      />
-                                    </label>
-                                  </button>
-                                </div>
-                              </div>
-                            </div>
-                            );
-                          })}
-                          </div>
-                        </>
-                      )}
-                    />
-                  </div>
+                  {currentData.map((image) => (
+                    <div className="col-2" key={image.MediaId}>
+                      <div className="imagecontainer">
+                        <div className="form-check">
+                          <button className="btn">
+                            <img
+                              alt="media"
+                              className="form-control"
+                              src={Variables.API_PUBLISHED + image.Image}
+                            />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                {/* Pagination */}
+                <div className="d-flex justify-content-center mt-4">
+                  <ReactPaginate
+                    pageCount={pageCount}
+                    onPageChange={({ selected }) => setCurrentPage(selected)}
+                    pageRangeDisplayed={4}
+                    marginPagesDisplayed={1}
+                    previousLabel={null}
+                    nextLabel={null}
+                    containerClassName="pagination"
+                    pageClassName="page-item"
+                    pageLinkClassName="page-link"
+                    activeClassName="active"
+                    breakLabel="..."
+                  />
+                </div>
               </div>
-         
+
               <div className="row">
                 <div className="card-footer text-right">
                   <button className="btn btn-primary" onClick={handleChoose}>

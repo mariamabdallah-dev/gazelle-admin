@@ -1,17 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate, useParams } from "react-router-dom";
 import { Variables } from "../../Variations/Variations";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import Util from "../../Classes/Util";
 import axios from "axios";
-import { PaginatedList } from "react-paginated-list";
+import ReactPaginate from "react-paginate";
 import Dropzone from "react-dropzone";
 import { Button, Modal, Tabs, Tab } from "react-bootstrap";
 import { AiOutlineRight } from "react-icons/ai";
-import { MdManageSearch, MdOutlineAssignmentReturned, MdOutlineDelete } from "react-icons/md";
+import {
+  MdManageSearch,
+  MdOutlineAssignmentReturned,
+  MdOutlineDelete,
+} from "react-icons/md";
 import DataTable from "react-data-table-component";
 const ManageBrand = () => {
   //#region Variables
@@ -41,15 +44,22 @@ const ManageBrand = () => {
   const [unassignedSizes, setUnassignedSizes] = useState([]);
   const [filteredUnassignedSizes, setFilteredUnassignedSizes] = useState([]);
   const [isOpenAssignSize, setIsOpenAssignSize] = useState(false);
+  const [currentPage, setCurrentPage] = useState(0);
+  const LIMIT = 18;
   //#endregion Variables
 
   //#region Handlers
-
+  useEffect(() => {
+    setCurrentPage(0);
+  }, [filteredData]);
   function handleImage(id, image) {
     setThumbnail(id);
     setShowingThumbnail(image);
     setShow(false);
   }
+  const offset = currentPage * LIMIT;
+  const currentData = filteredData.slice(offset, offset + LIMIT);
+  const pageCount = Math.ceil(filteredData.length / LIMIT);
 
   const handleDrop = async (files) => {
     debugger;
@@ -107,12 +117,14 @@ const ManageBrand = () => {
     }
   };
   const handleSearch = (event) => {
+     setCurrentPage(0);
     let value = event.target.value.toLowerCase();
     let result = [];
     result = Media.filter((data) => {
       return data.ImageTitle.search(value) != -1;
     });
     setFilteredData(result);
+   
   };
   function fetchMedia() {
     fetch(Variables.API_URL + "UploadMedia/GetMedia", {
@@ -130,17 +142,17 @@ const ManageBrand = () => {
   }
   function IsValid() {
     if (brandName == "") {
-        toast.error("Please fill all required fields!");
+      toast.error("Please fill all required fields!");
       return false;
     }
-    if(thumbnail==0){
-toast.error("Please choose an imgae");
-return false;
+    if (thumbnail == 0) {
+      toast.error("Please choose an imgae");
+      return false;
     }
     return true;
   }
   function HandleSubmit(e) {
- e.preventDefault();
+    e.preventDefault();
     if (IsValid()) {
       e.preventDefault();
       if (BrandID == 0) {
@@ -162,18 +174,21 @@ return false;
           });
           let result = await response.json();
           if (response.status === 200) {
-            fetch(Variables.API_URL + "Brand/AssignMeasurementToBrand/" + result, {
-              method: "POST",
-              headers: {
-                Accept: "application/json",
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify(
-                assignedMeasurements.map((item) => ({
-                  MeasurementId: item.MeasurementId,
-                }))
-              ),
-            });
+            fetch(
+              Variables.API_URL + "Brand/AssignMeasurementToBrand/" + result,
+              {
+                method: "POST",
+                headers: {
+                  Accept: "application/json",
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(
+                  assignedMeasurements.map((item) => ({
+                    MeasurementId: item.MeasurementId,
+                  }))
+                ),
+              }
+            );
             fetch(Variables.API_URL + "Brand/AssignSizeToBrand/" + result, {
               method: "POST",
               headers: {
@@ -198,7 +213,6 @@ return false;
           (async () => await addBrand())();
         }, 100);
       } else {
-       
         const updateBrand = async () => {
           let response = await fetch(
             Variables.API_URL + "Brand/UpdateBrand/" + BrandID,
@@ -220,18 +234,21 @@ return false;
           );
           let result = await response.json();
           if (response.status === 200) {
-            fetch(Variables.API_URL + "Brand/AssignMeasurementToBrand/" + BrandID, {
-              method: "POST",
-              headers: {
-                Accept: "application/json",
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify(
-                assignedMeasurements.map((item) => ({
-                  MeasurementId: item.MeasurementId,
-                }))
-              ),
-            });
+            fetch(
+              Variables.API_URL + "Brand/AssignMeasurementToBrand/" + BrandID,
+              {
+                method: "POST",
+                headers: {
+                  Accept: "application/json",
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(
+                  assignedMeasurements.map((item) => ({
+                    MeasurementId: item.MeasurementId,
+                  }))
+                ),
+              }
+            );
             fetch(Variables.API_URL + "Brand/AssignSizeToBrand/" + BrandID, {
               method: "POST",
               headers: {
@@ -277,7 +294,7 @@ return false;
     );
   }
   async function GetParentBrands() {
-    const URL = Variables.API_URL + "Brand/GetParentBrands/"+BrandID;
+    const URL = Variables.API_URL + "Brand/GetParentBrands/" + BrandID;
     const response = await fetch(URL);
     if (!response.ok) throw Error("Did Not Receive expected data");
     const listItems = await response.json();
@@ -294,8 +311,7 @@ return false;
     setFilteredUnassignedMeasurements(listItems);
   }
   async function GetAssignedMeasurements() {
-    const URL =
-      Variables.API_URL + "Brand/GetAssignedMeasurements/" + BrandID;
+    const URL = Variables.API_URL + "Brand/GetAssignedMeasurements/" + BrandID;
     const response = await fetch(URL);
     if (!response.ok) throw Error("Did Not Receive expected data");
     const listItems = await response.json();
@@ -345,7 +361,7 @@ return false;
       }
     });
     unassigned.push(row);
-    unassigned.sort((a, b) => a.MeasurementId - b.MeasurementId)
+    unassigned.sort((a, b) => a.MeasurementId - b.MeasurementId);
     setAssignedMeasurements(assigned);
     setUnassignedMeasurements(unassigned);
     setFilteredAssignedMeasurements(assigned);
@@ -367,7 +383,10 @@ return false;
     {
       name: "Assign",
       selector: (row) => (
-        <button className="btn btn-outline-secondary btn-sm" onClick={() => AssignMeasurement(row)}>
+        <button
+          className="btn btn-outline-secondary btn-sm"
+          onClick={() => AssignMeasurement(row)}
+        >
           <MdOutlineAssignmentReturned />
         </button>
       ),
@@ -388,27 +407,26 @@ return false;
     {
       name: "UnAssign",
       selector: (row) => (
-        <button className="btn btn-outline-danger btn-sm" onClick={() => UnassignMeasurement(row)}>
+        <button
+          className="btn btn-outline-danger btn-sm"
+          onClick={() => UnassignMeasurement(row)}
+        >
           <MdOutlineDelete />
         </button>
       ),
     },
   ];
 
-
   async function GetUnassignedSizes() {
-    const URL =
-      Variables.API_URL + "Brand/GetUnassignedSizes/" + BrandID;
+    const URL = Variables.API_URL + "Brand/GetUnassignedSizes/" + BrandID;
     const response = await fetch(URL);
     if (!response.ok) throw Error("Did Not Receive expected data");
     const listItems = await response.json();
     setUnassignedSizes(listItems);
     setFilteredUnassignedSizes(listItems);
-
   }
   async function GetAssignedSizes() {
-    const URL =
-      Variables.API_URL + "Brand/GetAssignedSizes/" + BrandID;
+    const URL = Variables.API_URL + "Brand/GetAssignedSizes/" + BrandID;
     const response = await fetch(URL);
     if (!response.ok) throw Error("Did Not Receive expected data");
     const listItems = await response.json();
@@ -458,7 +476,7 @@ return false;
       }
     });
     unassigned.push(row);
-    unassigned.sort((a, b) => a.SizeId - b.SizeId)
+    unassigned.sort((a, b) => a.SizeId - b.SizeId);
     setAssignedSizes(assigned);
     setUnassignedSizes(unassigned);
     setFilteredAssignedSizes(assigned);
@@ -480,7 +498,10 @@ return false;
     {
       name: "Assign",
       selector: (row) => (
-        <button className="btn btn-outline-secondary btn-sm" onClick={() => AssignSize(row)}>
+        <button
+          className="btn btn-outline-secondary btn-sm"
+          onClick={() => AssignSize(row)}
+        >
           <MdOutlineAssignmentReturned />
         </button>
       ),
@@ -501,13 +522,15 @@ return false;
     {
       name: "UnAssign",
       selector: (row) => (
-        <button className="btn btn-outline-danger btn-sm" onClick={() => UnassignSize(row)}>
+        <button
+          className="btn btn-outline-danger btn-sm"
+          onClick={() => UnassignSize(row)}
+        >
           <MdOutlineDelete />
         </button>
       ),
     },
   ];
-
 
   //#region Use Effect
   useEffect(() => {
@@ -529,15 +552,21 @@ return false;
           <div className="col-12">
             <h2>{BrandID == "0" ? "Add" : "Update"} Brand</h2>
             <ul className="portalPath">
-              <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Brand">Brands <AiOutlineRight /></Link></li>
+              <li>
+                Home <AiOutlineRight />
+              </li>
+              <li>
+                <Link to="/Brand">
+                  Brands <AiOutlineRight />
+                </Link>
+              </li>
               <li>Manage Brand</li>
             </ul>
           </div>
         </div>
         <div className="row">
           <div className="col-12">
-            <form onSubmit={(e)=>e.preventDefault()}>
+            <form onSubmit={(e) => e.preventDefault()}>
               <div className="card">
                 <div className="card-header">
                   <div className="row">
@@ -591,7 +620,7 @@ return false;
                       <div className="col-12 col-sm-6 col-md-4 col-lg-3 mt-2">
                         <label>Products Order</label>
                         <select className="form-control">
-                          <option key="0" value={"0"} >
+                          <option key="0" value={"0"}>
                             Order Products By
                           </option>
                         </select>
@@ -708,50 +737,46 @@ return false;
                                   </div>
                                 </div>
                                 <div className="col-12">
+                                  {/* Grid */}
                                   <div className="row">
-                                    <PaginatedList
-                                      list={filteredData}
-                                      itemsPerPage={18}
-                                      displayRange={2}
-                                      showPrev={false}
-                                      showNext={false}
-                                      renderList={(list) => (
-                                        <>
-                                          <div className="row">
-                                            {list.map((image, id) => {
-                                              return (
-                                                <div
-                                                  className="col-2"
-                                                  key={image.MediaId}
-                                                >
-                                                  <div className="imagecontainer">
-                                                    <div className="form-check">
-                                                      <button
-                                                        className="btn btn-light"
-                                                        onClick={() =>
-                                                          handleImage(
-                                                            image.MediaId,
-                                                            image.Image
-                                                          )
-                                                        }
-                                                      >
-                                                        <img
-                                                          alt="media"
-                                                          className="form-control"
-                                                          src={
-                                                            Variables.API_PUBLISHED +
-                                                            image.Image
-                                                          }
-                                                        />
-                                                      </button>
-                                                    </div>
-                                                  </div>
-                                                </div>
-                                              );
-                                            })}
+                                    {currentData.map((image) => (
+                                      <div
+                                        className="col-2"
+                                        key={image.MediaId}
+                                      >
+                                        <div className="imagecontainer">
+                                          <div className="form-check">
+                                            <button className="btn">
+                                              <img
+                                                alt="media"
+                                                className="form-control"
+                                                src={
+                                                  Variables.API_PUBLISHED +
+                                                  image.Image
+                                                }
+                                              />
+                                            </button>
                                           </div>
-                                        </>
-                                      )}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                  {/* Pagination */}
+                                  <div className="d-flex justify-content-center mt-4">
+                                    <ReactPaginate
+                                      pageCount={pageCount}
+                                      onPageChange={({ selected }) =>
+                                        setCurrentPage(selected)
+                                      }
+                                      pageRangeDisplayed={4}
+                                      marginPagesDisplayed={1}
+                                      previousLabel={null}
+                                      nextLabel={null}
+                                      containerClassName="pagination"
+                                      pageClassName="page-item"
+                                      pageLinkClassName="page-link"
+                                      activeClassName="active"
+                                      breakLabel="..."
                                     />
                                   </div>
                                 </div>
@@ -770,193 +795,211 @@ return false;
                         ) : null}
                       </div>
                       <br />
-            <div className="card">
-              <div className="card-header">
-                <div className="row">
-                  <div className="col-6">
-                    <h5 className="card-title">Assigned Measurements</h5>
-                  </div>
-                  <div className="col-6 text-right">
-                    <button
-                      className="btn btn-primary"
-                      onClick={() => setIsOpenAssignMeasurement(true)}
-                    >
-                      Assign Measurement
-                    </button>
-                    <Modal
-                      dialogClassName="w-max"
-                      show={isOpenAssignMeasurement}
-                      onHide={() => setIsOpenAssignMeasurement(false)}
-                    >
-                      <Modal.Header closeButton>
-                        <Modal.Title>Assign Request</Modal.Title>
-                      </Modal.Header>
-                      <Modal.Body>
-                        <div className="container">
+                      <div className="card">
+                        <div className="card-header">
                           <div className="row">
-                            <div className="col-12">
-                              <div className="row mb-3">
-                                <div className="col-8"></div>
-                                <div className="col-4 text-end tblSearchBar position-relative">
-                                  <span>
-                                    <MdManageSearch />
-                                  </span>
-                                  <input
-                                    type="text"
-                                    placeholder="Search any field in table"
-                                    className="form-control form-control-sm"
-                                    onChange={(e) => handleSearchUnassignedMeasurement(e)}
-                                  ></input>
-                                </div>
-                              </div>
-                              <div className="portalTable">
-                                <DataTable
-                                  columns={unassignedMeasurementsColumns}
-                                  data={filteredUnassignedMeasurements}
-                                  pagination
-                                />
-                              </div>
+                            <div className="col-6">
+                              <h5 className="card-title">
+                                Assigned Measurements
+                              </h5>
                             </div>
-                          </div>
-                        </div>
-                      </Modal.Body>
-                      <Modal.Footer>
-                        <div className="container">
-                          <div className="row">
-                            <div className="col-12 text-right">
-                              <Button
-                                variant="secondary"
-                                onClick={() => setIsOpenAssignMeasurement(false)}
+                            <div className="col-6 text-right">
+                              <button
+                                className="btn btn-primary"
+                                onClick={() => setIsOpenAssignMeasurement(true)}
                               >
-                                Close
-                              </Button>
-                            </div>
-                          </div>
-                        </div>
-                      </Modal.Footer>
-                    </Modal>
-                  </div>
-                </div>
-              </div>
-
-              <div className="card-body">
-                <div className="row mb-3">
-                  <div className="col-8"></div>
-                  <div className="col-4 text-end tblSearchBar position-relative">
-                    <span>
-                      <MdManageSearch />
-                    </span>
-                    <input
-                      type="text"
-                      placeholder="Search any field in table"
-                      className="form-control form-control-sm"
-                      onChange={(e) => handlSearchAssignedMeasurement(e)}
-                    ></input>
-                  </div>
-                </div>
-                <div className="portalTable">
-                  <DataTable
-                    columns={assignedMeasurementsColumns}
-                    data={filteredAssignedMeasurements}
-                    pagination
-                  />
-                </div>
-              </div>
-            </div>
-            <br />
-            <div className="card">
-              <div className="card-header">
-                <div className="row">
-                  <div className="col-6">
-                    <h5 className="card-title">Assigned Sizes</h5>
-                  </div>
-                  <div className="col-6 text-right">
-                    <button
-                      className="btn btn-primary"
-                      onClick={() => setIsOpenAssignSize(true)}
-                    >
-                      Assign Size
-                    </button>
-                    <Modal
-                      dialogClassName="w-max"
-                      show={isOpenAssignSize}
-                      onHide={() => setIsOpenAssignSize(false)}
-                    >
-                      <Modal.Header closeButton>
-                        <Modal.Title>Assign Request</Modal.Title>
-                      </Modal.Header>
-                      <Modal.Body>
-                        <div className="container">
-                          <div className="row">
-                            <div className="col-12">
-                              <div className="row mb-3">
-                                <div className="col-8"></div>
-                                <div className="col-4 text-end tblSearchBar position-relative">
-                                  <span>
-                                    <MdManageSearch />
-                                  </span>
-                                  <input
-                                    type="text"
-                                    placeholder="Search any field in table"
-                                    className="form-control form-control-sm"
-                                    onChange={(e) => handleSearchUnassignedSizes(e)}
-                                  ></input>
-                                </div>
-                              </div>
-                              <div className="portalTable">
-                                <DataTable
-                                  columns={unassignedSizesColumns}
-                                  data={filteredUnassignedSizes}
-                                  pagination
-                                />
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </Modal.Body>
-                      <Modal.Footer>
-                        <div className="container">
-                          <div className="row">
-                            <div className="col-12 text-right">
-                              <Button
-                                variant="secondary"
-                                onClick={() => setIsOpenAssignSize(false)}
+                                Assign Measurement
+                              </button>
+                              <Modal
+                                dialogClassName="w-max"
+                                show={isOpenAssignMeasurement}
+                                onHide={() => setIsOpenAssignMeasurement(false)}
                               >
-                                Close
-                              </Button>
+                                <Modal.Header closeButton>
+                                  <Modal.Title>Assign Request</Modal.Title>
+                                </Modal.Header>
+                                <Modal.Body>
+                                  <div className="container">
+                                    <div className="row">
+                                      <div className="col-12">
+                                        <div className="row mb-3">
+                                          <div className="col-8"></div>
+                                          <div className="col-4 text-end tblSearchBar position-relative">
+                                            <span>
+                                              <MdManageSearch />
+                                            </span>
+                                            <input
+                                              type="text"
+                                              placeholder="Search any field in table"
+                                              className="form-control form-control-sm"
+                                              onChange={(e) =>
+                                                handleSearchUnassignedMeasurement(
+                                                  e
+                                                )
+                                              }
+                                            ></input>
+                                          </div>
+                                        </div>
+                                        <div className="portalTable">
+                                          <DataTable
+                                            columns={
+                                              unassignedMeasurementsColumns
+                                            }
+                                            data={
+                                              filteredUnassignedMeasurements
+                                            }
+                                            pagination
+                                          />
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </Modal.Body>
+                                <Modal.Footer>
+                                  <div className="container">
+                                    <div className="row">
+                                      <div className="col-12 text-right">
+                                        <Button
+                                          variant="secondary"
+                                          onClick={() =>
+                                            setIsOpenAssignMeasurement(false)
+                                          }
+                                        >
+                                          Close
+                                        </Button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </Modal.Footer>
+                              </Modal>
                             </div>
                           </div>
                         </div>
-                      </Modal.Footer>
-                    </Modal>
-                  </div>
-                </div>
-              </div>
 
-              <div className="card-body">
-                <div className="row mb-3">
-                  <div className="col-8"></div>
-                  <div className="col-4 text-end tblSearchBar position-relative">
-                    <span>
-                      <MdManageSearch />
-                    </span>
-                    <input
-                      type="text"
-                      placeholder="Search any field in table"
-                      className="form-control form-control-sm"
-                      onChange={(e) => handleSearchAssignedSizes(e)}
-                    ></input>
-                  </div>
-                </div>
-                <div className="portalTable">
-                  <DataTable
-                    columns={assignedSizesColumns}
-                    data={filteredAssignedSizes}
-                    pagination
-                  />
-                </div>
-                </div>
-              </div>
+                        <div className="card-body">
+                          <div className="row mb-3">
+                            <div className="col-8"></div>
+                            <div className="col-4 text-end tblSearchBar position-relative">
+                              <span>
+                                <MdManageSearch />
+                              </span>
+                              <input
+                                type="text"
+                                placeholder="Search any field in table"
+                                className="form-control form-control-sm"
+                                onChange={(e) =>
+                                  handlSearchAssignedMeasurement(e)
+                                }
+                              ></input>
+                            </div>
+                          </div>
+                          <div className="portalTable">
+                            <DataTable
+                              columns={assignedMeasurementsColumns}
+                              data={filteredAssignedMeasurements}
+                              pagination
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      <br />
+                      <div className="card">
+                        <div className="card-header">
+                          <div className="row">
+                            <div className="col-6">
+                              <h5 className="card-title">Assigned Sizes</h5>
+                            </div>
+                            <div className="col-6 text-right">
+                              <button
+                                className="btn btn-primary"
+                                onClick={() => setIsOpenAssignSize(true)}
+                              >
+                                Assign Size
+                              </button>
+                              <Modal
+                                dialogClassName="w-max"
+                                show={isOpenAssignSize}
+                                onHide={() => setIsOpenAssignSize(false)}
+                              >
+                                <Modal.Header closeButton>
+                                  <Modal.Title>Assign Request</Modal.Title>
+                                </Modal.Header>
+                                <Modal.Body>
+                                  <div className="container">
+                                    <div className="row">
+                                      <div className="col-12">
+                                        <div className="row mb-3">
+                                          <div className="col-8"></div>
+                                          <div className="col-4 text-end tblSearchBar position-relative">
+                                            <span>
+                                              <MdManageSearch />
+                                            </span>
+                                            <input
+                                              type="text"
+                                              placeholder="Search any field in table"
+                                              className="form-control form-control-sm"
+                                              onChange={(e) =>
+                                                handleSearchUnassignedSizes(e)
+                                              }
+                                            ></input>
+                                          </div>
+                                        </div>
+                                        <div className="portalTable">
+                                          <DataTable
+                                            columns={unassignedSizesColumns}
+                                            data={filteredUnassignedSizes}
+                                            pagination
+                                          />
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </Modal.Body>
+                                <Modal.Footer>
+                                  <div className="container">
+                                    <div className="row">
+                                      <div className="col-12 text-right">
+                                        <Button
+                                          variant="secondary"
+                                          onClick={() =>
+                                            setIsOpenAssignSize(false)
+                                          }
+                                        >
+                                          Close
+                                        </Button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </Modal.Footer>
+                              </Modal>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="card-body">
+                          <div className="row mb-3">
+                            <div className="col-8"></div>
+                            <div className="col-4 text-end tblSearchBar position-relative">
+                              <span>
+                                <MdManageSearch />
+                              </span>
+                              <input
+                                type="text"
+                                placeholder="Search any field in table"
+                                className="form-control form-control-sm"
+                                onChange={(e) => handleSearchAssignedSizes(e)}
+                              ></input>
+                            </div>
+                          </div>
+                          <div className="portalTable">
+                            <DataTable
+                              columns={assignedSizesColumns}
+                              data={filteredAssignedSizes}
+                              pagination
+                            />
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -964,13 +1007,6 @@ return false;
             </form>
           </div>
         </div>
-        <ToastContainer
-          position="top-right"
-          autoClose={5000}
-          hideProgressBar={true}
-          newestOnTop={false}
-          closeOnClick
-        />
       </div>
     </div>
   );

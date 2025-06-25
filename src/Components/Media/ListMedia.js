@@ -1,43 +1,24 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Variables } from "../../Variations/Variations";
 import Util from "../../Classes/Util";
 import { Modal, Button } from "react-bootstrap";
-import Pagination from "../Products/Pagination/Pagination";
+import ReactPaginate from "react-paginate";
 import { toast } from "react-toastify";
-import { PaginatedList } from "react-paginated-list";
 import { AiOutlineRight } from "react-icons/ai";
 import { MdManageSearch } from "react-icons/md";
+
 const ListMedia = () => {
   const permissions = Util.decrypt(localStorage.getItem("Permissions"));
-  const [showImageDetails, setShowImageDetails] = useState(false);
-  const [imageDetails, setImageDetails] = useState("");
   const [Media, setMedia] = useState([]);
-  const [filteredData, setFilteredData] = useState(Media);
-  const [show, setShow] = useState(0);
-  let NUM_OF_RECORDS = filteredData.length;
+  const [filteredData, setFilteredData] = useState([]);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [showImageDetails, setShowImageDetails] = useState(false);
+  const [imageDetails, setImageDetails] = useState(null);
+  const LIMIT = 18;
 
-  let LIMIT = 18;
-  const handleSearch = (event) => {
-    let value = event.target.value.toLowerCase();
-    let result = [];
-    if (value === "") {
-      result = Media;
-    } else {
-      result = Media.filter((data) => {
-        return data.ImageTitle.search(value) != -1;
-      });
-    }
-
-    setFilteredData(result);
-  };
-
-  function handleImageDetails(image) {
-    setImageDetails(image);
-    setShowImageDetails(true);
-  }
-
-  function fetchMedia() {
+  // Fetch and initialize
+  useEffect(() => {
     fetch(Variables.API_URL + "UploadMedia/GetMedia", {
       method: "GET",
       headers: {
@@ -45,252 +26,173 @@ const ListMedia = () => {
         "Content-Type": "application/json",
       },
     })
-      .then((Response) => Response.json())
-      .then((Result) => {
-        setMedia(Result);
-        setFilteredData(Result);
+      .then((res) => res.json())
+      .then((result) => {
+        setMedia(result);
+        setFilteredData(result);
       });
-  }
+  }, []);
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const currentData = filteredData.slice(
-    (currentPage - 1) * LIMIT,
-    (currentPage - 1) * LIMIT + LIMIT
-  );
+  // Reset to first page on new filter
+  useEffect(() => {
+    setCurrentPage(0);
+  }, [filteredData]);
 
-  const onPageChanged = useCallback(
-    (event, page) => {
-      event.preventDefault();
-      setCurrentPage(page);
-    },
-    [setCurrentPage]
-  );
-  const DeleteMedia = async () => {
-    let response = await fetch(
-      Variables.API_URL + "UploadMedia/DeleteMedia/" + imageDetails.MediaId,
-      {
-        method: "Delete",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          "Access-Control-Allow-Origin": Variables.API_URL,
-        },
-      }
+  const handleSearch = (e) => {
+     setCurrentPage(0);
+    const q = e.target.value.toLowerCase();
+    setFilteredData(
+      q === ""
+        ? Media
+        : Media.filter((m) => m.ImageTitle.toLowerCase().includes(q))
     );
-    let result = await response.json();
-    if (response.ok) {
-      toast.success(result);
+  };
+
+  const handleImageDetails = (img) => {
+    setImageDetails(img);
+    setShowImageDetails(true);
+  };
+
+  const DeleteMedia = async () => {
+    const res = await fetch(
+      `${Variables.API_URL}UploadMedia/DeleteMedia/${imageDetails.MediaId}`,
+      { method: "DELETE", headers: { Accept: "application/json" } }
+    );
+    const msg = await res.json();
+    if (res.ok) {
+      toast.success(msg);
       setShowImageDetails(false);
-      setImageDetails("");
-      fetchMedia();
+      setImageDetails(null);
+      // refetch
+      const refreshed = await fetch(
+        Variables.API_URL + "UploadMedia/GetMedia"
+      ).then((r) => r.json());
+      setMedia(refreshed);
+      setFilteredData(refreshed);
     } else {
-      toast.error("Please Check With Administrator");
+      toast.error("Please check with the administrator");
     }
   };
-  useEffect(() => {
-    fetchMedia();
-  }, []);
+
+  // Pagination logic
+  const offset = currentPage * LIMIT;
+  const currentData = filteredData.slice(offset, offset + LIMIT);
+  const pageCount = Math.ceil(filteredData.length / LIMIT);
+
   return (
     <div className="rightSide">
       <div className="container-fluid mt-3">
-        <div className="row">
-          <div className="col-12">
+        {/* Header & Breadcrumb */}
+        <div className="row mb-3">
+          <div className="col-6">
             <h2>Media Library</h2>
             <ul className="portalPath">
-              <li>Home <AiOutlineRight /></li>
+              <li>
+                Home <AiOutlineRight />
+              </li>
               <li>Media Library</li>
             </ul>
           </div>
-        </div>
-        <div className="row">
-          <div className="col-lg-12">
-            <div className="card">
-              <div className="card-body">
-                <div className="col-12">
-                  <div className="row mb-3">
-                    <div className="col-4 text-end tblSearchBar position-relative">
-                      <span>
-                        <MdManageSearch />
-                      </span>
-                      <input
-                        type="text"
-                        placeholder="Search by name"
-                        className="form-control form-control-sm"
-                        onChange={(e) => handleSearch(e)}
-                      ></input>
-                    </div>
-                    <div className="col-8 text-end">
-                    {permissions.UploadMedia === true ? (
-                    <NavLink to="/Media/0" className="btn btn-primary">
-                      Add New
-                    </NavLink>
-                  ) : null}
-                    </div>
-                  </div>
-                </div>
-                <br />
-                <div className="col-12">
-                  <div className="row">
-                    <PaginatedList
-                      list={filteredData}
-                      itemsPerPage={18}
-                      displayRange={2}
-                      showPrev={false}
-                      showNext={false}
-                      renderList={(list) => (
-                        <>
-                          <div className="row">
-                            {list.map((image, id) => {
-                              return (
-                                <div className="col-2" key={image.MediaId}>
-                                  <div className="imagecontainer">
-                                    <div className="form-check">
-                                      <button
-                                        className="btn "
-                                        onClick={() =>
-                                          handleImageDetails(image)
-                                        }
-                                      >
-                                        <label className="form-check-label">
-                                          <img
-                                            alt="media"
-                                            className="form-control"
-                                            src={
-                                              Variables.API_PUBLISHED +
-                                              image.Image
-                                            }
-                                          />
-                                        </label>
-                                      </button>
-                                    </div>
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </>
-                      )}
-                    />
-                  </div>
-                </div>
-
-              </div>
-              {showImageDetails === true ? (
-                <Modal
-                  show={showImageDetails}
-                  fullscreen={false}
-                  onHide={() => setShowImageDetails(false)}
-                >
-                  <Modal.Header closeButton>
-                    <Modal.Title>Image Details</Modal.Title>
-                  </Modal.Header>
-                  <Modal.Body>
-                    <div className="col-12">
-                      <div className="row">
-                        <div className="col-12">
-                          <label style={{ fontWeight: "bolder" }}>
-                            {" "}
-                            Image Title :{" "}
-                          </label>{" "}
-                          {imageDetails.ImageTitle}
-                        </div>
-                        <div className="col-12">
-                          <label style={{ fontWeight: "bolder" }}>
-                            {" "}
-                            Image Path :{" "}
-                          </label>{" "}
-                          {imageDetails.Image}
-                        </div>
-                        <div className="col-12">
-                          <label style={{ fontWeight: "bolder" }}>
-                            {" "}
-                            Uploaded Date :{" "}
-                          </label>{" "}
-                          {imageDetails.UploadedDate}
-                        </div>
-                      </div>
-                    </div>
-                  </Modal.Body>
-                  <Modal.Footer>
-                    <div className="container">
-                      <div className="row">
-                        <div className="col-10"></div>
-                        <div className="col-1">
-                          <button
-                            className="btn btn-primary"
-                            onClick={() => setShow(imageDetails.MediaId)}
-                          >
-                            {" "}
-                            Delete{" "}
-                          </button>
-                        </div>
-                        <div className="col-1">
-                          <button
-                            className="btn btn-secondary"
-                            onClick={() => {
-                              setImageDetails("");
-                              setShowImageDetails(false);
-                            }}
-                          >
-                            {" "}
-                            Cancel{" "}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </Modal.Footer>
-                </Modal>
-              ) : null}
-              <Modal
-                show={imageDetails.MediaId === show}
-                onHide={() => setShow(0)}
-              >
-                <Modal.Header>
-                  <Modal.Title>Delete Request</Modal.Title>
-                </Modal.Header>
-                <Modal.Body>
-                  <div className="container">
-                    <div className="row">
-                      <p>
-                        Are you sure you want to
-                        <b> Delete</b> the media named{" "}
-                        <b>{imageDetails.ImageTitle}</b>?
-                      </p>
-                    </div>
-                  </div>
-                </Modal.Body>
-                <Modal.Footer>
-                  <div className="container">
-                    <div className="row">
-                      <div className="col-8"></div>
-
-                      {permissions.DeleteMedia && (<div className="col-2">
-                        <Button
-                          variant="primary"
-                          className="form-control"
-                          onClick={() => DeleteMedia()}
-                        >
-                          Yes
-                        </Button>
-                      </div>)}
-                      <div className="col-2">
-                        <Button
-                          variant="secondary"
-                          className="form-control"
-                          onClick={() => setShow(0)}
-                        >
-                          No
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                </Modal.Footer>
-              </Modal>
-            </div>
+          <div className="col-6 text-end">
+            {permissions.UploadMedia && (
+              <NavLink to="/Media/0" className="btn btn-primary">
+                Add New
+              </NavLink>
+            )}
           </div>
         </div>
+
+        {/* Search */}
+        <div className="row mb-3">
+          <div className="col-4 offset-8 text-end tblSearchBar position-relative">
+            <span>
+              <MdManageSearch />
+            </span>
+            <input
+              type="text"
+              placeholder="Search by name"
+              className="form-control form-control-sm"
+              onChange={handleSearch}
+            />
+          </div>
+        </div>
+
+        {/* Grid */}
+        <div className="row">
+          {currentData.map((image) => (
+            <div className="col-2" key={image.MediaId}>
+              <div className="imagecontainer">
+                <div className="form-check">
+                  <button
+                    className="btn"
+                    onClick={() => handleImageDetails(image)}
+                  >
+                    <img
+                      alt="media"
+                      className="form-control"
+                      src={Variables.API_PUBLISHED + image.Image}
+                    />
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        {/* Pagination */}
+        <div className="d-flex justify-content-center mt-4">
+          <ReactPaginate
+            pageCount={pageCount}
+            onPageChange={({ selected }) => setCurrentPage(selected)}
+            pageRangeDisplayed={4}
+            marginPagesDisplayed={1}
+            previousLabel={null}
+            nextLabel={null}
+            containerClassName="pagination"
+            pageClassName="page-item"
+            pageLinkClassName="page-link"
+            activeClassName="active"
+            breakLabel="..."
+          />
+        </div>
+
+        {/* Image Details Modal */}
+        {showImageDetails && (
+          <Modal
+            show={showImageDetails}
+            onHide={() => setShowImageDetails(false)}
+          >
+            <Modal.Header closeButton>
+              <Modal.Title>Image Details</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+              <p>
+                <strong>Title:</strong> {imageDetails.ImageTitle}
+              </p>
+              <p>
+                <strong>Path:</strong> {imageDetails.Image}
+              </p>
+              <p>
+                <strong>Uploaded:</strong> {imageDetails.UploadedDate}
+              </p>
+            </Modal.Body>
+            <Modal.Footer>
+              {permissions.DeleteMedia && (
+                <Button variant="danger" onClick={DeleteMedia}>
+                  Delete
+                </Button>
+              )}
+              <Button
+                variant="secondary"
+                onClick={() => setShowImageDetails(false)}
+              >
+                Cancel
+              </Button>
+            </Modal.Footer>
+          </Modal>
+        )}
       </div>
     </div>
   );
 };
+
 export default ListMedia;

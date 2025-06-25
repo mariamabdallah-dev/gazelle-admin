@@ -12,8 +12,7 @@ import {
   Spinner,
   NavLink,
 } from "react-bootstrap";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import Util from "../../Classes/Util";
 import { Variables } from "../../Variations/Variations";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
@@ -763,17 +762,6 @@ function ListOrders() {
             </div>
           </div>
         </div>
-        <ToastContainer
-          position="top-right"
-          autoClose={5000}
-          hideProgressBar={false}
-          newestOnTop={true}
-          closeOnClick
-          rtl={false}
-          pauseOnFocusLoss
-          draggable
-          pauseOnHover
-        />
       </div>
     </div>
   );
