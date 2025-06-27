@@ -4,7 +4,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import Loader from "../../Layout/Loader";
 import { Variables } from "../../Variations/Variations";
 import { MdManageSearch, MdOutlineArrowRightAlt } from "react-icons/md";
-import ReactTooltip from "react-tooltip";
+import { Tooltip as ReactTooltip } from 'react-tooltip'
 import { AiOutlineRight } from "react-icons/ai";
 
 const ListBrandsForSizeChart = () => {

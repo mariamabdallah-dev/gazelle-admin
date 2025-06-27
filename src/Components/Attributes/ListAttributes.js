@@ -9,7 +9,7 @@ import { Variables } from "../../Variations/Variations";
 import { toast } from "react-toastify";
 import { BiEdit, BiShowAlt, BiHide, BiTrash } from 'react-icons/bi';
 import { AiOutlineCheck, AiOutlineClose, AiOutlineRight } from 'react-icons/ai';
-import ReactTooltip from "react-tooltip";
+import { Tooltip as ReactTooltip } from 'react-tooltip'
 import Util from "../../Classes/Util";
 import { Button, Modal } from "react-bootstrap";
 const ListAttributes = () => {

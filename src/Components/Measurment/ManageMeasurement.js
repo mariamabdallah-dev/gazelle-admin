@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import { useParams, NavLink, useNavigate, Link } from 'react-router-dom'
-import Multiselect from 'multiselect-react-dropdown'
 import { Variables } from '../../Variations/Variations'
 import { toast } from 'react-toastify';
 import DataTable from "react-data-table-component";
@@ -30,7 +29,7 @@ const ManageMeasurement = () => {
     return false;
   }
   function handleSubmit(e) {
-    //debugger;
+    
     if (IsValid()) {
       e.preventDefault();
       if (MeasurementID == 0) {

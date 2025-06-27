@@ -17,7 +17,7 @@ import { BsEnvelopeOpen, BsEnvelope } from "react-icons/bs";
 import { MdManageSearch } from "react-icons/md";
 import DataTable from "react-data-table-component";
 import { Variables } from "../../Variations/Variations";
-import ReactTooltip from "react-tooltip";
+import { Tooltip as ReactTooltip } from 'react-tooltip'
 import { toast } from "react-toastify";
 import { Button, Modal } from "react-bootstrap";
 import { useNavigate } from "react-router";

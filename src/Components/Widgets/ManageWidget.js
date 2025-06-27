@@ -1,77 +1,85 @@
-
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate, useParams } from "react-router-dom";
+import Select from "react-select";
 import { Button, Modal } from "react-bootstrap";
 import { Variables } from "../../Variations/Variations";
 import { toast } from "react-toastify";
-import Multiselect from "multiselect-react-dropdown";
 import DataTable from "react-data-table-component";
-import { MdOutlineAssignmentReturned, MdOutlineDelete, MdManageSearch } from 'react-icons/md'
-import { AiOutlineRight } from 'react-icons/ai'
+import {
+  MdOutlineAssignmentReturned,
+  MdOutlineDelete,
+  MdManageSearch,
+} from "react-icons/md";
+import { AiOutlineRight } from "react-icons/ai";
 
 const ManageWidget = () => {
-  let { WidgetID } = useParams();
-  let navigate = useNavigate();
-  const [name, setName] = useState("")
-  const [allCategories, setAllCategories] = useState([])
-  const [selectedCategories, setSelectedCategories] = useState([])
+  const { WidgetID } = useParams();
+  const navigate = useNavigate();
+
+  // ---- State ----
+  const [name, setName] = useState("");
+  const [url, setUrl] = useState("");
+  const [allCategories, setAllCategories] = useState([]);
+  const [selectedCategories, setSelectedCategories] = useState([]);
+
+  const [unassignedAttributeValues, setUnassignedAttributeValues] = useState(
+    []
+  );
+  const [
+    filteredUnassignedAttributeValues,
+    setFilteredUnassignedAttributeValues,
+  ] = useState([]);
   const [assignedAttributeValues, setAssignedAttributeValues] = useState([]);
-  const [filteredAssignedAttributeValues, setFilteredAssignedAttributeValues] = useState([]);
-  const [unassignedAttributeValues, setUnassignedAttributeValues] = useState([]);
-  const [filteredUnassignedAttributeValues, setFilteredUnassignedAttributeValues] = useState([]);
-  const [isOpenUnAssignedAttributeValues, setisOpenUnAssignedAttributeValues] = useState(false)
-  const[url,setUrl]=useState("")
+  const [filteredAssignedAttributeValues, setFilteredAssignedAttributeValues] =
+    useState([]);
+  const [isOpenUnAssignedAttributeValues, setIsOpenUnAssignedAttributeValues] =
+    useState(false);
 
+  // ---- react-select setup ----
+  const categoryOptions = allCategories.map((cat) => ({
+    value: cat.CategoryId,
+    label: cat.CategoryName,
+  }));
+  const selectedCategoryOptions = (selectedCategories || []).map((cat) => ({
+    value: cat.CategoryId,
+    label: cat.CategoryName,
+  }));
 
-  const unassignedAttributeValuesColumns = [
+  // ---- DataTable columns ----
+  const unassignedCols = [
+    { name: "ID", selector: (row) => row.AttributeValueId, sortable: true },
     {
-      name: "ID",
-      selector: (row) => row.AttributeValueId,
-      sortable: true,
-    },
-    {
-      name: " Attribute Value  ",
+      name: "Attribute Value",
       selector: (row) => row.AttributeValueName,
       sortable: true,
     },
-    {
-      name: " Attribute  ",
-      selector: (row) => row.Attribute1,
-      sortable: true,
-    },
-
+    { name: "Attribute", selector: (row) => row.Attribute1, sortable: true },
     {
       name: "Assign",
-      selector: (row) => (
-        <button className="btn btn-outline-secondary btn-sm" onClick={() => AssignAttributeValue(row)}>
+      cell: (row) => (
+        <button
+          className="btn btn-outline-secondary btn-sm"
+          onClick={() => assignAttributeValue(row)}
+        >
           <MdOutlineAssignmentReturned />
         </button>
       ),
     },
   ];
-  const assignedAttributeValuesColumns = [
+  const assignedCols = [
+    { name: "ID", selector: (row) => row.AttributeValueId, sortable: true },
     {
-      name: "ID",
-      selector: (row) => row.AttributeValueId,
-      sortable: true,
-    },
-    {
-      name: " Attribute Value ",
+      name: "Attribute Value",
       selector: (row) => row.AttributeValueName,
       sortable: true,
     },
+    { name: "Attribute", selector: (row) => row.Attribute1, sortable: true },
     {
-      name: " Attribute  ",
-      selector: (row) => row.Attribute1,
-      sortable: true,
-    },
-
-    {
-      name: "UnAssign",
-      selector: (row) => (
+      name: "Unassign",
+      cell: (row) => (
         <button
           className="btn btn-outline-danger btn-sm"
-          onClick={() => UnAssignAttributeValue(row.AttributeValueId)}
+          onClick={() => unassignAttributeValue(row.AttributeValueId)}
         >
           <MdOutlineDelete />
         </button>
@@ -79,428 +87,362 @@ const ManageWidget = () => {
     },
   ];
 
+  // ---- Fetch functions ----
+  async function fetchUnassignedAttributeValues() {
+    const res = await fetch(
+      `${Variables.API_URL}Widgets/GetUnAssignedAttributeValues/${WidgetID}`
+    );
+    if (res.ok) {
+      const list = await res.json();
+      setUnassignedAttributeValues(list);
+      setFilteredUnassignedAttributeValues(list);
+    }
+  }
 
-  async function AssignAttributeValue(row) {
-    let response = await fetch(
-      Variables.API_URL +
-      "Widgets/AssignAttributeValueToWidget",
+  async function fetchAssignedAttributeValues() {
+    const res = await fetch(
+      `${Variables.API_URL}Widgets/GetAssignedAttributeValues/${WidgetID}`
+    );
+    if (res.ok) {
+      const list = await res.json();
+      setAssignedAttributeValues(list);
+      setFilteredAssignedAttributeValues(list);
+    }
+  }
+
+  async function fetchAssignedCategories() {
+    const res = await fetch(
+      `${Variables.API_URL}Widgets/GetAssignedCategories/${WidgetID}`
+    );
+    if (res.ok) {
+      const list = await res.json();
+      setSelectedCategories(list || []);
+    }
+  }
+
+  async function loadWidget(id) {
+    const res = await fetch(`${Variables.API_URL}Widgets/GetWidget/${id}`);
+    if (res.ok) {
+      const data = await res.json();
+      setName(data.Title);
+      setUrl(data.Url);
+      setSelectedCategories(data.Categories || []);
+    }
+  }
+
+  async function loadCategories() {
+    const res = await fetch(`${Variables.API_URL}Category/GetCategories`);
+    if (res.ok) {
+      setAllCategories(await res.json());
+    }
+  }
+
+  // ---- Assign / Unassign handlers ----
+  async function assignAttributeValue(row) {
+    const res = await fetch(
+      `${Variables.API_URL}Widgets/AssignAttributeValueToWidget`,
       {
-        method: "Post",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           AttributeValueId: row.AttributeValueId,
           WidgetId: WidgetID,
         }),
       }
     );
-    let result = await response.json();
-    if (response.status === 200) {
-      toast.success(result);
-      fecthUnAssignedAttributeValues();
-      fetchAssignedAttributeValues();
-
-      setisOpenUnAssignedAttributeValues(false);
+    const msg = await res.text();
+    if (res.ok) {
+      toast.success(msg);
+      await fetchUnassignedAttributeValues();
+      await fetchAssignedAttributeValues();
+      setIsOpenUnAssignedAttributeValues(false);
     } else {
-      toast.error(result);
+      toast.error(msg);
     }
   }
 
-  async function UnAssignAttributeValue(AttributeValueId) {
-    let response = await fetch(
-      Variables.API_URL +
-      "Widgets/UnassignAttributeValueToWidget",
+  async function unassignAttributeValue(id) {
+    const res = await fetch(
+      `${Variables.API_URL}Widgets/UnassignAttributeValueToWidget`,
       {
-        method: "Delete",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          AttributeValueId: AttributeValueId,
-          WidgetId: WidgetID,
-        }),
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ AttributeValueId: id, WidgetId: WidgetID }),
       }
     );
-    let result = await response.json();
-    if (response.status === 200) {
-      toast.success(result);
-      fetchAssignedAttributeValues();
-      fecthUnAssignedAttributeValues();
+    const msg = await res.text();
+    if (res.ok) {
+      toast.success(msg);
+      await fetchAssignedAttributeValues();
+      await fetchUnassignedAttributeValues();
     } else {
-      toast.error(result);
+      toast.error(msg);
     }
   }
-  const fecthUnAssignedAttributeValues = async () => {
-    let response, result;
-    response = await fetch(
-      Variables.API_URL +
-      "Widgets/GetUnAssignedAttributeValues/" +
-      WidgetID
+
+  // ---- Search filters ----
+  function handleSearchUnassignedValues(e) {
+    const v = e.target.value.toLowerCase();
+    setFilteredUnassignedAttributeValues(
+      unassignedAttributeValues.filter((i) =>
+        i.AttributeValueName.toLowerCase().includes(v)
+      )
     );
-    result = await response.json();
-    if (response.status === 200) {
+  }
 
-      setUnassignedAttributeValues(result);
-      setFilteredUnassignedAttributeValues(result);
-    }
-  };
-  const fetchAssignedAttributeValues = async () => {
-    let response, result;
-    response = await fetch(
-      Variables.API_URL +
-      "Widgets/GetAssignedAttributeValues/" +
-      WidgetID
+  function handleSearchAssignedValues(e) {
+    const v = e.target.value.toLowerCase();
+    setFilteredAssignedAttributeValues(
+      assignedAttributeValues.filter((i) =>
+        i.AttributeValueName.toLowerCase().includes(v)
+      )
     );
-    result = await response.json();
-    setAssignedAttributeValues(result);
-    setFilteredAssignedAttributeValues(result);
-
-  };
-
-  function handleSearchAssignedAttributeValues(e) {
-    let value = e.target.value.toLowerCase();
-    let result = [];
-    result = assignedAttributeValues.filter((data) => {
-      return data.AttributeValueName.toLowerCase().search(value) != -1;
-    });
-    setFilteredAssignedAttributeValues(result);
   }
-  function handleSearchUnAssignedAttributeValues(e) {
-    let value = e.target.value.toLowerCase();
-    let result = [];
-    result = unassignedAttributeValues.filter((data) => {
-      return data.AttributeValueName.toLowerCase().search(value) != -1;
-    });
-    setFilteredUnassignedAttributeValues(result);
-  }
-  function IsValid() {
-    if (name == "") {
-      toast.error("Widget Name Required");
-      document.getElementById("name").focus();
+
+  // ---- Validation ----
+  function isValid() {
+    if (!name.trim()) {
+      toast.error("Widget Title Required");
       return false;
     }
-    if (selectedCategories.length == 0) {
-      toast.error("Please assign a category")
+    if (!selectedCategories.length) {
+      toast.error("Please assign at least one category");
       return false;
     }
-    return true
+    return true;
   }
 
-
-  function HandleSubmit(e) {
-    debugger;
+  // ---- Save (Add / Update) ----
+  async function handleSubmit(e) {
     e.preventDefault();
-    if (IsValid()) {
-      if (WidgetID == 0) {
-        const addwiget = async () => {
-          let response = await fetch(Variables.API_URL + "Widgets/AddWidget", {
-            method: "Post",
-            headers: {
-              Accept: "application/json",
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              Title: name,
-              IsPublished: false,
-              Url:url
-            }),
-          });
-          let result = await response.json();
-          if (response.status === 200) {
+    if (!isValid()) return;
 
-            const URL = Variables.API_URL + "Widgets/AssignCategoryToWidget/" + result;
-            fetch(URL, {
-              method: 'Post',
-              headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify(
-                selectedCategories.map((item) => ({
-                  WidgetId: result,
-                  CategoryId: item.CategoryId,
-                }))
-              ),
-            }).then(response => {
-              if (response.ok) {
-                toast.success("Added Successfully")
-                navigate("/Widgets/" + result)
-              }
-              else {
-                toast.error(response);
-              }
-            })
+    try {
+      let widgetId;
 
-
-          }
-          else {
-            toast.error(result);
-          }
-        }
-        setTimeout(() => {
-          (async () => await addwiget())();
-        }, 100);
-      }
-      else {
-
-        const URL = Variables.API_URL + "Widgets/UpdateWidget/" + WidgetID;
-        fetch(URL, {
-          method: 'Put',
-          headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json',
-          },
+      // Add vs Update
+      if (WidgetID === "0") {
+        const addRes = await fetch(`${Variables.API_URL}Widgets/AddWidget`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             Title: name,
-            Url:url
-
-          })
-        }).then(response => {
-          if (response.ok) {
-
-            const URL = Variables.API_URL + "Widgets/AssignCategoryToWidget/" + WidgetID;
-            fetch(URL, {
-              method: 'Post',
-              headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify(
-                selectedCategories.map((item) => ({
-                  WidgetId: WidgetID,
-                  CategoryId: item.CategoryId,
-                }))
-              ),
-            }).then(response => {
-              if (response.ok) {
-                toast.success("Added Successfully")
-                navigate("/Widgets")
-              }
-              else {
-                toast.error(response);
-              }
-            })
-
-
+            Url: url,
+            IsPublished: false,
+          }),
+        });
+        if (!addRes.ok) {
+          throw new Error(await addRes.text());
+        }
+        widgetId = await addRes.json();
+        toast.success("Widget added successfully");
+      } else {
+        const updRes = await fetch(
+          `${Variables.API_URL}Widgets/UpdateWidget/${WidgetID}`,
+          {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ Title: name, Url: url }),
           }
-          else {
-            toast.error(response);
-          }
-        })
-
-
-
+        );
+        if (!updRes.ok) {
+          throw new Error(await updRes.text());
+        }
+        widgetId = WidgetID;
+        toast.success("Widget updated successfully");
       }
+
+      // Assign categories
+      const assignRes = await fetch(
+        `${Variables.API_URL}Widgets/AssignCategoryToWidget/${widgetId}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(
+            selectedCategories.map((cat) => ({
+              WidgetId: widgetId,
+              CategoryId: cat.CategoryId,
+            }))
+          ),
+        }
+      );
+      if (!assignRes.ok) {
+        throw new Error("Failed to assign categories");
+      }
+
+      navigate(WidgetID === "0" ? `/Widgets/${widgetId}` : "/Widgets");
+    } catch (err) {
+      toast.error(err.message);
     }
   }
-  async function GetWidget(id) {
-    const URL = Variables.API_URL + "Widgets/GetWidget/" + id;
-    const response = await fetch(URL);
-    if (!response.ok) throw Error("Did Not Receive expected data");
-    const listItems = await response.json();
-    setName(listItems.Title);
-    setUrl(listItems.Url)
-    setAllCategories(listItems.Categories)
-  }
-  async function GetCategories() {
-    const URL = Variables.API_URL + "Category/GetCategories";
-    const response = await fetch(URL);
-    if (!response.ok) throw Error("Did Not Receive expected data");
-    const listItems = await response.json();
-    setAllCategories(listItems)
-  }
 
-  async function GetAssignedCategories(id) {
-    const URL = Variables.API_URL + "Widgets/GetAssignedCategories/" + id;
-    const response = await fetch(URL);
-    if (!response.ok) throw Error("Did Not Receive expected data");
-    const listItems = await response.json();
-    setSelectedCategories(listItems)
-  }
-
-
-  function handleCategories(e) {
-    setSelectedCategories(e)
-  }
-
-
+  // ---- Initial load ----
   useEffect(() => {
-    if (WidgetID != 0) {
-      GetWidget(WidgetID);
-      GetAssignedCategories(WidgetID);
-      fecthUnAssignedAttributeValues();
+    loadCategories();
+    if (WidgetID !== "0") {
+      loadWidget(WidgetID);
+      fetchAssignedCategories();
+      fetchUnassignedAttributeValues();
       fetchAssignedAttributeValues();
     }
-    GetCategories()
-  }, [])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-
+  // ---- Render ----
   return (
     <div className="rightSide">
       <div className="container-fluid mt-3">
-        <div className="row">
+        {/* Header */}
+        <div className="row mb-3">
           <div className="col-12">
-            <h2>{WidgetID == '0' ? 'Add' : 'Manage ' + name} Widget</h2>
+            <h2>{WidgetID === "0" ? "Add" : `Manage ${name}`} Widget</h2>
             <ul className="portalPath">
-              <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Widgets">Widgets <AiOutlineRight /></Link></li>
+              <li>
+                Home <AiOutlineRight />
+              </li>
+              <li>
+                <Link to="/Widgets">
+                  Widgets <AiOutlineRight />
+                </Link>
+              </li>
               <li>Manage Widget</li>
             </ul>
           </div>
         </div>
+
+        {/* Form */}
         <div className="row">
           <div className="col-12">
-            {/* <form> */}
             <div className="card">
               <div className="card-body">
-                <div className="row">
-                  <div className="col-12 text-end">
-                    <NavLink to='/Widgets' className='btn btn-secondary'>Cancel</NavLink>
-                    <button type="submit" className="btn btn-primary me-2" onClick={HandleSubmit}>Save</button>
-                  </div>
+                <div className="d-flex justify-content-end mb-3">
+                  <NavLink to="/Widgets" className="btn btn-secondary me-2">
+                    Cancel
+                  </NavLink>
+                  <button className="btn btn-primary" onClick={handleSubmit}>
+                    Save
+                  </button>
                 </div>
-                <div className="row">
+
+                <div className="row gy-3">
+                  <div className="col-lg-6">
+                    <label className="mb-2">
+                      Widget Title <span className="required">*</span>
+                    </label>
+                    <input
+                      id="name"
+                      className="form-control"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Widget Title"
+                    />
+                  </div>
+                  <div className="col-lg-6">
+                    <label className="mb-2">
+                      Widget URL <span className="required">*</span>
+                    </label>
+                    <input
+                      id="url"
+                      className="form-control"
+                      value={url}
+                      onChange={(e) => setUrl(e.target.value)}
+                      placeholder="Widget URL"
+                    />
+                  </div>
                   <div className="col-lg-12">
-                    <div className="row">
-                      <div className="col-lg-6">
-                        <label className="mb-2">Widget Title <span className="required">*</span></label>
-                        <input className="form-control" id="name" onChange={(e) => setName(e.target.value)} value={name} placeholder="Widget Title"/>
-                      </div>
-                      <div className="col-lg-6">
-                        <label className="mb-2">Widget Url <span className="required">*</span></label>
-                        <input className="form-control" id="url" onChange={(e) => setUrl(e.target.value)} value={url} placeholder="Widget Url" />
-                      </div>
-                      <div className="col-lg-12 mt-3">
-                        <label className="mb-2">Categories</label>
-                        <Multiselect
-                          options={allCategories}
-                          selectedValues={
-                            selectedCategories
-                          }
-                          dis
-                          displayValue="CategoryName"
-                          onSelect={handleCategories}
-                          onRemove={handleCategories}
-                          placeholder="Select Categories"
-                        />
-                      </div>
-
-
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-            <br />
-            <br />
-            {WidgetID != 0 &&
-              <div className="card">
-                <div className="card-header">
-                  <div className="row">
-                    <div className="col-6">
-                      <h5 className="card-title">Assigned Attribute Values</h5>
-                    </div>
-                    <div className="col-6 text-right">
-                      <button
-                        className="btn btn-primary"
-                        onClick={() => setisOpenUnAssignedAttributeValues(true)}
-                      >
-                        Assign Attribute Value
-                      </button>
-                      <Modal
-                        dialogClassName="w-max"
-                        show={isOpenUnAssignedAttributeValues}
-                        onHide={() => setisOpenUnAssignedAttributeValues(false)}
-
-                      >
-                        <Modal.Header closeButton>
-                          <Modal.Title>Assign Request</Modal.Title>
-                        </Modal.Header>
-                        <Modal.Body>
-                          <div className="container">
-                            <div className="row">
-                              <div className="col-12">
-                                <div className="row mb-3">
-                                  <div className="col-8"></div>
-                                  <div className="col-4 text-right tblSearchBar position-relative">
-                                    <span>
-                                      <MdManageSearch />
-                                    </span>
-                                    <input
-                                      type="text"
-                                      placeholder="Search any field in table"
-                                      className="form-control form-control-sm"
-                                      onChange={(e) => handleSearchUnAssignedAttributeValues(e)}
-                                    ></input>
-                                  </div>
-                                </div>
-                                <div className="portalTable">
-                                  <DataTable
-                                    columns={unassignedAttributeValuesColumns}
-                                    data={filteredUnassignedAttributeValues}
-                                    pagination
-                                  />
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </Modal.Body>
-                        <Modal.Footer>
-                          <div className="container">
-                            <div className="row">
-                              <div className="col-12 text-right">
-                                <Button
-                                  variant="secondary"
-                                  onClick={() =>
-                                    setisOpenUnAssignedAttributeValues(false)
-                                  }
-                                >
-                                  Close
-                                </Button>
-
-                              </div>
-                            </div>
-                          </div>
-                        </Modal.Footer>
-                      </Modal>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="card-body">
-                  <div className="row mb-3">
-                    <div className="col-8"></div>
-                    <div className="col-4 text-right tblSearchBar position-relative">
-                      <span>
-                        <MdManageSearch />
-                      </span>
-                      <input
-                        type="text"
-                        placeholder="Search any field in table"
-                        className="form-control form-control-sm"
-                        onChange={(e) => handleSearchAssignedAttributeValues(e)}
-                      ></input>
-                    </div>
-                  </div>
-                  <div className="portalTable">
-                    <DataTable
-                      columns={assignedAttributeValuesColumns}
-                      data={filteredAssignedAttributeValues}
-                      pagination
+                    <label className="mb-2">Categories</label>
+                    <Select
+                      isMulti
+                      options={categoryOptions}
+                      value={selectedCategoryOptions}
+                      placeholder="Select categories…"
+                      onChange={(opts) =>
+                        setSelectedCategories(
+                          (opts || []).map((o) => ({
+                            CategoryId: o.value,
+                            CategoryName: o.label,
+                          }))
+                        )
+                      }
                     />
                   </div>
                 </div>
               </div>
-            }
+            </div>
+
+            {/* Attribute Values Section */}
+            {WidgetID !== "0" && (
+              <div className="card mt-4">
+                <div className="card-header d-flex justify-content-between">
+                  <h5 className="card-title">Assigned Attribute Values</h5>
+                  <button
+                    className="btn btn-primary"
+                    onClick={() => setIsOpenUnAssignedAttributeValues(true)}
+                  >
+                    Assign Attribute Value
+                  </button>
+                </div>
+                <div className="card-body">
+                  <div className="row mb-3">
+                    <div className="col-8" />
+                    <div className="col-4 position-relative">
+                      <MdManageSearch className="position-absolute top-50 translate-middle-y ms-2" />
+                      <input
+                        type="text"
+                        className="form-control form-control-sm ps-5"
+                        placeholder="Search…"
+                        onChange={handleSearchAssignedValues}
+                      />
+                    </div>
+                  </div>
+                  <DataTable
+                    columns={assignedCols}
+                    data={filteredAssignedAttributeValues}
+                    pagination
+                  />
+                </div>
+
+                {/* Assign Modal */}
+                <Modal
+                  dialogClassName="w-max"
+                  show={isOpenUnAssignedAttributeValues}
+                  onHide={() => setIsOpenUnAssignedAttributeValues(false)}
+                >
+                  <Modal.Header closeButton>
+                    <Modal.Title>Assign Attribute Values</Modal.Title>
+                  </Modal.Header>
+                  <Modal.Body>
+                    <div className="position-relative mb-3">
+                      <MdManageSearch className="position-absolute top-50 translate-middle-y ms-2" />
+                      <input
+                        type="text"
+                        className="form-control form-control-sm ps-5"
+                        placeholder="Search…"
+                        onChange={handleSearchUnassignedValues}
+                      />
+                    </div>
+                    <DataTable
+                      columns={unassignedCols}
+                      data={filteredUnassignedAttributeValues}
+                      pagination
+                    />
+                  </Modal.Body>
+                  <Modal.Footer>
+                    <Button
+                      variant="secondary"
+                      onClick={() => setIsOpenUnAssignedAttributeValues(false)}
+                    >
+                      Close
+                    </Button>
+                  </Modal.Footer>
+                </Modal>
+              </div>
+            )}
           </div>
         </div>
       </div>
-    </div >
-  )
+    </div>
+  );
 };
 
 export default ManageWidget;

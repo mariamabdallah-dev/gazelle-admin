@@ -7,7 +7,7 @@ const ProductCategories = (props) => {
 
     // get list of categories with sub
     const GetCategories = () => {
-        //debugger;
+        
         const URL = Variables.API_URL + "Category/GetListCategories";
         fetch(URL, {
             method: "GET",

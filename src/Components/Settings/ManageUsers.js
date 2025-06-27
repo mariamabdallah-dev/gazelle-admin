@@ -62,7 +62,7 @@ const ManageUsers = () => {
   }
 
   const HandleSubmit = async (e) => {
-    debugger
+    
     if (IsValid()) {
       if (UserID == 0) {
         let response = await fetch(Variables.API_URL + "User/UserRegistration", {

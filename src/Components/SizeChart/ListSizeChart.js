@@ -4,7 +4,7 @@ import DataTable from "react-data-table-component";
 import { NavLink, useNavigate } from "react-router-dom";
 import { AiOutlineEdit, AiOutlineRight } from "react-icons/ai";
 import Loader from "../../Layout/Loader";
-import ReactTooltip from "react-tooltip";
+import { Tooltip as ReactTooltip } from 'react-tooltip'
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
 import { MdManageSearch, MdOutlineDelete } from "react-icons/md";

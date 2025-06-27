@@ -31,7 +31,7 @@ const ManageSenders = () => {
 
 
 function HandleSubmit(e) {
-    //debugger;
+    
     e.preventDefault();
     if (IsValid() == true) {
         if(SenderID == 0){

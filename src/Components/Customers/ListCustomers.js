@@ -5,7 +5,7 @@ import { Variables } from "../../Variations/Variations"
 import { BiShowAlt, BiCheck, BiX, BiTrash } from 'react-icons/bi'
 import { ToastContainer, toast } from 'react-toastify';
 import { GrLock, GrUnlock } from 'react-icons/gr';
-import ReactTooltip from "react-tooltip";
+import { Tooltip as ReactTooltip } from 'react-tooltip'
 import Util from "../../Classes/Util";
 import { AiOutlineRight } from "react-icons/ai";
 

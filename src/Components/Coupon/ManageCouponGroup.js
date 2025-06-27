@@ -26,7 +26,7 @@ const ManageCouponGroup = () => {
 
 
     function HandleSubmit(e) {
-        //debugger;
+        
         e.preventDefault();
         if (IsValid() == true) {
             if (CouponGroupID == 0) {

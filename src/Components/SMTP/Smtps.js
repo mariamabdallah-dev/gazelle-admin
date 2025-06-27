@@ -4,7 +4,7 @@ import { Link, NavLink } from "react-router-dom"
 import { Variables } from "../../Variations/Variations"
 import { BiEdit } from 'react-icons/bi'
 import { ToastContainer, toast } from 'react-toastify';
-import ReactTooltip from "react-tooltip";
+import { Tooltip as ReactTooltip } from 'react-tooltip'
 import { RiDeleteBinLine } from 'react-icons/ri';
 import { AiOutlineClose, AiOutlineCheck, AiOutlineRight } from 'react-icons/ai';
 import { BsClipboardMinus, BsClipboardCheck } from "react-icons/bs";

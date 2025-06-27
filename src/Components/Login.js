@@ -84,7 +84,7 @@ function Login({ setToken, isAuthenticated, setIsAuthenticated }) {
   ////////////////////////////////////////////////////////////////
 
   const Login = async (e) => {
-    // debugger
+    
     var valid = IsValid();
     if (valid === true) {
       //fetch

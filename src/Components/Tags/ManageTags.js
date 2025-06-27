@@ -51,7 +51,7 @@ const ManageTags = () => {
 
 
     function HandleSubmit(e) {
-        //debugger;
+        
         e.preventDefault();
         if (IsValid() == true) {
             if (TagsID == 0) {

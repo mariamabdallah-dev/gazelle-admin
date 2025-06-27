@@ -62,7 +62,7 @@ function ProductGalery(props) {
     setFilteredData(result);
   };
   const handleDrop = async (files) => {
-    debugger;
+    
     var count = 0;
     for (let i = 0; i < files.length; i++) {
       let file = files[i];

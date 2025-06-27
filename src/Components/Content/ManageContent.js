@@ -23,7 +23,7 @@ const ManageContent = (props) => {
 
 
   function uploadAdapter(loader) {
-    debugger
+    
     return {
       upload: () => {
         return new Promise((resolve) => {

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Variables } from "../../Variations/Variations";
 import CustomSnipper from "../../CustomSnipper";
-import ReactTooltip from "react-tooltip";
+import { Tooltip as ReactTooltip } from 'react-tooltip'
 import DataTable from "react-data-table-component";
 import { Modal } from "react-bootstrap";
 import PhoneInput, { isPossiblePhoneNumber } from "react-phone-number-input";
@@ -112,7 +112,7 @@ function CustomerDetails() {
   };
 
   const UpdateDetails = async () => {
-    debugger;
+    
     if (IsValidCustomerDetails()) {
       let response = await fetch(
         Variables.API_URL + "Customer/UpdateCustomerDetails/" + CustomerId,

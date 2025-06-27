@@ -5,7 +5,7 @@ import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import { Variables } from "../../Variations/Variations";
 import { toast } from "react-toastify";
 import { Tab, Row, Col, Nav, Button, Collapse } from "react-bootstrap";
-import Multiselect from "multiselect-react-dropdown";
+import Select from "react-select";
 import ProductBrands from "./Components/ProductBrands";
 import ProductGeneral from "./Components/ProductGeneral";
 import ProductCategories from "./Components/ProductCategories";
@@ -102,6 +102,7 @@ function ManageProducts() {
   const [width, setWidth] = useState(0);
   const [height, setHeight] = useState(0);
 
+
   // get product details
   async function GetProductDetails(ProductID) {
     const URL = Variables.API_URL + "Products/GetProduct/" + ProductID;
@@ -187,7 +188,14 @@ function ManageProducts() {
   const [tags, setTags] = useState([]);
   const [mappedTags, setMappedTags] = useState([]);
   const [selectedTags, setSelectedTags] = useState([]);
-
+  const tagOptions = mappedTags.map(t => ({
+    value: t.TagId,
+    label: t.Name
+  }));
+  const selectedTagOptions = selectedTags.map(t => ({
+    value: t.TagId,
+    label: t.Name
+  }));
   //Get All Tags
   const GetTags = () => {
     const URL = Variables.API_URL + "Tags/GetTags";
@@ -308,7 +316,7 @@ function ManageProducts() {
   //#endregion
 
   function isValid() {
-    debugger;
+    
     if (productName === "") {
       toast.error("Product Name is required");
       return false;
@@ -372,7 +380,7 @@ function ManageProducts() {
 
   //Check if all attributes are selected
   const ValidateVariationAttribute = () => {
-    debugger;
+    
     var attribute = false;
     if (savedVariations.length > 0) {
       savedVariations.forEach((item) => {
@@ -391,7 +399,7 @@ function ManageProducts() {
   };
   //Check variations attribute values are duplicated
   const ValidateVariationDuplicateAttributes = () => {
-    debugger;
+    
     var sortedList = [];
     savedVariations.forEach((element, i) => {
       sortedList.push(
@@ -414,7 +422,7 @@ function ManageProducts() {
 
   const HandleSubmit = async (e) => {
     if (isValid()) {
-      //debugger;
+      
       e.preventDefault();
       var publish = true;
       var categoriesList = [];
@@ -1164,15 +1172,16 @@ function ManageProducts() {
                       <div className="card-body">
                         <div className="row">
                           <div className="col-lg-8">
-                            <Multiselect
-                              options={mappedTags}
-                              selectedValues={selectedTags}
-                              displayValue="Name"
-                              onSelect={handleselectTag}
-                              onSearch={handleSearchTag}
-                              onRemove={handleremovetag}
-                              placeholder="Tags"
-                            />
+                           <Select
+                  isMulti
+                  options={tagOptions}
+                  value={selectedTagOptions}
+                  placeholder="Select tags…"
+                  onInputChange={handleSearchTag}
+                  onChange={opts =>
+                    setSelectedTags((opts || []).map(o => ({ TagId: o.value, Name: o.label })))
+                  }
+                />
                           </div>
                           <div className="col-lg-4 text-right">
                             <button

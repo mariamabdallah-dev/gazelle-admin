@@ -718,7 +718,7 @@ const ProductVariation = (props) => {
     ind,
     AttributeName
   ) => {
-    debugger;
+    
     var array = [...props.variations];
     var exist = false;
     var attribute = {

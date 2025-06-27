@@ -88,7 +88,7 @@ const ManageAttributesValues = (props) => {
 
 
   function HandleSubmit(e) {
-    debugger;
+    
     e.preventDefault();
     if (image != "") {
       if (update == false) {
