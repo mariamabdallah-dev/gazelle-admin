@@ -231,7 +231,7 @@ const Dashboard = () => {
                   <div className="row">
                     <div
                       className="col-md-4 col-xl-3"
-                      onClick={() => navigate("/Orders")}
+                      onClick={() => navigate("/admin/gazelle/Orders")}
                     >
                       <div className="card bg-c-pink order-card">
                         <div className="card-block">
@@ -253,7 +253,7 @@ const Dashboard = () => {
 
                     <div
                       className="col-md-4 col-xl-3"
-                      onClick={() => navigate("/Brand")}
+                      onClick={() => navigate("/admin/gazelle/Brand")}
                     >
                       <div className="card bg-c-lightpink order-card">
                         <div className="card-block">
@@ -268,7 +268,7 @@ const Dashboard = () => {
 
                     <div
                       className="col-md-4 col-xl-3"
-                      onClick={() => navigate("/Customers")}
+                      onClick={() => navigate("/admin/gazelle/Customers")}
                     >
                       <div className="card bg-c-pink order-card">
                         <div className="card-block">

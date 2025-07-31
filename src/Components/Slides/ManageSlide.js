@@ -100,7 +100,7 @@ const ManageSlider = () => {
         .then(res => {
           if (res.ok) {
             toast.success("Added Successfully");
-            navigate("/Slides");
+            navigate("/admin/gazelle/Slides");
           } else {
             toast.error("Failed to assign sliders");
           }
@@ -120,7 +120,7 @@ const ManageSlider = () => {
         .then(res => {
           if (res.ok) {
             toast.success("Updated Successfully");
-            navigate("/Slides");
+            navigate("/admin/gazelle/Slides");
           } else {
             toast.error("Failed to assign sliders");
           }
@@ -178,7 +178,7 @@ const ManageSlider = () => {
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
               <li>
-                <Link to="/Slides">Slides <AiOutlineRight /></Link>
+                <Link to="/admin/gazelle/Slides">Slides <AiOutlineRight /></Link>
               </li>
               <li>{SlideID === "0" ? "Add Slide" : "Manage Slide"}</li>
             </ul>
@@ -189,7 +189,7 @@ const ManageSlider = () => {
           <div className="card-body">
             <div className="row mb-4">
               <div className="col-12 text-end">
-                <NavLink to="/Slides" className="btn btn-secondary">
+                <NavLink to="/admin/gazelle/Slides" className="btn btn-secondary">
                   Cancel
                 </NavLink>
                 {permissions.ManageSlide && (

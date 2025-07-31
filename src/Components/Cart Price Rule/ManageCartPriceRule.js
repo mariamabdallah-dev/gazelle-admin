@@ -428,7 +428,7 @@ const ManageCartPriceRule = () => {
           );
           let result = await response.json();
           if (response.status === 200) {
-            navigate("/PriceRules/" + result);
+            navigate("/admin/gazelle/PriceRules/" + result);
           } else {
             toast.error(result);
           }
@@ -478,7 +478,7 @@ const ManageCartPriceRule = () => {
           if (response.status === 200) {
             toast.success(result);
             setTimeout(() => {
-              navigate("/PriceRules");
+              navigate("/admin/gazelle/PriceRules");
             }, 600);
           } else {
             toast.error(result);
@@ -2850,7 +2850,7 @@ const ManageCartPriceRule = () => {
             <h2>{ID == 0 ? "Add" : "Update"} Price Rule{" "}</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/PriceRules">Cart Price Rules <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/PriceRules">Cart Price Rules <AiOutlineRight /></Link></li>
               <li>Manage Cart Price Rule</li>
             </ul>
           </div>
@@ -2874,7 +2874,7 @@ const ManageCartPriceRule = () => {
                 </button>{" "}
                 <button
                   className="btn btn-secondary ms-2"
-                  onClick={() => navigate("/PriceRules")}
+                  onClick={() => navigate("/admin/gazelle/PriceRules")}
                 >
                   Cancel
                 </button>{" "}

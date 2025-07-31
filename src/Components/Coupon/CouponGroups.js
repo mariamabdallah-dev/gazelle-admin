@@ -48,7 +48,7 @@ const CouponGroups = () => {
             name: 'Options',
             selector: row => <div>
                 {permissions.PublishCouponGroup && (<button className="btn btn-outline-secondary btn-sm" onClick={() => TooglePublishCouponGroup(row.CouponGroupId)}>{row.IsPublished ? <BiHide /> : <BiShowAlt />} </button>)}
-                {permissions.ManageCouponGroup && (<NavLink to={"/CouponGroups/" + row.CouponGroupId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>)}
+                {permissions.ManageCouponGroup && (<NavLink to={"/admin/gazelle/CouponGroups/" + row.CouponGroupId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>)}
 
             </div>,
         }

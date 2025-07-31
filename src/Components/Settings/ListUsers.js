@@ -24,7 +24,7 @@ const ListUsers = () => {
         {
             name: 'Options',
             selector: row => <div>
-                {permissions.ManageUser === true ? (<NavLink to={"/Users/" + row.UserId} className="btn btn-outline-secondary btn-sm" ><BiEdit /></NavLink>) : null}
+                {permissions.ManageUser === true ? (<NavLink to={"/admin/gazelle/Users/" + row.UserId} className="btn btn-outline-secondary btn-sm" ><BiEdit /></NavLink>) : null}
                 {permissions.DeleteUser === true ? (<button className="btn btn-outline-danger btn-sm ms-2" onClick={() => DeleteUser(row.UserId)}><BiTrash /></button>) : null}
             </div>,
         }
@@ -69,7 +69,7 @@ const ListUsers = () => {
                         <h2>List Users</h2>
                         <ul className="portalPath">
                             <li>Home <AiOutlineRight /></li>
-                            <li><Link to="/Settings">Settings <AiOutlineRight /></Link></li>
+                            <li><Link to="/admin/gazelle/Settings">Settings <AiOutlineRight /></Link></li>
                             <li>List Users</li>
                         </ul>
                     </div>

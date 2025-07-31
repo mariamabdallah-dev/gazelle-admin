@@ -101,7 +101,7 @@ function ListOrders() {
     let result = await response.json();
     if (response.status === 200) {
       setOrders(result);
-      if(window.location.pathname.includes("/Order/") || window.location.pathname.includes("/order/") ){  
+      if(window.location.pathname.includes("/admin/gazelle/Order/") || window.location.pathname.includes("/admin/gazelle/order/") ){  
         setFilteredOrder(result.filter((value)=>value.OrderId==OrderId));
        setOrderDetailsModal(parseInt(OrderId));
   
@@ -238,7 +238,7 @@ function ListOrders() {
     });
     setOrderDetailsModal(0);
     setFilteredOrder(orders);
-    navigate("/Orders")
+    navigate("/admin/gazelle/Orders")
   };
 
   const columns = [
@@ -297,7 +297,7 @@ function ListOrders() {
           <Modal
             show={orderDetailsModal == row.OrderId}
             size="xl"
-            onHide={() => {setOrderToUpdate({ OrderId: 0, OrderStatusId: 0 });navigate("/Orders");setOrderDetailsModal(0)}}
+            onHide={() => {setOrderToUpdate({ OrderId: 0, OrderStatusId: 0 });navigate("/admin/gazelle/Orders");setOrderDetailsModal(0)}}
             aria-labelledby="contained-modal-title-vcenter"
             animation={true}
             autoFocus={true}

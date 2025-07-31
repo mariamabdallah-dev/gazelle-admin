@@ -266,7 +266,7 @@ const ManageRole = () => {
         } else {
           toast.success("Successfully Added");
           setTimeout(() => {
-            navigate("/Roles");
+            navigate("/admin/gazelle/Roles");
           }, 1000);
         }
       } else {
@@ -396,7 +396,7 @@ const ManageRole = () => {
         } else {
           toast.success("Successfully Updated");
           setTimeout(() => {
-            navigate("/Roles");
+            navigate("/admin/gazelle/Roles");
           }, 1000);
         }
       }
@@ -417,8 +417,8 @@ const ManageRole = () => {
             <h2>{role.RoleName == "" ? "Add" : "Update"} Role</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Settings">Settings <AiOutlineRight /></Link></li>
-              <li><Link to="/Roles">Roles <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Settings">Settings <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Roles">Roles <AiOutlineRight /></Link></li>
               <li>Manage Role</li>
             </ul>
           </div>
@@ -431,7 +431,7 @@ const ManageRole = () => {
                 <h4 className="card-title">{role.RoleName}</h4>
               </div>
               <div>
-                <Button variant="secondary" onClick={() => navigate("/Roles")}>
+                <Button variant="secondary" onClick={() => navigate("/admin/gazelle/Roles")}>
                   Cancel
                 </Button>
                 {"  "}

@@ -123,7 +123,7 @@ const ManageContent = (props) => {
       });
       let result = await response.json();
       if (response.ok) {
-        navigate("/Contents");
+        navigate("/admin/gazelle/Contents");
         toast.success(result);
       } else {
         toast.error(result);
@@ -153,7 +153,7 @@ const ManageContent = (props) => {
         toast.success(result);
 
         setTimeout(() => {
-          navigate("/Contents");
+          navigate("/admin/gazelle/Contents");
         }, 600);
       } else {
         toast.error(result);
@@ -177,7 +177,7 @@ const ManageContent = (props) => {
             <h2>Manage Content: {content.Name}</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Contents">Contents <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Contents">Contents <AiOutlineRight /></Link></li>
               <li>Manage Content</li>
             </ul>
           </div>

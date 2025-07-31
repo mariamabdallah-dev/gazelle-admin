@@ -69,7 +69,7 @@ const Pagination = (props) => {
               return (
                 <li key={index} className="page-item">
                   <a
-                    href="/"
+                    href="/admin/gazelle/"
                     className="page-link"
                     aria-label="Previous"
                     onClick={(e) => onPageChanged(e, pageNeighbours * 2 - 1)}
@@ -84,7 +84,7 @@ const Pagination = (props) => {
                 <li key={index} className="page-item">
                   <a
                     className="page-link"
-                    href="/"
+                    href="/admin/gazelle/"
                     aria-label="Next"
                     onClick={(e) => onPageChanged(e, pageNeighbours * 2 + 3)}
                   >
@@ -100,7 +100,7 @@ const Pagination = (props) => {
               >
                 <a
                   className="page-link"
-                  href="/"
+                  href="/admin/gazelle/"
                   onClick={(e) => onPageChanged(e, page)}
                 >
                   {page}

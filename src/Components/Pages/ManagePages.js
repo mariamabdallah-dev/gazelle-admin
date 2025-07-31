@@ -26,7 +26,7 @@ const ManagePages = () => {
   const permissions = Util.decrypt(localStorage.getItem("Permissions"));
 
   function handleCancel() {
-    navigate("/Pages")
+    navigate("/admin/gazelle/Pages")
   }
 
   function IsValid() {
@@ -91,7 +91,7 @@ const ManagePages = () => {
             toast.success(result);
             setTimeout(() => {
 
-              navigate("/Pages")
+              navigate("/admin/gazelle/Pages")
             }, 600);
           }
           else {
@@ -126,7 +126,7 @@ const ManagePages = () => {
         }).then((response) => {
           if (response.ok) {
             toast.success("Updated Successfully")
-            navigate("/Pages");
+            navigate("/admin/gazelle/Pages");
           } else {
             toast.error(response);
           }
@@ -170,7 +170,7 @@ const ManagePages = () => {
             <h2>Manage Page: {title}</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Pages">Pages <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Pages">Pages <AiOutlineRight /></Link></li>
               <li>Manage Page</li>
             </ul>
           </div>

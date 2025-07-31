@@ -155,7 +155,7 @@ function AuditOrderLogs() {
               data-toggle="tooltip"
               data-placement="top"
               title=""
-              to={"/Orders/Order/"+row.OrderId}
+              to={"/admin/gazelle/Orders/Order/"+row.OrderId}
               data-original-title="Edit"
             >
               <BiEdit />

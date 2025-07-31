@@ -44,7 +44,7 @@ const ListCustomers = () => {
             name: 'Options',
             selector: row => <div>
 
-                {permissions.CustomerDetails && (<NavLink to={"/ViewCustomer/" + row.CustomerId} className="btn btn-outline-secondary btn-sm" ><BiShowAlt data-tip={"View " + row.FirstName + " " + row.LastName} /></NavLink>)}
+                {permissions.CustomerDetails && (<NavLink to={"/admin/gazelle/ViewCustomer/" + row.CustomerId} className="btn btn-outline-secondary btn-sm" ><BiShowAlt data-tip={"View " + row.FirstName + " " + row.LastName} /></NavLink>)}
                 {permissions.LockCustomer && (<button className="btn btn-outline-danger btn-sm ms-2 redStroke"  onClick={() => ToggleLockCustomer(row.CustomerId)}> {row.IsLocked == false ? <GrLock  dat-tip="Lock" /> : <GrUnlock  data-tip="Unlock" />}</button>)}
                 <ReactTooltip place="bottom" className="tooltip" effect="solid" />
             </div>,

@@ -31,7 +31,7 @@ const SendersList = () => {
         {
             name: 'Options',
             selector: row => <div>
-               <NavLink to={"/Senders/"+row.SenderDetailId} className="btn btn-icon ">  <BiEdit /> </NavLink>
+               <NavLink to={"/admin/gazelle/Senders/"+row.SenderDetailId} className="btn btn-icon ">  <BiEdit /> </NavLink>
              
             </div>,
         },

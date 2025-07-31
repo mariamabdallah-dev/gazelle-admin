@@ -104,7 +104,7 @@ const ManageCategory = () => {
         let result = await response.json();
         if (response.status === 200) {
           toast.success("Added successfully");
-          navigate("/Category");
+          navigate("/admin/gazelle/Category");
           fetch(Variables.API_URL + "Category/AssignGroupToCategory", {
             method: "POST",
             headers: {
@@ -170,7 +170,7 @@ const ManageCategory = () => {
         let result = await response.json();
         if (response.status === 200) {
           toast.success("Updated successfully");
-          navigate("/Category");
+          navigate("/admin/gazelle/Category");
           fetch(Variables.API_URL + "Category/AssignGroupToCategory", {
             method: "POST",
             headers: {
@@ -612,7 +612,7 @@ const ManageCategory = () => {
             <h2>{CategoryID == "0" ? "Add" : "Update"} Category</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Category">Category <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Category">Category <AiOutlineRight /></Link></li>
               <li>Manage Category</li>
             </ul>
           </div>
@@ -627,7 +627,7 @@ const ManageCategory = () => {
                       <h3>{categoryName}</h3>
                     </div>
                     <div className="col-4 text-right">
-                      <NavLink to="/Category" className="btn btn-secondary">
+                      <NavLink to="/admin/gazelle/Category" className="btn btn-secondary">
                         Cancel
                       </NavLink>
                       <button

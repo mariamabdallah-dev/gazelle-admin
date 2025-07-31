@@ -40,7 +40,7 @@ const Groups = () => {
           >
             {row.IsPublished ? <BiHide /> : <BiShowAlt />}{" "}
           </button>
-          {permissions.ManageGroup && (<NavLink to={"/Groups/" + row.GroupId} className="btn btn-outline-warning btn-sm ms-2">
+          {permissions.ManageGroup && (<NavLink to={"/admin/gazelle/Groups/" + row.GroupId} className="btn btn-outline-warning btn-sm ms-2">
             <BiEdit />
           </NavLink>)}
           {permissions.DeleteGroup && (<button className="btn btn-outline-danger btn-sm ms-2" onClick={() => setShow(row.GroupId)}>
@@ -165,7 +165,7 @@ const Groups = () => {
               </div> */}
               <div className="card-body">
                 {permissions.ManageGroup && (<div className=" text-end mb-3">
-                  <NavLink to="/Groups/0" className="btn btn-primary">
+                  <NavLink to="/admin/gazelle/Groups/0" className="btn btn-primary">
                     Add Group
                   </NavLink>
                 </div>

@@ -91,7 +91,7 @@ const AddMedia = () => {
                   Home <AiOutlineRight />
                 </li>
                 <li>
-                  <Link to="/Media">
+                  <Link to="/admin/gazelle/Media">
                     Media <AiOutlineRight />
                   </Link>
                 </li>
@@ -104,7 +104,7 @@ const AddMedia = () => {
               <div className="card">
                 <div className="card-body">
                   <div className="mb-3 text-right">
-                    <NavLink to="/Media" className="btn btn-secondary">
+                    <NavLink to="/admin/gazelle/Media" className="btn btn-secondary">
                       Back
                     </NavLink>
                   </div>

@@ -61,7 +61,7 @@ const ListPosts = () => {
             name: 'Options',
             selector: row => <div>
                 <button className="btn btn-outline-success mr-5" onClick={() => TooglePublishCategory(row.CategoryId)}>{row.IsPublished ? <BiShowAlt /> : <BiHide />} </button>
-                <NavLink to={"/Category/" + row.CategoryId} className="btn btn-outline-info mr-5" ><BiEdit /></NavLink>
+                <NavLink to={"/admin/gazelle/Category/" + row.CategoryId} className="btn btn-outline-info mr-5" ><BiEdit /></NavLink>
                 <button className="btn btn-outline-danger" onClick={() => DeleteCategory(row.CategoryId)}><BiTrash /></button>
             </div>,
         }

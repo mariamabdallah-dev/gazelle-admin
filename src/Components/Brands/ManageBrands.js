@@ -203,7 +203,7 @@ const ManageBrand = () => {
             });
             toast.success("Added Successfully");
             setTimeout(() => {
-              navigate("/Brand");
+              navigate("/admin/gazelle/Brand");
             }, 600);
           } else {
             toast.error(result);
@@ -263,7 +263,7 @@ const ManageBrand = () => {
             });
             toast.success(result);
             setTimeout(() => {
-              navigate("/Brand");
+              navigate("/admin/gazelle/Brand");
             }, 600);
           } else {
             toast.error(result);
@@ -556,7 +556,7 @@ const ManageBrand = () => {
                 Home <AiOutlineRight />
               </li>
               <li>
-                <Link to="/Brand">
+                <Link to="/admin/gazelle/Brand">
                   Brands <AiOutlineRight />
                 </Link>
               </li>
@@ -574,7 +574,7 @@ const ManageBrand = () => {
                       <h3>{brandName}</h3>
                     </div>
                     <div className="col-4 text-right">
-                      <NavLink to="/Brand" className="btn btn-secondary">
+                      <NavLink to="/admin/gazelle/Brand" className="btn btn-secondary">
                         Cancel
                       </NavLink>
                       <button

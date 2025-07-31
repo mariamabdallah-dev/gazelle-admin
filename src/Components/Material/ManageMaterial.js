@@ -42,7 +42,7 @@ const ManageMaterial = () => {
         let result = await response.json();
         if (response.status === 200) {
           toast.success(result);
-          navigate("/Materials");
+          navigate("/admin/gazelle/Materials");
         } else {
           toast.error(result);
         }
@@ -65,7 +65,7 @@ const ManageMaterial = () => {
         let result = await response.json();
         if (response.status === 200) {
           toast.success(result);
-          navigate("/Materials");
+          navigate("/admin/gazelle/Materials");
         } else {
           toast.error(result);
         }
@@ -87,7 +87,7 @@ const ManageMaterial = () => {
             <h2>{MaterialID == "0" ? "Add" : "Update"} Material</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Materials">Material <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Materials">Material <AiOutlineRight /></Link></li>
               <li>Manage Material</li>
             </ul>
           </div>
@@ -102,7 +102,7 @@ const ManageMaterial = () => {
                   <h3>{material.Name}</h3>
                 </div>
                 <div className="col-lg-4 text-right">
-                  <NavLink to="/Materials" className="btn btn-secondary">
+                  <NavLink to="/admin/gazelle/Materials" className="btn btn-secondary">
                     Cancel
                   </NavLink>
                   <button

@@ -188,7 +188,7 @@ const ListAttributes = () => {
       selector: (row) => (
         <>
           {permissions.AttributeValues === true ? (
-            <NavLink to={"/Attributes/Value/" + row.AttributeId} className="configure">
+            <NavLink to={"/admin/gazelle/Attributes/Value/" + row.AttributeId} className="configure">
               Configure Terms
             </NavLink>
           ) : null}

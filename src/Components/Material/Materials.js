@@ -85,7 +85,7 @@ const Materials = () => {
             </button>
           )}
 
-          {permissions.ManageMaterial && (<NavLink to={"/Materials/" + row.MaterialId} className="btn btn-outline-warning btn-sm ms-2">
+          {permissions.ManageMaterial && (<NavLink to={"/admin/gazelle/Materials/" + row.MaterialId} className="btn btn-outline-warning btn-sm ms-2">
             <BiEdit />
           </NavLink>)}
           {permissions.DeleteMaterial && (<button
@@ -188,7 +188,7 @@ const Materials = () => {
             <div className="card">
               <div className="card-body">
                 {permissions.ManageMaterial && (<div className="mb-3 text-right">
-                  <NavLink to="/Materials/0" className="btn btn-primary">
+                  <NavLink to="/admin/gazelle/Materials/0" className="btn btn-primary">
                     New Material
                   </NavLink>
                 </div>)}

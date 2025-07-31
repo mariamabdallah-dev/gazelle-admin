@@ -6,7 +6,7 @@ const NotFound = () => {
             <div className="row">
                 <div className="col-12">
                     <h1>Page Not Found</h1>
-                    <NavLink to="/">Go to Home</NavLink>
+                    <NavLink to="/admin/gazelle">Go to Home</NavLink>
                 </div>
             </div>
         </div>

@@ -43,7 +43,7 @@ const AllMenus = () => {
           ) : null}
           {permissions.ManageMenu === true ? (
             <NavLink
-              to={"/Menus/" + row.MenuId}
+              to={"/admin/gazelle/Menus/" + row.MenuId}
               className="btn btn-outline-warning btn-sm ms-2"
             >
               <BiEdit />
@@ -203,7 +203,7 @@ const AllMenus = () => {
                     Clear Cache
                   </button>
                   {permissions.ManageMenu ? (
-                    <NavLink to="/Menus/0" className="btn btn-primary">
+                    <NavLink to="/admin/gazelle/Menus/0" className="btn btn-primary">
                       Add Menu
                     </NavLink>
                   ) : null}

@@ -47,7 +47,7 @@ const ManageMeasurement = () => {
           let result = await response.json();
           if (response.status === 200) {
             toast.success(result);
-            navigate("/Measurements")
+            navigate("/admin/gazelle/Measurements")
 
           }
           else {
@@ -73,7 +73,7 @@ const ManageMeasurement = () => {
           let result = await response.json();
           if (response.status === 200) {
             toast.success(result);
-            navigate("/Measurements")
+            navigate("/admin/gazelle/Measurements")
 
           }
           else {
@@ -108,7 +108,7 @@ const ManageMeasurement = () => {
             <h2>{MeasurementID == "0" ? "Add" : "Update"} Measurement</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Measurements">Measurements <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Measurements">Measurements <AiOutlineRight /></Link></li>
               <li>Manage Measurement</li>
             </ul>
           </div>

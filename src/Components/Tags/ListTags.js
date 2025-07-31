@@ -34,7 +34,7 @@ const ListTags = () => {
       name: 'Options',
       selector: row => <div>
         {permissions.PublishTag === true ? (<button className="btn btn-outline-secondary btn-sm" onClick={() => TooglePublishTag(row.TagId)}>{row.IsPublished ? <BiHide /> : <BiShowAlt />} </button>) : null}
-        {permissions.ManageTag === true ? (<NavLink to={"/Tags/" + row.TagId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>) : null}
+        {permissions.ManageTag === true ? (<NavLink to={"/admin/gazelle/Tags/" + row.TagId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>) : null}
         {permissions.DeleteTag && (<button className="btn btn-outline-danger btn-sm ms-2" onClick={() => setShow(row.TagId)}><BiTrash /></button>)}
         <Modal
           show={row.TagId === show}

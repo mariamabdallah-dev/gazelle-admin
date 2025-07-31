@@ -47,9 +47,9 @@ const ListSizeChart = () => {
         <div>
           {permissions.ManageSizeChart && (<NavLink className="btn btn-outline-secondary btn-sm"
             to={
-              "/universal-size-chart/" +
+              "/admin/gazelle/universal-size-chart/" +
               row.SizeChartId +
-              "/category/" +
+              "/admin/gazelle/category/" +
               row.CategoryId
             }
           >
@@ -140,7 +140,7 @@ const ListSizeChart = () => {
         <div>
           {permissions.ManageSizeChart && (<NavLink className="btn btn-outline-secondary btn-sm"
             to={
-              "/size-chart/" + row.SizeChartId + "/brand/" + row.BrandId
+              "/admin/gazelle/size-chart/" + row.SizeChartId + "/admin/gazelle/brand/" + row.BrandId
             }
           >
             <AiOutlineEdit data-tip={"Manage Size Chart"} />
@@ -368,7 +368,7 @@ const ListSizeChart = () => {
                                 <button
                                   className="btn btn-primary"
                                   onClick={() =>
-                                    navigate("/universal-size-chart/category")
+                                    navigate("/admin/gazelle/universal-size-chart/category")
                                   }
                                 >
                                   New Record
@@ -415,7 +415,7 @@ const ListSizeChart = () => {
                               {permissions.ManageSizeChart && (
                                 <button
                                   className="btn btn-primary"
-                                  onClick={() => navigate("/size-chart/brand")}
+                                  onClick={() => navigate("/admin/gazelle/size-chart/brand")}
                                 >
                                   New Record
                                 </button>

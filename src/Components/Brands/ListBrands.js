@@ -56,7 +56,7 @@ const ListBrands = () => {
       name: 'Options',
       selector: row => <div>
         {permissions.PublishBrand === true ? (<button className="btn btn-outline-secondary btn-sm" onClick={() => TooglePublishBrand(row.BrandId)}>{row.IsPublished ? <BiHide /> : <BiShowAlt />} </button>) : null}
-        {permissions.ManageBrand === true ? (<NavLink to={"/Brand/" + row.BrandId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>) : null}
+        {permissions.ManageBrand === true ? (<NavLink to={"/admin/gazelle/Brand/" + row.BrandId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>) : null}
         {permissions.DeleteBrand && (<button className="btn btn-outline-danger btn-sm ms-2" onClick={() => setShow(row.BrandId)}><BiTrash /></button>)}
         <Modal
           show={row.BrandId === show}

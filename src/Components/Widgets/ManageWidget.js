@@ -270,7 +270,7 @@ const ManageWidget = () => {
         throw new Error("Failed to assign categories");
       }
 
-      navigate(WidgetID === "0" ? `/Widgets/${widgetId}` : "/Widgets");
+      navigate(WidgetID === "0" ? `/admin/gazelle/Widgets/${widgetId}` : "/admin/gazelle/Widgets");
     } catch (err) {
       toast.error(err.message);
     }
@@ -301,7 +301,7 @@ const ManageWidget = () => {
                 Home <AiOutlineRight />
               </li>
               <li>
-                <Link to="/Widgets">
+                <Link to="/admin/gazelle/Widgets">
                   Widgets <AiOutlineRight />
                 </Link>
               </li>
@@ -316,7 +316,7 @@ const ManageWidget = () => {
             <div className="card">
               <div className="card-body">
                 <div className="d-flex justify-content-end mb-3">
-                  <NavLink to="/Widgets" className="btn btn-secondary me-2">
+                  <NavLink to="/admin/gazelle/Widgets" className="btn btn-secondary me-2">
                     Cancel
                   </NavLink>
                   <button className="btn btn-primary" onClick={handleSubmit}>

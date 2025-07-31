@@ -520,7 +520,7 @@ function ManageProducts() {
         let result = await response.json();
         if (response.status == 200) {
           toast.success(result);
-          navigate("/Products");
+          navigate("/admin/gazelle/Products");
         } else {
           toast.error(result);
         }
@@ -602,7 +602,7 @@ function ManageProducts() {
         let result = await response.json();
         if (response.status == 200) {
           toast.success(result);
-          navigate("/Products");
+          navigate("/admin/gazelle/Products");
         } else {
           toast.error(result);
         }
@@ -630,7 +630,7 @@ function ManageProducts() {
                 Home <AiOutlineRight />
               </li>
               <li>
-                <Link to="/Products">
+                <Link to="/admin/gazelle/Products">
                   Products <AiOutlineRight />
                 </Link>
               </li>
@@ -660,7 +660,7 @@ function ManageProducts() {
                         {isPublished ? "Unpublish" : "Publish"}
                       </button>
                     )}
-                    <NavLink to="/Products" className="btn btn-secondary ms-2">
+                    <NavLink to="/admin/gazelle/Products" className="btn btn-secondary ms-2">
                       Cancel
                     </NavLink>
                     <button
@@ -1186,7 +1186,7 @@ function ManageProducts() {
                           <div className="col-lg-4 text-right">
                             <button
                               className="btn btn-primary"
-                              onClick={() => navigate("/Tags/0")}
+                              onClick={() => navigate("/admin/gazelle/Tags/0")}
                             >
                               Add Tag
                             </button>

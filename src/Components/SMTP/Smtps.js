@@ -45,7 +45,7 @@ const Smtps = () => {
       selector: row => <div>
         <button className="btn btn-icon" onClick={() => ToggleDefault(row.SmtpId)}>{row.IsDefault ? <BsClipboardMinus data-tip="Not Default" /> : <BsClipboardCheck data-tip="Default" />} </button>
         <ReactTooltip place="bottom" className="tooltip" effect="solid" />
-        <NavLink to={"/Smtps/" + row.SmtpId} className="btn btn-icon" ><BiEdit /></NavLink>
+        <NavLink to={"/admin/gazelle/Smtps/" + row.SmtpId} className="btn btn-icon" ><BiEdit /></NavLink>
         <ReactTooltip place="bottom" className="tooltip" effect="solid" />
         <button className="btn btn-icon" onClick={() => DeleteSmtp(row.SmtpId)}> <RiDeleteBinLine data-tip={"Delete "} /></button>
       </div>,
@@ -112,7 +112,7 @@ const Smtps = () => {
             <h2>List Smtps</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Settings">Settings <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Settings">Settings <AiOutlineRight /></Link></li>
               <li>List Smtps</li>
             </ul>
           </div>

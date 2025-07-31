@@ -24,7 +24,7 @@ const Settings = () => {
           <div className="row">
             {permissions.Roles && (
               <div className="col-4">
-                <Link aria-current="page" to="/Roles" style={{ textDecoration: "none" }}>
+                <Link aria-current="page" to="/admin/gazelle/Roles" style={{ textDecoration: "none" }}>
                   <div className="card settingsCard">
                     <div className="card-body">
                       <span className="settingsIcons">
@@ -38,7 +38,7 @@ const Settings = () => {
             )}
             {permissions.Users && (
               <div className="col-4">
-                <Link aria-current="page" to="/Users" style={{ textDecoration: "none" }}>
+                <Link aria-current="page" to="/admin/gazelle/Users" style={{ textDecoration: "none" }}>
                   <div className="card settingsCard">
                     <div className="card-body">
                       <span className="settingsIcons">
@@ -52,7 +52,7 @@ const Settings = () => {
             )}
             {/* {permissions.Smtp && (
               <div className="col-4">
-                <Link aria-current="page" to="/Smtps" style={{ textDecoration: "none" }}>
+                <Link aria-current="page" to="/admin/gazelle/Smtps" style={{ textDecoration: "none" }}>
                   <div className="card settingsCard">
                     <div className="card-body">
                       <span className="settingsIcons">

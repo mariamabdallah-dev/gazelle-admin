@@ -30,7 +30,7 @@ const AllSlides = () => {
         {
             name: 'Options',
             selector: row => <div>
-                <NavLink to={"/Slides/" + row.SlideId} className="btn btn-outline-secondary btn-sm" ><BiEdit /></NavLink>
+                <NavLink to={"/admin/gazelle/Slides/" + row.SlideId} className="btn btn-outline-secondary btn-sm" ><BiEdit /></NavLink>
                 {permissions.PublishSlide === true ? (<button className="btn btn-outline-danger btn-sm ms-2" onClick={() => TooglePublishSlide(row.SlideId)}>{row.IsPublished ? <BiHide /> : <BiShowAlt />} </button>) : null}
 
             </div>,

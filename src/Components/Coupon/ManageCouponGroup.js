@@ -98,7 +98,7 @@ const ManageCouponGroup = () => {
                 <h2>{CouponGroupID == "0" ? "Add" : "Update"} Coupon Group</h2>
                 <ul className="portalPath">
                   <li>Home <AiOutlineRight /></li>
-                  <li><Link to="/CouponGroups">Coupon Group <AiOutlineRight /></Link></li>
+                  <li><Link to="/admin/gazelle/CouponGroups">Coupon Group <AiOutlineRight /></Link></li>
                   <li>Manage Coupon Group</li>
                 </ul>
               </div>

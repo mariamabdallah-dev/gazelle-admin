@@ -51,7 +51,7 @@ const CartPriceRules = () => {
             name: 'Options',
             selector: row => <div>
                 {permissions.PublishPriceRule && (<button className="btn btn-outline-secondary btn-sm" onClick={() => TooglePublishCartPriceRule(row.CartPriceRuleId)}>{row.IsPublished ? <BiHide /> : <BiShowAlt />} </button>)}
-                {permissions.ManagePriceRule && (<NavLink to={"/PriceRules/" + row.CartPriceRuleId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>)}
+                {permissions.ManagePriceRule && (<NavLink to={"/admin/gazelle/PriceRules/" + row.CartPriceRuleId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>)}
 
             </div>,
         }

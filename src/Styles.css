@@ -1073,3 +1073,13 @@ input[type=number] {
 .page-link{
   color: #da0035 !important;
 }
+.button-switch{
+      display: flex;
+    flex-direction: row;
+}
+.button-switch .icon{
+  margin-right: 15px;
+}
+.switch-Span{
+      color: #000 !important;
+}

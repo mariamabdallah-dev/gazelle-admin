@@ -59,7 +59,7 @@ const ListCategory = () => {
       name: 'Options',
       selector: row => <div>
         {permissions.PublishCategory === true ? (<button className="btn btn-outline-secondary btn-sm" onClick={() => TooglePublishCategory(row.CategoryId)}>{row.IsPublished ? <BiShowAlt /> : <BiHide />} </button>) : null}
-        {permissions.ManageCategory === true ? (<NavLink to={"/Category/" + row.CategoryId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>) : null}
+        {permissions.ManageCategory === true ? (<NavLink to={"/admin/gazelle/Category/" + row.CategoryId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>) : null}
         {permissions.DeleteCategory && (<button className="btn btn-outline-danger btn-sm ms-2" onClick={() => setShow(row.CategoryId)}><BiTrash /></button>)}
         <Modal
           show={row.CategoryId === show}

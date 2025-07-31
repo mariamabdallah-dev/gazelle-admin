@@ -61,7 +61,7 @@ const Contents = () => {
       name: 'Options',
       selector: row => <div>
         {permissions.PublishContent && (<button className="btn btn-outline-secondary btn-sm" onClick={() => TooglePublishContent(row.ContentId)}>{row.IsPublished ? <BiHide /> : <BiShowAlt />} </button>)}
-        {permissions.ManageContent && (<NavLink to={"/Contents/" + row.ContentId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>)}
+        {permissions.ManageContent && (<NavLink to={"/admin/gazelle/Contents/" + row.ContentId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>)}
         {permissions.DeleteContent && (<button className="btn btn-outline-danger btn-sm ms-2" onClick={() => setShow(row.ContentId)}><BiTrash /></button>)}
         <Modal
           show={row.ContentId === show}

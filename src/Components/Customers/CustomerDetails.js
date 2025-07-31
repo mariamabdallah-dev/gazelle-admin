@@ -476,7 +476,7 @@ function CustomerDetails() {
             <h2>Customer Details: {customer.FirstName + " " + customer.LastName}</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Customer">Customers <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Customer">Customers <AiOutlineRight /></Link></li>
               <li>Manage Customer</li>
             </ul>
           </div>
@@ -490,7 +490,7 @@ function CustomerDetails() {
                 </div>
                 <Button
                   variant="secondary"
-                  onClick={() => navigate("/Customers")}
+                  onClick={() => navigate("/admin/gazelle/Customers")}
                 >
                   Cancel
                 </Button>

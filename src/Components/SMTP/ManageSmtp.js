@@ -69,7 +69,7 @@ const ManageSmtp = () => {
             <h2>{smtp.Server == "" ? "Add" : "Update " + smtp.Server}</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Settings">Settings <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Settings">Settings <AiOutlineRight /></Link></li>
               <li>Manage Smtp</li>
             </ul>
           </div>

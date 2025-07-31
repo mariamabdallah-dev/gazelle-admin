@@ -29,7 +29,7 @@ const Measurements = () => {
       selector: (row) => (
         <div>
           {permissions.ManageMeasurement && (<NavLink
-            to={"/Measurements/" + row.MeasurementId}
+            to={"/admin/gazelle/Measurements/" + row.MeasurementId}
             className="btn btn-outline-secondary btn-sm"
           >
             <BiEdit />
@@ -135,7 +135,7 @@ const Measurements = () => {
             <div className="card">
               <div className="card-body">
                 <div className="mb-3 text-right">
-                  <NavLink to="/Measurements/0" className="btn btn-primary">
+                  <NavLink to="/admin/gazelle/Measurements/0" className="btn btn-primary">
                     Add Measurement
                   </NavLink>
                 </div>

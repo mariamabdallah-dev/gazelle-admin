@@ -24,7 +24,7 @@ const ListRoles = () => {
             name: 'Options',
             selector: row => <div>
                 {permissions.EnableRole === true ? (<button className="btn btn-outline-secondary btn-sm" onClick={() => ToogleEnableRole(row.RoleId)}>{row.Enabled ? <BiShowAlt /> : <BiHide />} </button>) : null}
-                {permissions.ManageRole === true ? (<NavLink to={"/Roles/" + row.RoleId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>) : null}
+                {permissions.ManageRole === true ? (<NavLink to={"/admin/gazelle/Roles/" + row.RoleId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>) : null}
 
             </div>,
         }
@@ -68,7 +68,7 @@ const ListRoles = () => {
                         <h2>Roles</h2>
                         <ul className="portalPath">
                             <li>Home <AiOutlineRight /></li>
-                            <li><Link to="/Settings">Settings <AiOutlineRight /></Link></li>
+                            <li><Link to="/admin/gazelle/Settings">Settings <AiOutlineRight /></Link></li>
                             <li>Roles</li>
                         </ul>
                     </div>

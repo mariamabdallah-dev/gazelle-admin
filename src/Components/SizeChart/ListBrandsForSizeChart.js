@@ -29,7 +29,7 @@ const ListBrandsForSizeChart = () => {
       selector: (row) => (
         <NavLink className="btn btn-outline-secondary btn-sm"
           to={
-            "/size-chart/0/brand/" + row.BrandId
+            "/admin/gazelle/size-chart/0/brand/" + row.BrandId
           }
         >
           <MdOutlineArrowRightAlt
@@ -70,7 +70,7 @@ const ListBrandsForSizeChart = () => {
             <h2>Choose Brand</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/size-chart">Size Chart <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/size-chart">Size Chart <AiOutlineRight /></Link></li>
               <li>Choose Brand</li>
             </ul>
           </div>
@@ -92,7 +92,7 @@ const ListBrandsForSizeChart = () => {
                     ></input>
                   </div>
                   <div className="col-8 mb-3 text-end">
-                    <NavLink className="btn btn-secondary" to="/size-chart">
+                    <NavLink className="btn btn-secondary" to="/admin/gazelle/size-chart">
                       Back
                     </NavLink>
                   </div>

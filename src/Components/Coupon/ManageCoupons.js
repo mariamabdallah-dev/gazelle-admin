@@ -311,7 +311,7 @@ const ManageCoupons = () => {
           });
           let result = await response.json();
           if (response.status === 200) {
-            navigate("/Coupons/" + result);
+            navigate("/admin/gazelle/Coupons/" + result);
           } else {
             toast.error(result);
           }
@@ -395,7 +395,7 @@ const ManageCoupons = () => {
 
           if (response.status === 200) {
             toast.success(result);
-            navigate("/Coupons");
+            navigate("/admin/gazelle/Coupons");
             loader.current = false;
           } else {
             toast.error(result);
@@ -1683,7 +1683,7 @@ const ManageCoupons = () => {
                     Home <AiOutlineRight />
                   </li>
                   <li>
-                    <Link to="/Coupons">
+                    <Link to="/admin/gazelle/Coupons">
                       Coupon <AiOutlineRight />
                     </Link>
                   </li>
@@ -1704,7 +1704,7 @@ const ManageCoupons = () => {
                     </button>{" "}
                     <button
                       className="btn btn-secondary ms-2"
-                      onClick={() => navigate("/Coupons")}
+                      onClick={() => navigate("/admin/gazelle/Coupons")}
                     >
                       Cancel
                     </button>{" "}

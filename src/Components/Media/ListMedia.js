@@ -95,7 +95,7 @@ const ListMedia = () => {
           </div>
           <div className="col-6 text-end">
             {permissions.UploadMedia && (
-              <NavLink to="/Media/0" className="btn btn-primary">
+              <NavLink to="/admin/gazelle/Media/0" className="btn btn-primary">
                 Add New
               </NavLink>
             )}

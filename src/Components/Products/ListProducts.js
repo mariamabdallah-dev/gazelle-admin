@@ -348,7 +348,7 @@ const ListProducts = () => {
           ) : null}
           {permissions.ManageProduct === true ? (
             <NavLink
-              to={"/Products/" + row.ProductId}
+              to={"/admin/gazelle/Products/" + row.ProductId}
               className="btn btn-outline-warning btn-sm ms-2"
             >
               <BiEdit />
@@ -614,7 +614,7 @@ const ListProducts = () => {
                     className="col-lg-6 text-right"
                   >
                     {permissions.ManageProduct === true ? (
-                      <NavLink to="/Products/0" className="btn btn-primary">
+                      <NavLink to="/admin/gazelle/Products/0" className="btn btn-primary">
                         Add Product
                       </NavLink>
                     ) : null}
@@ -627,7 +627,7 @@ const ListProducts = () => {
                     className="col-12 text-end"
                   >
                     {permissions.ManageProduct === true ? (
-                      <NavLink to="/Products/0" className="btn btn-primary">
+                      <NavLink to="/admin/gazelle/Products/0" className="btn btn-primary">
                         Add Product
                       </NavLink>
                     ) : null}

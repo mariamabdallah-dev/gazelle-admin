@@ -251,7 +251,7 @@ const ManageMenu = () => {
         });
         let result = await response.json();
         if (response.ok) {
-          navigate("/Menus/" + result);
+          navigate("/admin/gazelle/Menus/" + result);
           GetMenu();
           GetAllMenus();
           toast.success("Please Select a menu ");
@@ -282,7 +282,7 @@ const ManageMenu = () => {
         GetMenu();
         GetAllMenus();
         setTimeout(() => {
-          navigate("/Menus");
+          navigate("/admin/gazelle/Menus");
         }, 600);
       } else {
         toast.error(result);
@@ -483,7 +483,7 @@ const ManageMenu = () => {
   };
 
   function handleSelectMenu() {
-    navigate("/Menus/" + selectedMenu);
+    navigate("/admin/gazelle/Menus/" + selectedMenu);
     if (selectedMenu != 0) {
       GetMenu();
     }
@@ -1270,7 +1270,7 @@ const ManageMenu = () => {
       },
     }).then((response) => {
       if (response.ok) {
-        window.location.href = "/Menus/0";
+        window.location.href = "/admin/gazelle/Menus/0";
       }
     });
   }
@@ -1595,7 +1595,7 @@ const ManageMenu = () => {
             <h2>Manage Menu: {menuTitle}</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Menus">Menus <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Menus">Menus <AiOutlineRight /></Link></li>
               <li>Manage Menu</li>
             </ul>
           </div>
@@ -1637,7 +1637,7 @@ const ManageMenu = () => {
                       <div className="col-6 text-end">
 
                         <label> or</label>{" "}
-                        <a href="/Menus/0" style={{color: "#c38bb8"}} className="me-2 ms-2">
+                        <a href="/admin/gazelle/Menus/0" style={{color: "#c38bb8"}} className="me-2 ms-2">
                           {" "}
                           create a new menu.
                         </a>

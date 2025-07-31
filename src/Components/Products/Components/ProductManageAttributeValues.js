@@ -99,7 +99,7 @@ const ProductManageAttributeValues = (props) => {
       setButton("");
     }
     if (color !== "") {
-      window.location.href = "/Attributes/Value/" + props.AttributeId;
+      window.location.href = "/admin/gazelle/Attributes/Value/" + props.AttributeId;
     }
     if (image !== "") {
       setImage("");

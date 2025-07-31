@@ -41,7 +41,7 @@ const ManageCountry = () => {
         }),
       }).then((response) => {
         if (response.ok) {
-          navigate("/Countries");
+          navigate("/admin/gazelle/Countries");
         } else {
           toast.error(response);
         }
@@ -74,7 +74,7 @@ const ManageCountry = () => {
             <h2>{country.CountryName == "" ? "Add" : "Update"} Country</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Countries">Countries <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Countries">Countries <AiOutlineRight /></Link></li>
               <li>Manage Country</li>
             </ul>
           </div>
@@ -89,7 +89,7 @@ const ManageCountry = () => {
                     <h3>{country.CountryName}</h3>
                   </div>
                   <div className="col-lg-4 text-right">
-                    <NavLink to="/Countries" className="btn btn-secondary">
+                    <NavLink to="/admin/gazelle/Countries" className="btn btn-secondary">
                       Cancel
                     </NavLink>
                     <button

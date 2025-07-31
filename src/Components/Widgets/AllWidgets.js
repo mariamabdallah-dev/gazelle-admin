@@ -31,7 +31,7 @@ const AllWidgets = () => {
         {
             name: 'Options',
             selector: row => <div>
-                {permissions.ManageWidget === true ? (<NavLink to={"/Widgets/" + row.WidgetId} className="btn btn-outline-secondary btn-sm" ><BiEdit /></NavLink>) : null}
+                {permissions.ManageWidget === true ? (<NavLink to={"/admin/gazelle/Widgets/" + row.WidgetId} className="btn btn-outline-secondary btn-sm" ><BiEdit /></NavLink>) : null}
                 {permissions.PublishWidget === true ? (<button className="btn btn-outline-danger btn-sm ms-2" onClick={() => TooglePublishWidget(row.WidgetId)}>{row.IsPublished ? <BiHide /> : <BiShowAlt />} </button>) : null}
 
             </div>,

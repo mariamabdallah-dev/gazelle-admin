@@ -40,7 +40,7 @@ const AllPages = () => {
       selector: row => <div>
         {permissions.PublishPage === true ? (<button className="btn btn-outline-warning btn-sm" onClick={() => TooglePublishPage(row.PageId)}>{row.Publish ? <BiHide data-tip="Unpublish" /> : <BiShowAlt data-tip="Publish" />}  </button>) : null}
         <ReactTooltip place="bottom" className="tooltip" effect="solid" />
-        {permissions.ManagePage === true ? (<NavLink to={"/Pages/" + row.PageId} className="btn btn-outline-secondary btn-sm ms-2" ><BiEdit data-tip={"Manage " + row.Title} /></NavLink>) : null}
+        {permissions.ManagePage === true ? (<NavLink to={"/admin/gazelle/Pages/" + row.PageId} className="btn btn-outline-secondary btn-sm ms-2" ><BiEdit data-tip={"Manage " + row.Title} /></NavLink>) : null}
         <ReactTooltip place="bottom" className="tooltip" effect="solid" />
         {permissions.DeletePage && (<button className="btn btn-outline-danger btn-sm ms-2" onClick={() => setShow(row.PageId)}> <RiDeleteBinLine data-tip={"Delete " + row.Title} /></button>)}
         <Modal

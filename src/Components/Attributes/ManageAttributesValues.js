@@ -134,7 +134,7 @@ const ManageAttributesValues = (props) => {
       setButton("")
     }
     if (color !== "") {
-      window.location.href = "/Attributes/Value/" + AttributeID
+      window.location.href = "/admin/gazelle/Attributes/Value/" + AttributeID
     }
     if (image !== "") {
       setImage("")

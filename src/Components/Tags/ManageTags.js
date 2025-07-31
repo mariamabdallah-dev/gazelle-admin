@@ -132,7 +132,7 @@ const ManageTags = () => {
                         <h2>{TagsID == "0" ? "Add" : "Update"} Tag</h2>
                         <ul className="portalPath">
                             <li>Home <AiOutlineRight /></li>
-                            <li><Link to="/Tags">Tags <AiOutlineRight /></Link></li>
+                            <li><Link to="/admin/gazelle/Tags">Tags <AiOutlineRight /></Link></li>
                             <li>Manage Tag</li>
                         </ul>
                     </div>

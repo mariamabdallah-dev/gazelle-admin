@@ -30,8 +30,8 @@ const ListCategoriesForSizeChart = () => {
         <NavLink className="btn btn-outline-secondary btn-sm"
           to={
             window.location.pathname.includes("universal-size-chart")
-              ? "/universal-size-chart/0/category/" + row.CategoryId
-              : "/size-chart/0/category/" + row.CategoryId
+              ? "/admin/gazelle/universal-size-chart/0/category/" + row.CategoryId
+              : "/admin/gazelle/size-chart/0/category/" + row.CategoryId
           }
         >
           <MdOutlineArrowRightAlt
@@ -72,7 +72,7 @@ const ListCategoriesForSizeChart = () => {
             <h2>Choose Category</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/size-chart">Size Chart <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/size-chart">Size Chart <AiOutlineRight /></Link></li>
               <li>Choose Category</li>
             </ul>
           </div>
@@ -94,7 +94,7 @@ const ListCategoriesForSizeChart = () => {
                     ></input>
                   </div>
                   <div className="col-8 mb-3 text-end">
-                    <NavLink className="btn btn-secondary" to="/size-chart">
+                    <NavLink className="btn btn-secondary" to="/admin/gazelle/size-chart">
                       Back
                     </NavLink>
                   </div>

@@ -57,7 +57,7 @@ const Coupons = () => {
             name: 'Options',
             selector: row => <div>
                 {permissions.PublishCoupon && (<button className="btn btn-outline-secondary btn-sm" onClick={() => TooglePublishCoupon(row.CouponId)}>{row.IsPublished ? <BiHide /> : <BiShowAlt />} </button>)}
-                {permissions.ManageCoupon && (<NavLink to={"/Coupons/" + row.CouponId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>)}
+                {permissions.ManageCoupon && (<NavLink to={"/admin/gazelle/Coupons/" + row.CouponId} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>)}
 
             </div>,
         }

@@ -83,7 +83,7 @@ const ManageUsers = () => {
         let result = await response.json();
         if (response.status === 200) {
           toast.success(result);
-          navigate("/Users");
+          navigate("/admin/gazelle/Users");
         } else {
           toast.error(result);
         }
@@ -107,7 +107,7 @@ const ManageUsers = () => {
         let result = await response.json();
         if (response.status === 200) {
           toast.success(result);
-          navigate("/Users");
+          navigate("/admin/gazelle/Users");
         } else {
           toast.error(result);
         }
@@ -152,8 +152,8 @@ const ManageUsers = () => {
             <h2>{UserID == "0" ? "Add" : "Update"} User</h2>
             <ul className="portalPath">
               <li>Home <AiOutlineRight /></li>
-              <li><Link to="/Settings">Settings <AiOutlineRight /></Link></li>
-              <li><Link to="/Users">Users <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Settings">Settings <AiOutlineRight /></Link></li>
+              <li><Link to="/admin/gazelle/Users">Users <AiOutlineRight /></Link></li>
               <li>Manage User</li>
             </ul>
           </div>
@@ -168,7 +168,7 @@ const ManageUsers = () => {
                     <h3>{username}</h3>
                   </div>
                   <div className="col-lg-4 text-right">
-                    <NavLink to="/Users" className="btn btn-secondary">
+                    <NavLink to="/admin/gazelle/Users" className="btn btn-secondary">
                       Cancel
                     </NavLink>
                     <button

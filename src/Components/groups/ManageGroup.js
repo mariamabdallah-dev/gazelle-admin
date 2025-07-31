@@ -357,7 +357,7 @@ const ManageGroup = () => {
         res.json().then((id) => {
           if (res.ok) {
             toast.success("Added successfully");
-            navigate(`/Groups/${id}`);
+            navigate(`/admin/gazelle/Groups/${id}`);
             // assign cats & brands
             fetch(`${Variables.API_URL}Group/AssignCategoriesToGroup/${id}`, {
               method: "POST",
@@ -391,7 +391,7 @@ const ManageGroup = () => {
         res.json().then((msg) => {
           if (res.ok) {
             toast.success("Updated successfully");
-            navigate("/Groups");
+            navigate("/admin/gazelle/Groups");
             fetch(
               `${Variables.API_URL}Group/AssignCategoriesToGroup/${GroupID}`,
               {
@@ -448,7 +448,7 @@ const ManageGroup = () => {
                 Home <AiOutlineRight />
               </li>
               <li>
-                <Link to="/Menu">
+                <Link to="/admin/gazelle/Menu">
                   Groups <AiOutlineRight />
                 </Link>
               </li>
@@ -464,7 +464,7 @@ const ManageGroup = () => {
                 {/* Actions */}
                 <div className="row mb-3">
                   <div className="col-12 text-end">
-                    <NavLink to="/Groups" className="btn btn-secondary">
+                    <NavLink to="/admin/gazelle/Groups" className="btn btn-secondary">
                       Cancel
                     </NavLink>
                     <button

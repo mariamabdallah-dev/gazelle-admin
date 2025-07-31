@@ -178,156 +178,221 @@ const AppRoutes = (props) => {
     <Routes>
       <Route path="*" element={<NotFound />} />
       <Route path="/" element={<Dashboard />} />
+      <Route path="/admin/gazelle" element={<Dashboard />} />
 
       {permissions.Categories && (
-        <Route path="Category" element={<ListCategory />} />
+        <Route path="/admin/gazelle/Category" element={<ListCategory />} />
       )}
 
       {permissions.Categories && permissions.ManageCategory && (
-        <Route path="Category/:CategoryID" element={<ManageCategory />} />
+        <Route
+          path="/admin/gazelle/Category/:CategoryID"
+          element={<ManageCategory />}
+        />
       )}
 
       {permissions.Products && (
-        <Route path="Products" element={<ListProducts />} />
+        <Route path="/admin/gazelle/Products" element={<ListProducts />} />
       )}
       {permissions.Products && permissions.ManageProduct && (
-        <Route path="Products/:ProductID" element={<ManageProducts />} />
+        <Route
+          path="/admin/gazelle/Products/:ProductID"
+          element={<ManageProducts />}
+        />
       )}
 
       {permissions.Customers && (
-        <Route path="/Customers" element={<ListCustomers />} />
+        <Route path="/admin/gazelle/Customers" element={<ListCustomers />} />
       )}
       {permissions.Brands && <Route path="Brand" element={<Brands />} />}
       {permissions.Brands && permissions.ManageBrand && (
-        <Route path="Brand/:BrandID" element={<ManageBrand />} />
+        <Route path="/admin/gazelle/Brand/:BrandID" element={<ManageBrand />} />
       )}
       {permissions.Attributes && (
-        <Route path="Attributes" element={<ListAttributes />} />
+        <Route path="/admin/gazelle/Attributes" element={<ListAttributes />} />
       )}
 
       {permissions.Attributes && permissions.ManageAttribute && (
-        <Route path="Attributes/:AttributeID" element={<ManageAttributes />} />
+        <Route
+          path="/admin/gazelle/Attributes/:AttributeID"
+          element={<ManageAttributes />}
+        />
       )}
       {permissions.AttributeValues && (
         <Route
-          path="Attributes/Value/:AttributeID"
+          path="/admin/gazelle/Attributes/Value/:AttributeID"
           element={<ManageAttributesValues />}
         />
       )}
-      {permissions.Settings && <Route path="Settings" element={<Settings />} />}
-      {permissions.Users && <Route path="Users" element={<ListUsers />} />}
+      {permissions.Settings && (
+        <Route path="/admin/gazelle/Settings" element={<Settings />} />
+      )}
+      {permissions.Users && (
+        <Route path="/admin/gazelle/Users" element={<ListUsers />} />
+      )}
       {permissions.ManageUser && (
-        <Route path="Users/:UserID" element={<ManageUsers />} />
+        <Route path="/admin/gazelle/Users/:UserID" element={<ManageUsers />} />
       )}
-      {permissions.Tags && <Route path="Tags" element={<ListTags />} />}
+      {permissions.Tags && (
+        <Route path="/admin/gazelle/Tags" element={<ListTags />} />
+      )}
       {permissions.ManageTag && (
-        <Route path="Tags/:TagsID" element={<ManageTags />} />
+        <Route path="/admin/gazelle/Tags/:TagsID" element={<ManageTags />} />
       )}
-      {permissions.Media && <Route path="Media" element={<ListMedia />} />}
+      {permissions.Media && (
+        <Route path="/admin/gazelle/Media" element={<ListMedia />} />
+      )}
       {permissions.UploadMedia && (
-        <Route path="Media/:MediaID" element={<AddMedia />} />
+        <Route path="/admin/gazelle/Media/:MediaID" element={<AddMedia />} />
       )}
 
-      {permissions.Pages && <Route path="Pages" element={<AllPages />} />}
+      {permissions.Pages && (
+        <Route path="/admin/gazelle/Pages" element={<AllPages />} />
+      )}
 
       {permissions.ManagePage && (
-        <Route path="Pages/:PageID" element={<ManagePages />} />
+        <Route path="/admin/gazelle/Pages/:PageID" element={<ManagePages />} />
       )}
-      {permissions.Menus && <Route path="Menus" element={<AllMenus />} />}
+      {permissions.Menus && (
+        <Route path="/admin/gazelle/Menus" element={<AllMenus />} />
+      )}
       {permissions.ManageMenu && (
-        <Route path="Menus/:MenuID" element={<ManageMenu />} />
+        <Route path="/admin/gazelle/Menus/:MenuID" element={<ManageMenu />} />
       )}
       {permissions.ManageCoupon && (
-        <Route path="Coupons/:CouponID" element={<ManageCoupons />} />
+        <Route
+          path="/admin/gazelle/Coupons/:CouponID"
+          element={<ManageCoupons />}
+        />
       )}
-      {permissions.Coupons && <Route path="/Coupons" element={<Coupons />} />}
+      {permissions.Coupons && (
+        <Route path="/admin/gazelle/Coupons" element={<Coupons />} />
+      )}
       {permissions.Sliders && (
-        <Route path="Sliders" element={<ListSliders />} />
+        <Route path="/admin/gazelle/Sliders" element={<ListSliders />} />
       )}
       {permissions.Sliders && (
-        <Route path="Sliders/:SliderID" element={<ManageSlider />} />
+        <Route
+          path="/admin/gazelle/Sliders/:SliderID"
+          element={<ManageSlider />}
+        />
       )}
-      {permissions.Slides && <Route path="Slides" element={<AllSlides />} />}
       {permissions.Slides && (
-        <Route path="Slides/:SlideID" element={<ManageSlide />} />
+        <Route path="/admin/gazelle/Slides" element={<AllSlides />} />
+      )}
+      {permissions.Slides && (
+        <Route
+          path="/admin/gazelle/Slides/:SlideID"
+          element={<ManageSlide />}
+        />
       )}
       {permissions.Widgets && (
-        <Route path="/Widgets" element={<AllWidgets />} />
+        <Route path="/admin/gazelle/Widgets" element={<AllWidgets />} />
       )}
       {permissions.ManageWidget && (
-        <Route path="/Widgets/:WidgetID" element={<ManageWidget />} />
+        <Route
+          path="/admin/gazelle/Widgets/:WidgetID"
+          element={<ManageWidget />}
+        />
       )}
       {permissions.CustomerDetails && (
-        <Route path="/ViewCustomer/:CustomerId" element={<CustomerDetails />} />
+        <Route
+          path="/admin/gazelle/ViewCustomer/:CustomerId"
+          element={<CustomerDetails />}
+        />
       )}
-      {permissions.Roles && <Route path="/Roles" element={<ListRoles />} />}
+      {permissions.Roles && (
+        <Route path="/admin/gazelle/Roles" element={<ListRoles />} />
+      )}
       {permissions.ManageRole && (
-        <Route path="/Roles/:RoleID" element={<ManageRole />} />
+        <Route path="/admin/gazelle/Roles/:RoleID" element={<ManageRole />} />
       )}
-      {permissions.Groups && <Route path="/Groups" element={<Groups />} />}
+      {permissions.Groups && (
+        <Route path="/admin/gazelle/Groups" element={<Groups />} />
+      )}
       {permissions.ManageGroup && (
-        <Route path="/Groups/:GroupID" element={<ManageGroup />} />
+        <Route
+          path="/admin/gazelle/Groups/:GroupID"
+          element={<ManageGroup />}
+        />
       )}
       {permissions.CouponGroups && (
-        <Route path="/CouponGroups" element={<CouponGroups />} />
+        <Route path="/admin/gazelle/CouponGroups" element={<CouponGroups />} />
       )}
       {permissions.ManageCouponGroup && (
         <Route
-          path="/CouponGroups/:CouponGroupID"
+          path="/admin/gazelle/CouponGroups/:CouponGroupID"
           element={<ManageCouponGroup />}
         />
       )}
-      {permissions.Orders && <Route path="/Orders" element={<ListOrder />} />}
       {permissions.Orders && (
-        <Route path="/Orders/Order/:OrderId" element={<ListOrder />} />
+        <Route path="/admin/gazelle/Orders" element={<ListOrder />} />
       )}
       {permissions.Orders && (
-        <Route path="/OrderLogs" element={<AuditOrderLogs />} />
+        <Route
+          path="/admin/gazelle/Orders/Order/:OrderId"
+          element={<ListOrder />}
+        />
+      )}
+      {permissions.Orders && (
+        <Route path="/admin/gazelle/OrderLogs" element={<AuditOrderLogs />} />
       )}
 
       {permissions.PriceRules && (
-        <Route path="/PriceRules" element={<CartPriceRules />} />
+        <Route path="/admin/gazelle/PriceRules" element={<CartPriceRules />} />
       )}
 
       {permissions.ManagePriceRule && (
-        <Route path="/PriceRules/:ID" element={<ManageCartPriceRule />} />
+        <Route
+          path="/admin/gazelle/PriceRules/:ID"
+          element={<ManageCartPriceRule />}
+        />
       )}
 
       {permissions.Materials && (
-        <Route path="/Materials" element={<Materials />} />
+        <Route path="/admin/gazelle/Materials" element={<Materials />} />
       )}
       {permissions.ManageMaterial && (
-        <Route path="/Materials/:MaterialID" element={<ManageMaterial />} />
+        <Route
+          path="/admin/gazelle/Materials/:MaterialID"
+          element={<ManageMaterial />}
+        />
       )}
-      {permissions.Smtp && <Route path="/Smtps" element={<ManageSmtp />} />}
-      {permissions.SizeCharts && (
-        <Route exact path="/size-chart" element={<ListSizeChart />} />
+      {permissions.Smtp && (
+        <Route path="/admin/gazelle/Smtps" element={<ManageSmtp />} />
       )}
       {permissions.SizeCharts && (
         <Route
           exact
-          path="/universal-size-chart/category"
+          path="/admin/gazelle/size-chart"
+          element={<ListSizeChart />}
+        />
+      )}
+      {permissions.SizeCharts && (
+        <Route
+          exact
+          path="/admin/gazelle/universal-size-chart/category"
           element={<ListCategoriesForSizeChart />}
         />
       )}
       {permissions.SizeCharts && (
         <Route
           exact
-          path="/size-chart/category"
+          path="/admin/gazelle/size-chart/category"
           element={<ListCategoriesForSizeChart />}
         />
       )}
       {permissions.SizeCharts && (
         <Route
           exact
-          path="/size-chart/brand"
+          path="/admin/gazelle/size-chart/brand"
           element={<ListBrandsForSizeChart />}
         />
       )}
       {permissions.ManageSizeChart && (
         <Route
           exact
-          path="/size-chart/:sizechartid/brand/:brandid"
+          path="/admin/gazelle/size-chart/:sizechartid/brand/:brandid"
           element={<ManageSizeChart />}
         />
       )}
@@ -335,22 +400,22 @@ const AppRoutes = (props) => {
       {permissions.ManageSizeChart && (
         <Route
           exact
-          path="/universal-size-chart/:sizechartid/category/:categoryid"
+          path="/admin/gazelle/universal-size-chart/:sizechartid/category/:categoryid"
           element={<ManageUniversalSizeChart />}
         />
       )}
       {permissions.Measurements && (
-        <Route path="/Measurements" element={<Measurements />} />
+        <Route path="/admin/gazelle/Measurements" element={<Measurements />} />
       )}
       {permissions.ManageMeasurement && (
         <Route
-          path="/Measurements/:MeasurementID"
+          path="/admin/gazelle/Measurements/:MeasurementID"
           element={<ManageMeasurement />}
         />
       )}
       {permissions.Notification && (
         <Route
-          path="/notification"
+          path="/admin/gazelle/notification"
           element={
             <ListNotification
               notifications={props.notifications}
@@ -360,31 +425,35 @@ const AppRoutes = (props) => {
         />
       )}
       {permissions.Contents && (
-        <Route path="/Contents" element={<Contents />} />
+        <Route path="/admin/gazelle/Contents" element={<Contents />} />
       )}
       {permissions.ManageContent && (
-        <Route path="/Contents/:ContentID" element={<ManageContent />} />
+        <Route
+          path="/admin/gazelle/Contents/:ContentID"
+          element={<ManageContent />}
+        />
       )}
       {permissions.Countries && (
-        <Route path="/Countries" element={<Countries />} />
+        <Route path="/admin/gazelle/Countries" element={<Countries />} />
       )}
       {permissions.ManageCountry && (
-        <Route path="/Countries/:CountryCode" element={<ManageCountry />} />
+        <Route
+          path="/admin/gazelle/Countries/:CountryCode"
+          element={<ManageCountry />}
+        />
       )}
-      {
-        permissions.Settings && (
-          <Route path="/Senders" element={<SendersList />} />
-        )
-      }
-          {
-        permissions.Settings && (
-          <Route path="/Senders/:SenderID" element={<ManageSenders />} />
-        )
-      }
-          {
-        permissions.Settings && (
-          <Route
-          path="/ContactUs"
+      {permissions.Settings && (
+        <Route path="/admin/gazelle/Senders" element={<SendersList />} />
+      )}
+      {permissions.Settings && (
+        <Route
+          path="/admin/gazelle/Senders/:SenderID"
+          element={<ManageSenders />}
+        />
+      )}
+      {permissions.Settings && (
+        <Route
+          path="/admin/gazelle/ContactUs"
           element={
             <ContactUs
               contactUs={props.contactUs}
@@ -392,12 +461,7 @@ const AppRoutes = (props) => {
             />
           }
         />
-        )
-      }
-      
-     
-
-     
+      )}
     </Routes>
   );
 };

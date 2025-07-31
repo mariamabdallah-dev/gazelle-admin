@@ -167,7 +167,7 @@ const ManageUniversalSizeChart = () => {
       } else {
         let result = await response.json();
         toast.success("Successfully added");
-        navigate("/size-chart");
+        navigate("/admin/gazelle/size-chart");
       }
     }
   };
@@ -268,7 +268,7 @@ const ManageUniversalSizeChart = () => {
       } else {
         response = await response.json();
         toast.success("Successfully updated");
-        navigate("/size-chart");
+        navigate("/admin/gazelle/size-chart");
       }
     }
   };
@@ -359,8 +359,8 @@ const ManageUniversalSizeChart = () => {
               <li>Home <AiOutlineRight /></li>
               <li><Link to={
                 parseInt(url.sizechartid) === 0
-                  ? "/universal-size-chart/category"
-                  : "/size-chart"
+                  ? "/admin/gazelle/universal-size-chart/category"
+                  : "/admin/gazelle/size-chart"
               }>Size Chart <AiOutlineRight /></Link></li>
               <li>Manage Universal Size Chart</li>
             </ul>
@@ -383,8 +383,8 @@ const ManageUniversalSizeChart = () => {
                       className="btn btn-secondary"
                       to={
                         parseInt(url.sizechartid) === 0
-                          ? "/universal-size-chart/category"
-                          : "/size-chart"
+                          ? "/admin/gazelle/universal-size-chart/category"
+                          : "/admin/gazelle/size-chart"
                       }
                     >
                       Back
@@ -593,7 +593,7 @@ const ManageUniversalSizeChart = () => {
                       There is no assigned measurements or sizes to this
                       category{" "}
                       <NavLink
-                        to={"/Category/" + url.categoryid}
+                        to={"/admin/gazelle/Category/" + url.categoryid}
                         className="icon"
                       >
                         {" "}

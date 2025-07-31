@@ -68,7 +68,7 @@ const Countries = () => {
             name: 'Options',
             selector: row => <div>
                 {permissions.PublishCountry && (<button className="btn btn-outline-secondary btn-sm" onClick={() => TooglePublishCountry(row.CountryId)}>{row.IsPublished ? <BiHide /> : <BiShowAlt />} </button>)}
-                {permissions.ManageCountry && (<NavLink to={"/Countries/" + row.CountryCode} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>)}
+                {permissions.ManageCountry && (<NavLink to={"/admin/gazelle/Countries/" + row.CountryCode} className="btn btn-outline-warning btn-sm ms-2" ><BiEdit /></NavLink>)}
 
             </div>,
         }
