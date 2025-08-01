@@ -48,6 +48,7 @@ function App() {
       setPermissions(Util.decrypt(localStorage.getItem("Permissions")));
       setIsAuthenticated(true);
     } else {
+      localStorage.clear()
       setIsAuthenticated(false);
     }
   };

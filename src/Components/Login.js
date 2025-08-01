@@ -101,8 +101,9 @@ function Login({ setToken, isAuthenticated, setIsAuthenticated }) {
         }),
       });
       let result = await response.json();
-      //case of success
+        localStorage.clear()
       if (response.status === 200) {
+      
         localStorage.setItem("Email", Util.encrypt(result.Email));
         localStorage.setItem("LoginToken", Util.encrypt(result.LoginToken));
         localStorage.setItem("Permissions", Util.encrypt(result.Permissions));
