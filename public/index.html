@@ -30,7 +30,19 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-  <title>Gazelle | Admin Portal </title>
+  <!-- <title>Gazelle | Admin Portal </title> -->
+   <script>
+  (function () {
+    var activeProject = localStorage.getItem("active_project");
+
+    if (activeProject === "rasha") {
+      document.title = "Rasha | Admin Portal";
+    } else if (activeProject === "gazelle") {
+      document.title = "Gazelle | Admin Portal";
+  
+    }
+  })();
+</script>
 </head>
 
 <body>

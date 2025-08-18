@@ -6,7 +6,7 @@ import SelectProjectPage from "./Variations/SelectProjectPage";
 import PublicRoutes from "./Variations/PublicRoutes";
 import SideBar from "./Variations/SideBar";
 import SideBar2 from "./Variations/SideBar2";
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Util from "./Classes/Util";
 import { Variables } from "./Variations/Variations";
@@ -53,60 +53,7 @@ function App() {
     }
   };
 
-  const GetNotifications = async () => {
-    let offset = new Date().getTimezoneOffset(),
-      date = "",
-      newDate = "";
-    const response = await fetch(
-      Variables.API_URL + "Notification/GetNotificationsWithTypes/" + offset,
-      {
-        method: "GET",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          "Access-Control-Allow-Origin": Variables.API_URL,
-        },
-      }
-    );
-    let result = await response.json();
-    setNotifications(result);
-    if (
-      newNotifications.current.length != 0 &&
-      result.length !== newNotifications.current.length
-    )
-      SendNotification(result, result.length - newNotifications.current.length);
-    newNotifications.current = result;
-    setTimeout(() => {
-      GetNotifications();
-    }, 7000);
-  };
-  const GetContactUs = async () => {
-    let offset = new Date().getTimezoneOffset(),
-      date = "",
-      newDate = "";
-    const response = await fetch(
-      Variables.API_URL + "Notification/GetContactUsMessages/" + offset,
-      {
-        method: "GET",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          "Access-Control-Allow-Origin": Variables.API_URL,
-        },
-      }
-    );
-    let result = await response.json();
-    setContactUs(result);
-    if (
-      newContactUs.current.length != 0 &&
-      result.length !== newContactUs.current.length
-    )
-      SendContactUs(result, result.length - newContactUs.current.length);
-    newContactUs.current = result;
-    setTimeout(() => {
-      GetContactUs();
-    }, 10000);
-  };
+ 
 
   const SendNotification = (Notifications, Length) => {
     for (let index = 0; index < Length; index++) {
@@ -129,6 +76,56 @@ function App() {
     }
   };
   useEffect(() => {
+     const GetNotifications = async () => {
+    let offset = new Date().getTimezoneOffset();
+    const response = await fetch(
+      Variables.API_URL + "Notification/GetNotificationsWithTypes/" + offset,
+      {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Origin": Variables.API_URL,
+        },
+      }
+    );
+    let result = await response.json();
+    setNotifications(result);
+    if (
+      newNotifications.current.length !== 0 &&
+      result.length !== newNotifications.current.length
+    )
+      SendNotification(result, result.length - newNotifications.current.length);
+    newNotifications.current = result;
+    setTimeout(() => {
+      GetNotifications();
+    }, 7000);
+  };
+  const GetContactUs = async () => {
+    let offset = new Date().getTimezoneOffset();
+    const response = await fetch(
+      Variables.API_URL + "Notification/GetContactUsMessages/" + offset,
+      {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Origin": Variables.API_URL,
+        },
+      }
+    );
+    let result = await response.json();
+    setContactUs(result);
+    if (
+      newContactUs.current.length !== 0 &&
+      result.length !== newContactUs.current.length
+    )
+      SendContactUs(result, result.length - newContactUs.current.length);
+    newContactUs.current = result;
+    setTimeout(() => {
+      GetContactUs();
+    }, 10000);
+  };
     if ("Email" in localStorage && "LoginToken" in localStorage) {
       CheckLoginToken();
       GetNotifications();
@@ -144,7 +141,7 @@ useEffect(() => {
 }, [isAuthenticated]);
 
   return (
-    <div className="App">
+    <div className="App rasha-admin">
       <BrowserRouter>
         {isAuthenticated === true && project === "gazelle" && (
           <React.Fragment>

@@ -1,461 +1,88 @@
-import React, { useEffect, useState } from "react";
-import Util from "../Classes/Util";
-import Dashboard from "../Components/Dashboard";
-import ListCategory from "../Components/Category/ListCategory";
-import ManageCategory from "../Components/Category/ManageCategory";
-import ListProducts from "../Components/Products/ListProducts";
-import ManageProducts from "../Components/Products/ManageProducts";
-import ListAttributes from "../Components/Attributes/ListAttributes";
-import ManageAttributes from "../Components/Attributes/ManageAttributes";
-import ManageAttributesValues from "../Components/Attributes/ManageAttributesValues";
-import Settings from "../Components/Settings/Settings";
-import ListUsers from "../Components/Settings/ListUsers";
-import ManageUsers from "../Components/Settings/ManageUsers";
-import ListMedia from "../Components/Media/ListMedia";
-import AddMedia from "../Components/Media/AddMedia";
+import React from "react";
+import ListCategory from "../Rasha/Category/ListCategory";
+import ManageCategory from "../Rasha/Category/ManageCategory";
+import ListProducts from "../Rasha/Products/ListProducts";
+import ManageProducts from "../Rasha/Products/ManageProducts";
 import NotFound from "../Components/NotFound";
-import Brands from "../Components/Brands/ListBrands";
-import ManageBrand from "../Components/Brands/ManageBrands";
 import { Route, Routes } from "react-router-dom";
-import ListTags from "../Components/Tags/ListTags";
-import ManageTags from "../Components/Tags/ManageTags";
-import ListCustomers from "../Components/Customers/ListCustomers";
-import AllPages from "../Components/Pages/AllPages";
-import ManagePages from "../Components/Pages/ManagePages";
-import AllMenus from "../Components/Menus/AllMenus";
-import ManageMenu from "../Components/Menus/ManageMenu";
-import ListSliders from "../Components/Slider/ListSliders";
-import ManageSlider from "../Components/Slider/ManageSlider";
-import AllSlides from "../Components/Slides/AllSlides";
-import ManageSlide from "../Components/Slides/ManageSlide";
-import AllWidgets from "../Components/Widgets/AllWidgets";
-import ManageWidget from "../Components/Widgets/ManageWidget";
-import CustomerDetails from "../Components/Customers/CustomerDetails";
-import ListRoles from "../Components/Settings/Roles/ListRoles";
-import ManageRole from "../Components/Settings/Roles/ManageRole";
-import Groups from "../Components/groups/Groups";
-import ManageGroup from "../Components/groups/ManageGroup";
-import ManageCoupons from "../Components/Coupon/ManageCoupons";
-import Coupons from "../Components/Coupon/Coupons";
-import CouponGroups from "../Components/Coupon/CouponGroups";
-import ManageCouponGroup from "../Components/Coupon/ManageCouponGroup";
-import ListOrder from "../Components/Orders/ListOrder";
-import CartPriceRules from "../Components/Cart Price Rule/CartPriceRules";
-import ManageCartPriceRule from "../Components/Cart Price Rule/ManageCartPriceRule";
-import SendersList from "../Components/Shipment Sender Detail/SendersList";
-import ManageSenders from "../Components/Shipment Sender Detail/ManageSenders";
-import Materials from "../Components/Material/Materials";
-import ManageMaterial from "../Components/Material/ManageMaterial";
-import ManageSmtp from "../Components/SMTP/ManageSmtp";
-import ListSizeChart from "../Components/SizeChart/ListSizeChart";
-import ManageUniversalSizeChart from "../Components/SizeChart/ManageUniversalSizeChart";
-import ListCategoriesForSizeChart from "../Components/SizeChart/ListCategoriesForSizeChart";
-import Measurements from "../Components/Measurment/Measurements";
-import ManageMeasurement from "../Components/Measurment/ManageMeasurement";
-import ManageSizeChart from "../Components/SizeChart/ManageSizeChart";
-import ListNotification from "../Components/Notification/ListNotification";
-import Contents from "../Components/Content/Contents";
-import ManageContent from "../Components/Content/ManageContent";
-import Countries from "../Components/Country/Countries";
-import ManageCountry from "../Components/Country/ManageCountry";
-import ContactUs from "../Components/Notification/ContactUs";
-import ListBrandsForSizeChart from "../Components/SizeChart/ListBrandsForSizeChart";
-import AuditOrderLogs from "../Components/AuditOrderLog/AuditOrderLogs";
-// import Login from "../Components/Login";
+import AllPages from "../Rasha/Pages/AllPages";
+import AllSlides from "../Rasha/Slides/AllSlides";
+import ManageSlide from "../Rasha/Slides/ManageSlide";
+import AllWidgets from "../Rasha/Widgets/AllWidgets";
+import ManageWidget from "../Rasha/Widgets/ManageWidget";
+import AllContent from "../Rasha/Content/AllContent";
+import ManageContent from "../Rasha/Content/ManageContent";
+import ListImageCarousel from "../Rasha/ImageCarousel/ListImageCarousel";
+import ManageImageCarousel from "../Rasha/ImageCarousel/ManageImageCarousel";
+import ListVideos from "../Rasha/Video/ListVideos";
+import ManageVideos from "../Rasha/Video/ManageVideos";
+import ListBlog from "../Rasha/Blog/ListBlog";
+import ManageBlog from "../Rasha/Blog/ManageBlog";
 const AppRoutes2 = (props) => {
-  const [permissions, setPermissions] = useState({
-    AttributeValues: true,
-    Attributes: true,
-    Brands: true,
-    Categories: true,
-    Contents: true,
-    Countries: true,
-    CouponGroups: true,
-    Coupons: true,
-    CustomerDetails: true,
-    Customers: true,
-    Dashboard: true,
-    DeleteAttribute: true,
-    DeleteAttributeValue: true,
-    DeleteBrand: true,
-    DeleteCategory: true,
-    DeleteContent: true,
-    DeleteCoupon: true,
-    DeleteCouponGroup: true,
-    DeleteGroup: true,
-    DeleteMaterial: true,
-    DeleteMeasurement: true,
-    DeleteMedia: true,
-    DeleteMenu: true,
-    DeleteNotification: true,
-    DeletePage: true,
-    DeletePriceRule: true,
-    DeleteProduct: true,
-    DeleteSizeChart: true,
-    DeleteTag: true,
-    DeleteUser: true,
-    EnableRole: true,
-    Groups: true,
-    IncludeAttribute: true,
-    IsEnabled: true,
-    LockCustomer: true,
-    LockUser: true,
-    ManageAddressBook: true,
-    ManageAttribute: true,
-    ManageAttributeValue: true,
-    ManageBrand: true,
-    ManageCategory: true,
-    ManageContent: true,
-    ManageCountry: true,
-    ManageCoupon: true,
-    ManageCouponGroup: true,
-    ManageGroup: true,
-    ManageMaterial: true,
-    ManageMeasurement: true,
-    ManageMenu: true,
-    ManageOrder: true,
-    ManagePage: true,
-    ManagePriceRule: true,
-    ManageProduct: true,
-    ManageRole: true,
-    ManageSizeChart: true,
-    ManageSlide: true,
-    ManageSlider: true,
-    ManageTag: true,
-    ManageUser: true,
-    ManageWidget: true,
-    Materials: true,
-    Measurements: true,
-    Media: true,
-    Menus: true,
-    Notification: true,
-    NotificationMarkAs: true,
-    Orders: true,
-    Pages: true,
-    PriceRules: true,
-    Products: true,
-    PublishAttribute: true,
-    PublishAttributeValue: true,
-    PublishBrand: true,
-    PublishCategory: true,
-    PublishContent: true,
-    PublishCountry: true,
-    PublishCoupon: true,
-    PublishCouponGroup: true,
-    PublishGroup: true,
-    PublishMaterial: true,
-    PublishMeasurement: true,
-    PublishMenu: true,
-    PublishPage: true,
-    PublishPriceRule: true,
-    PublishProduct: true,
-    PublishSizeChart: true,
-    PublishSlide: true,
-    PublishSlider: true,
-    PublishTag: true,
-    PublishWidget: true,
-    ReadNotification: true,
-    RestoreNotification: true,
-    Roles: true,
-    SetInStock: true,
-    SetOnBackorder: true,
-    SetOutOfStock: true,
-    Settings: true,
-    SizeCharts: true,
-    Sliders: true,
-    Slides: true,
-    Smtp: true,
-    StarNotification: true,
-    Tags: true,
-    UploadMedia: true,
-    Users: true,
-    Widgets: true,
-  });
-  useEffect(() => {
-    setPermissions(Util.decrypt(localStorage.getItem("Permissions")));
-  }, []);
+
   return (
     <Routes>
       <Route path="*" element={<NotFound />} />
-      <Route path="/" element={<Dashboard />} />
-      <Route path="/admin/rasha" element={<Dashboard />} />
+      <Route path="/" element={<AllPages />} />
+      <Route path="/admin/rasha" element={<AllPages />} />
 
-      {permissions.Categories && (
+    
         <Route path="/admin/rasha/Category" element={<ListCategory />} />
-      )}
+     
 
-      {permissions.Categories && permissions.ManageCategory && (
         <Route
           path="/admin/rasha/Category/:CategoryID"
           element={<ManageCategory />}
         />
-      )}
-
-      {permissions.Products && (
+     
         <Route path="/admin/rasha/Products" element={<ListProducts />} />
-      )}
-      {permissions.Products && permissions.ManageProduct && (
+     
         <Route
           path="/admin/rasha/Products/:ProductID"
           element={<ManageProducts />}
-        />
-      )}
+        />   
 
-      {permissions.Customers && (
-        <Route path="/admin/rasha/Customers" element={<ListCustomers />} />
-      )}
-      {permissions.Brands && <Route path="Brand" element={<Brands />} />}
-      {permissions.Brands && permissions.ManageBrand && (
-        <Route path="/admin/rasha/Brand/:BrandID" element={<ManageBrand />} />
-      )}
-      {permissions.Attributes && (
-        <Route path="/admin/rasha/Attributes" element={<ListAttributes />} />
-      )}
-
-      {permissions.Attributes && permissions.ManageAttribute && (
-        <Route
-          path="/admin/rasha/Attributes/:AttributeID"
-          element={<ManageAttributes />}
-        />
-      )}
-      {permissions.AttributeValues && (
-        <Route
-          path="/admin/rasha/Attributes/Value/:AttributeID"
-          element={<ManageAttributesValues />}
-        />
-      )}
-      {permissions.Settings && (
-        <Route path="/admin/rasha/Settings" element={<Settings />} />
-      )}
-      {permissions.Users && (
-        <Route path="/admin/rasha/Users" element={<ListUsers />} />
-      )}
-      {permissions.ManageUser && (
-        <Route path="/admin/rasha/Users/:UserID" element={<ManageUsers />} />
-      )}
-      {permissions.Tags && (
-        <Route path="/admin/rasha/Tags" element={<ListTags />} />
-      )}
-      {permissions.ManageTag && (
-        <Route path="/admin/rasha/Tags/:TagsID" element={<ManageTags />} />
-      )}
-      {permissions.Media && (
-        <Route path="/admin/rasha/Media" element={<ListMedia />} />
-      )}
-      {permissions.UploadMedia && (
-        <Route path="/admin/rasha/Media/:MediaID" element={<AddMedia />} />
-      )}
-
-      {permissions.Pages && (
         <Route path="/admin/rasha/Pages" element={<AllPages />} />
-      )}
-
-      {permissions.ManagePage && (
-        <Route path="/admin/rasha/Pages/:PageID" element={<ManagePages />} />
-      )}
-      {permissions.Menus && (
-        <Route path="/admin/rasha/Menus" element={<AllMenus />} />
-      )}
-      {permissions.ManageMenu && (
-        <Route path="/admin/rasha/Menus/:MenuID" element={<ManageMenu />} />
-      )}
-      {permissions.ManageCoupon && (
-        <Route
-          path="/admin/rasha/Coupons/:CouponID"
-          element={<ManageCoupons />}
-        />
-      )}
-      {permissions.Coupons && (
-        <Route path="/admin/rasha/Coupons" element={<Coupons />} />
-      )}
-      {permissions.Sliders && (
-        <Route path="/admin/rasha/Sliders" element={<ListSliders />} />
-      )}
-      {permissions.Sliders && (
-        <Route
-          path="/admin/rasha/Sliders/:SliderID"
-          element={<ManageSlider />}
-        />
-      )}
-      {permissions.Slides && (
+ 
         <Route path="/admin/rasha/Slides" element={<AllSlides />} />
-      )}
-      {permissions.Slides && (
+
         <Route path="/admin/rasha/Slides/:SlideID" element={<ManageSlide />} />
-      )}
-      {permissions.Widgets && (
+    
         <Route path="/admin/rasha/Widgets" element={<AllWidgets />} />
-      )}
-      {permissions.ManageWidget && (
+  
         <Route
-          path="/admin/rasha/Widgets/:WidgetID"
+          path="/admin/rasha/Widgets/:widgetId"
           element={<ManageWidget />}
         />
-      )}
-      {permissions.CustomerDetails && (
+    
+        <Route path="/admin/rasha/Contents" element={<AllContent />} />
+   
         <Route
-          path="/admin/rasha/ViewCustomer/:CustomerId"
-          element={<CustomerDetails />}
-        />
-      )}
-      {permissions.Roles && (
-        <Route path="/admin/rasha/Roles" element={<ListRoles />} />
-      )}
-      {permissions.ManageRole && (
-        <Route path="/admin/rasha/Roles/:RoleID" element={<ManageRole />} />
-      )}
-      {permissions.Groups && (
-        <Route path="/admin/rasha/Groups" element={<Groups />} />
-      )}
-      {permissions.ManageGroup && (
-        <Route path="/admin/rasha/Groups/:GroupID" element={<ManageGroup />} />
-      )}
-      {permissions.CouponGroups && (
-        <Route path="/admin/rasha/CouponGroups" element={<CouponGroups />} />
-      )}
-      {permissions.ManageCouponGroup && (
-        <Route
-          path="/admin/rasha/CouponGroups/:CouponGroupID"
-          element={<ManageCouponGroup />}
-        />
-      )}
-      {permissions.Orders && (
-        <Route path="/admin/rasha/Orders" element={<ListOrder />} />
-      )}
-      {permissions.Orders && (
-        <Route
-          path="/admin/rasha/Orders/Order/:OrderId"
-          element={<ListOrder />}
-        />
-      )}
-      {permissions.Orders && (
-        <Route path="/admin/rasha/OrderLogs" element={<AuditOrderLogs />} />
-      )}
-
-      {permissions.PriceRules && (
-        <Route path="/admin/rasha/PriceRules" element={<CartPriceRules />} />
-      )}
-
-      {permissions.ManagePriceRule && (
-        <Route
-          path="/admin/rasha/PriceRules/:ID"
-          element={<ManageCartPriceRule />}
-        />
-      )}
-
-      {permissions.Materials && (
-        <Route path="/admin/rasha/Materials" element={<Materials />} />
-      )}
-      {permissions.ManageMaterial && (
-        <Route
-          path="/admin/rasha/Materials/:MaterialID"
-          element={<ManageMaterial />}
-        />
-      )}
-      {permissions.Smtp && (
-        <Route path="/admin/rasha/Smtps" element={<ManageSmtp />} />
-      )}
-      {permissions.SizeCharts && (
-        <Route
-          exact
-          path="/admin/rasha/size-chart"
-          element={<ListSizeChart />}
-        />
-      )}
-      {permissions.SizeCharts && (
-        <Route
-          exact
-          path="/admin/rasha/universal-size-chart/category"
-          element={<ListCategoriesForSizeChart />}
-        />
-      )}
-      {permissions.SizeCharts && (
-        <Route
-          exact
-          path="/admin/rasha/size-chart/category"
-          element={<ListCategoriesForSizeChart />}
-        />
-      )}
-      {permissions.SizeCharts && (
-        <Route
-          exact
-          path="/admin/rasha/size-chart/brand"
-          element={<ListBrandsForSizeChart />}
-        />
-      )}
-      {permissions.ManageSizeChart && (
-        <Route
-          exact
-          path="/admin/rasha/size-chart/:sizechartid/brand/:brandid"
-          element={<ManageSizeChart />}
-        />
-      )}
-
-      {permissions.ManageSizeChart && (
-        <Route
-          exact
-          path="/admin/rasha/universal-size-chart/:sizechartid/category/:categoryid"
-          element={<ManageUniversalSizeChart />}
-        />
-      )}
-      {permissions.Measurements && (
-        <Route path="/admin/rasha/Measurements" element={<Measurements />} />
-      )}
-      {permissions.ManageMeasurement && (
-        <Route
-          path="/admin/rasha/Measurements/:MeasurementID"
-          element={<ManageMeasurement />}
-        />
-      )}
-      {permissions.Notification && (
-        <Route
-          path="/admin/rasha/notification"
-          element={
-            <ListNotification
-              notifications={props.notifications}
-              setNotifications={props.setNotifications}
-            />
-          }
-        />
-      )}
-      {permissions.Contents && (
-        <Route path="/admin/rasha/Contents" element={<Contents />} />
-      )}
-      {permissions.ManageContent && (
-        <Route
-          path="/admin/rasha/Contents/:ContentID"
+          path="/admin/rasha/Content/:ContentID"
           element={<ManageContent />}
         />
-      )}
-      {permissions.Countries && (
-        <Route path="/admin/rasha/Countries" element={<Countries />} />
-      )}
-      {permissions.ManageCountry && (
+
+        <Route path="/admin/rasha/ImageCarousel" element={<ListImageCarousel />} />
+   
         <Route
-          path="/admin/rasha/Countries/:CountryCode"
-          element={<ManageCountry />}
+          path="/admin/rasha/ImageCarousel/:ImageCarouselID"
+          element={<ManageImageCarousel />}
         />
-      )}
-      {permissions.Settings && (
-        <Route path="/admin/rasha/Senders" element={<SendersList />} />
-      )}
-      {permissions.Settings && (
+
+         <Route path="/admin/rasha/Video" element={<ListVideos />} />
+   
         <Route
-          path="/admin/rasha/Senders/:SenderID"
-          element={<ManageSenders />}
+          path="/admin/rasha/Video/:VideoID"
+          element={<ManageVideos />}
         />
-      )}
-      {permissions.Settings && (
+
+          <Route path="/admin/rasha/Blog" element={<ListBlog />} />
+   
         <Route
-          path="/admin/rasha/ContactUs"
-          element={
-            <ContactUs
-              contactUs={props.contactUs}
-              setContactUs={props.setContactUs}
-            />
-          }
+          path="/admin/rasha/Blog/:BlogID"
+          element={<ManageBlog />}
         />
-      )}
+  
     </Routes>
   );
 };

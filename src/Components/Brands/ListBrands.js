@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { NavLink, Link } from "react-router-dom"
+import { NavLink } from "react-router-dom"
 import DataTable from 'react-data-table-component';
 import { Variables } from "../../Variations/Variations"
 import { BiTrash, BiEdit, BiShowAlt, BiHide } from 'react-icons/bi'
@@ -10,7 +10,6 @@ import { Button, Modal } from "react-bootstrap";
 
 const ListBrands = () => {
   const [listBrands, setBrands] = useState([]);
-  const [filterText, setFilterText] = React.useState('');
   const permissions = Util.decrypt(localStorage.getItem("Permissions"));
   const [show, setShow] = useState(0)
 
@@ -168,7 +167,7 @@ const ListBrands = () => {
               </div> */}
               <div className="card-body">
                 <div className="text-right mb-3">
-                  {permissions.ManageBrand === true ? (<NavLink to='/Brand/0' className="btn btn-primary">New Brand</NavLink>) : null}
+                  {permissions.ManageBrand === true ? (<NavLink to='/admin/gazelle/Brand/0' className="btn btn-primary">New Brand</NavLink>) : null}
                 </div>
                 <div className="portalTable">
                   <DataTable

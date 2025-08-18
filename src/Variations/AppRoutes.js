@@ -204,7 +204,7 @@ const AppRoutes = (props) => {
       {permissions.Customers && (
         <Route path="/admin/gazelle/Customers" element={<ListCustomers />} />
       )}
-      {permissions.Brands && <Route path="Brand" element={<Brands />} />}
+      {permissions.Brands && <Route path="/admin/gazelle/Brand" element={<Brands />} />}
       {permissions.Brands && permissions.ManageBrand && (
         <Route path="/admin/gazelle/Brand/:BrandID" element={<ManageBrand />} />
       )}

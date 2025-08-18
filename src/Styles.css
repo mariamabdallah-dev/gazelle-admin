@@ -3,6 +3,7 @@
   --lightPink: var(--asidePink);
   --darkPink: #932c7e;
   --asidePink: #da0035;
+  --rashaasidePink:#f8c49d;
   --lightGreyColor: #f2f2f2;
   --midGreyColor: #bebebe;
   --middarkGreyColor: #9e9e9e;
@@ -454,11 +455,21 @@ aside::-webkit-scrollbar-thumb {
   border-radius: 1px;
   -webkit-box-shadow: inset 0 0 6px var(--asidePink);
 }
+.rasha-admin aside::-webkit-scrollbar-thumb {
+  border-radius: 1px;
+  -webkit-box-shadow: inset 0 0 6px var(--rashaasidePink);
+}
 
 .btn-primary {
   color: #fff !important;
   background-color: var(--asidePink) !important;
   border-color: var(--asidePink) !important;
+  margin: 2px;
+}
+.rasha-admin .btn-primary {
+  color: #fff !important;
+  background-color: var(--rashaasidePink) !important;
+  border-color: var(--rashaasidePink) !important;
   margin: 2px;
 }
 .btn-primary:focus {
@@ -470,6 +481,12 @@ aside::-webkit-scrollbar-thumb {
 }
 .configure {
   color: var(--asidePink) !important;
+}
+.rasha-admin .btn-primary:hover {
+  background-color: var(--rashaasidePink) !important;
+}
+.rasha-admin .configure {
+  color: var(--rashaasidePink) !important;
 }
 
 .plusSideBar {
@@ -510,6 +527,14 @@ aside::-webkit-scrollbar-thumb {
   color: var(--asidePink) !important;
   border-color: var(--asidePink) !important;
 }
+.rasha-admin .btn-outline-primary {
+  color: var(--rashaasidePink) !important;
+  border-color: var(--rashaasidePink) !important;
+}
+.rasha-admin .btn-outline-primary:hover {
+  color: var(--rashaasidePink) !important;
+  border-color: var(--rashaasidePink) !important;
+}
 .btn-outline-primary:focus {
   outline: none !important;
   box-shadow: none !important;
@@ -549,6 +574,44 @@ a {
 .btn-link:hover {
   font-weight: 400;
   color: var(--asidePink) !important;
+  text-decoration: underline;
+  background-color: transparent;
+}
+
+/* rasha */
+.rasha-admin .form-control:focus {
+  outline: var(--rashaasidePink) !important;
+  box-shadow: var(--rashaasidePink) !important;
+}
+
+.rasha-admin .bg-sis {
+  --bs-bg-opacity: 1;
+  background-color: var(--rashaasidePink) !important;
+}
+.rasha-admin .text-primary {
+  background-color: var(--rashaasidePink) !important;
+}
+.rasha-admin .chip {
+  padding: 4px 10px;
+  background: var(--rashaasidePink) !important;
+  margin-right: 5px;
+  margin-bottom: 5px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  line-height: 19px;
+  color: #fff;
+}
+
+.rasha-admin .btn-link {
+  font-weight: 400;
+  color: var(--rashaasidePink) !important;
+  text-decoration: underline;
+}
+.rasha-admin .btn-link:hover {
+  font-weight: 400;
+  color: var(--rashaasidePink) !important;
   text-decoration: underline;
   background-color: transparent;
 }
@@ -687,9 +750,16 @@ page-item.active .page-link {
 }
 
 .loginBox .logo {
-  width: 190px;
+  /* width: 190px; */
+  width: 147px;
   /* height: 100px; */
 }
+.loginBox .logo.gazelle{
+  position: absolute;
+    top: 35%;
+    left: 0;
+}
+
 .LoginBackground {
   height: 100vh;
   /* background: rgb(255,173,221);
@@ -934,6 +1004,10 @@ page-item.active .page-link {
   background:var(--asidePink);
   border-radius: 8px 8px 0 0;
 }
+.rasha-admin .portalTable .rdt_TableHeadRow {
+  background:var(--rashaasidePink);
+  border-radius: 8px 8px 0 0;
+}
 .portalTable .rdt_TableCol_Sortable {
   display: block;
   height: 20px;
@@ -1082,4 +1156,23 @@ input[type=number] {
 }
 .switch-Span{
       color: #000 !important;
+}
+.rasha-admin aside ul li:first-child{
+      position: relative;
+    margin-bottom: 0px;
+    height: 100px;
+}
+.rasha-admin aside ul li a .logo{
+  width: 30%;
+    position: absolute;
+    top: 5%;
+    left: 30%;
+}
+
+.rasha-admin .rightSide h5{
+  color: #f8c49d !important;
+}
+.published-check {
+  text-align:center;
+  margin-top: 52px !important;
 }

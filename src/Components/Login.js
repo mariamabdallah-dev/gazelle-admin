@@ -7,6 +7,7 @@ import { Variables } from "../Variations/Variations";
 import { useNavigate, Link } from "react-router-dom";
 import Util from "../Classes/Util";
 import logo from '../Images/Logo.png'
+import BlackLogo from "../Images/Black-Logo.png"
 
 async function loginUser(credentials) {
   const URL = Variables.API_URL + "User/UserLogin";
@@ -81,7 +82,6 @@ function Login({ setToken, isAuthenticated, setIsAuthenticated }) {
   //     setisVerified(true);
   //   }
 
-  ////////////////////////////////////////////////////////////////
 
   const Login = async (e) => {
     
@@ -130,8 +130,11 @@ function Login({ setToken, isAuthenticated, setIsAuthenticated }) {
         <div className="col-12">
           <div className="loginBox emounAya">
             <div className="row">
-              <div className="col-12 text-center">
-                <img src={logo} alt="SIS Brand" className="mb-2 logo" />
+              <div className="col-6 text-center position-relative">
+                <img src={logo} alt="Gazelle" className="mb-2 logo gazelle" />
+              </div>
+                 <div className="col-6 text-center">
+                <img src={BlackLogo} alt="Rasha" className="mb-2 logo" />
               </div>
             </div>
             <div className="row">

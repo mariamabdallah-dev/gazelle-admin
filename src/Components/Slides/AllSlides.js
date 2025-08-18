@@ -97,7 +97,7 @@ const AllSlides = () => {
                             </div> */}
                             <div className="card-body">
                                 <div className="text-end mb-3">
-                                    {permissions.ManageSlide === true ? (<NavLink to='/Slides/0' className='btn btn-primary'>Add Slide</NavLink>) : null}
+                                    {permissions.ManageSlide === true ? (<NavLink to='/admin/gazelle/Slides/0' className='btn btn-primary'>Add Slide</NavLink>) : null}
                                 </div>
                                 <div className="portalTable">
                                     <DataTable
