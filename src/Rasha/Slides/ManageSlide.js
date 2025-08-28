@@ -24,12 +24,12 @@ const ManageSlide = () => {
   const [buttonTextAr, setButtonTextAr] = useState("");
 
   const [widgetId, setWidgetId] = useState(null); // number|null
-  const [styleId, setStyleId] = useState(null); // 1 or 2
+  const [styleId, setStyleId] = useState(null); // 1, 2, or 3
 
   // ---- Widgets for select ----
   const [widgets, setWidgets] = useState([]);
   const widgetOptions = (Array.isArray(widgets) ? widgets : [])
-    .filter((w) => parseInt(w.WidgetTypeId) === 2) // keep if Slides are type 1
+    .filter((w) => parseInt(w.WidgetTypeId) === 2)
     .map((w) => ({
       value: Number(w.Id),
       label: w.DisplayName ?? w.Name ?? String(w.Id),
@@ -50,6 +50,17 @@ const ManageSlide = () => {
   const fileInputRef = useRef(null);
   const isBlank = (v) => typeof v !== "string" || v.trim() === "";
 
+  // ---- Derived UI visibility from styleId ----
+  const styleNum = Number(styleId) || null;
+  const hideAllTextAndBtnForStyle2 = styleNum === 2;
+  const hideOnlyTextLine2ForStyle3 = styleNum === 3;
+
+  // Convenience flags
+  const showTextLine1Blocks = !hideAllTextAndBtnForStyle2; // shown for styles 1 & 3
+  const showTextLine2Blocks = !hideAllTextAndBtnForStyle2 && !hideOnlyTextLine2ForStyle3; // shown only for style 1
+  const showButtonBlocks = !hideAllTextAndBtnForStyle2; // shown for styles 1 & 3
+  const showRedirectUrl = !hideAllTextAndBtnForStyle2; // shown for styles 1 & 3
+
   // ---- Loaders ----
   async function loadWidgets() {
     try {
@@ -66,7 +77,6 @@ const ManageSlide = () => {
       const res = await fetch(`${Variables.API_URL}Rasha/Slide/Get/${slideIdNum}`);
       if (!res.ok) return;
       const data = await res.json();
-      // Accept 'Slide' wrapper or root; accept camelCase & PascalCase
       const s = data?.Slide ?? data ?? {};
 
       setName(s.name ?? s.Name ?? "");
@@ -112,7 +122,6 @@ const ManageSlide = () => {
     }
 
     const formdata = new FormData();
-    // Backend expects "Images" and returns array; keep as-is per your current API.
     formdata.append("Images", file);
 
     try {
@@ -121,7 +130,6 @@ const ManageSlide = () => {
         { method: "POST", body: formdata, redirect: "follow" }
       );
       const result = await response.json();
-      // Assuming result is like ["relative/path.webp"]
       setImageUrl(result?.[0] ?? "");
     } catch (error) {
       console.error(error);
@@ -135,22 +143,6 @@ const ManageSlide = () => {
       toast.error("Name is required");
       return false;
     }
-    if (isBlank(textLine1)) {
-      toast.error("Text Line 1 is required");
-      return false;
-    }
-    if (isBlank(textLine2)) {
-      toast.error("Text Line 2 is required");
-      return false;
-    }
-    if (isBlank(buttonText)) {
-      toast.error("Button Text is required");
-      return false;
-    }
-    if (isBlank(redirectUrl)) {
-      toast.error("Redirect URL is required");
-      return false;
-    }
     if (isBlank(imageUrl)) {
       toast.error("Image is required (upload an image)");
       return false;
@@ -159,20 +151,8 @@ const ManageSlide = () => {
       toast.error("Widget is required");
       return false;
     }
-    if (!styleId || ![1, 2].includes(Number(styleId))) {
-      toast.error("Style is required (choose Style 1 or Style 2)");
-      return false;
-    }
-    if (isBlank(textLine1Ar)) {
-      toast.error("Text Line 1 (Arabic) is required");
-      return false;
-    }
-    if (isBlank(textLine2Ar)) {
-      toast.error("Text Line 2 (Arabic) is required");
-      return false;
-    }
-    if (isBlank(buttonTextAr)) {
-      toast.error("Button Text (Arabic) is required");
+    if (!styleId || ![1, 2, 3].includes(Number(styleId))) {
+      toast.error("Style is required (choose Style 1, Style 2, or Style 3)");
       return false;
     }
     return true;
@@ -310,96 +290,96 @@ const ManageSlide = () => {
                   </div>
 
                   {/* Text lines (EN) */}
-                  <div className="col-lg-6">
-                    <label className="mb-2">
-                      Text Line 1 <span className="required">*</span>
-                    </label>
-                    <input
-                      id="textLine1"
-                      className="form-control"
-                      value={textLine1}
-                      onChange={(e) => setTextLine1(e.target.value)}
-                      placeholder="Heading line"
-                    />
-                  </div>
-                  <div className="col-lg-6">
-                    <label className="mb-2">
-                      Text Line 2 <span className="required">*</span>
-                    </label>
-                    <input
-                      id="textLine2"
-                      className="form-control"
-                      value={textLine2}
-                      onChange={(e) => setTextLine2(e.target.value)}
-                      placeholder="Subheading line"
-                    />
-                  </div>
+                  {showTextLine1Blocks && (
+                    <div className="col-lg-6">
+                      <label className="mb-2">Text Line 1</label>
+                      <input
+                        id="textLine1"
+                        className="form-control"
+                        value={textLine1}
+                        onChange={(e) => setTextLine1(e.target.value)}
+                        placeholder="Heading line"
+                      />
+                    </div>
+                  )}
+                  {showTextLine2Blocks && (
+                    <div className="col-lg-6">
+                      <label className="mb-2">Text Line 2</label>
+                      <input
+                        id="textLine2"
+                        className="form-control"
+                        value={textLine2}
+                        onChange={(e) => setTextLine2(e.target.value)}
+                        placeholder="Subheading line"
+                      />
+                    </div>
+                  )}
 
                   {/* Text lines (AR) */}
-                  <div className="col-lg-6">
-                    <label className="mb-2">
-                      Text Line 1 (Arabic) <span className="required">*</span>
-                    </label>
-                    <input
-                      id="textLine1Ar"
-                      className="form-control"
-                      value={textLine1Ar}
-                      onChange={(e) => setTextLine1Ar(e.target.value)}
-                      placeholder="النص الأول"
-                    />
-                  </div>
-                  <div className="col-lg-6">
-                    <label className="mb-2">
-                      Text Line 2 (Arabic) <span className="required">*</span>
-                    </label>
-                    <input
-                      id="textLine2Ar"
-                      className="form-control"
-                      value={textLine2Ar}
-                      onChange={(e) => setTextLine2Ar(e.target.value)}
-                      placeholder="النص الثاني"
-                    />
-                  </div>
+                  {showTextLine1Blocks && (
+                    <div className="col-lg-6">
+                      <label className="mb-2">Text Line 1 (Arabic)</label>
+                      <input
+                        id="textLine1Ar"
+                        className="form-control"
+                        value={textLine1Ar}
+                        onChange={(e) => setTextLine1Ar(e.target.value)}
+                        placeholder="النص الأول"
+                      />
+                    </div>
+                  )}
+                  {showTextLine2Blocks && (
+                    <div className="col-lg-6">
+                      <label className="mb-2">Text Line 2 (Arabic)</label>
+                      <input
+                        id="textLine2Ar"
+                        className="form-control"
+                        value={textLine2Ar}
+                        onChange={(e) => setTextLine2Ar(e.target.value)}
+                        placeholder="النص الثاني"
+                      />
+                    </div>
+                  )}
 
                   {/* Button text (EN/AR) */}
-                  <div className="col-lg-6">
-                    <label className="mb-2">
-                      Button Text <span className="required">*</span>
-                    </label>
-                    <input
-                      id="buttonText"
-                      className="form-control"
-                      value={buttonText}
-                      onChange={(e) => setButtonText(e.target.value)}
-                      placeholder="e.g., Learn more"
-                    />
-                  </div>
-                  <div className="col-lg-6">
-                    <label className="mb-2">
-                      Button Text (Arabic) <span className="required">*</span>
-                    </label>
-                    <input
-                      id="buttonTextAr"
-                      className="form-control"
-                      value={buttonTextAr}
-                      onChange={(e) => setButtonTextAr(e.target.value)}
-                      placeholder="نص الزر"
-                    />
-                  </div>
+                  {showButtonBlocks && (
+                    <div className="col-lg-6">
+                      <label className="mb-2">Button Text</label>
+                      <input
+                        id="buttonText"
+                        className="form-control"
+                        value={buttonText}
+                        onChange={(e) => setButtonText(e.target.value)}
+                        placeholder="e.g., Learn more"
+                      />
+                    </div>
+                  )}
+                  {showButtonBlocks && (
+                    <div className="col-lg-6">
+                      <label className="mb-2">Button Text (Arabic)</label>
+                      <input
+                        id="buttonTextAr"
+                        className="form-control"
+                        value={buttonTextAr}
+                        onChange={(e) => setButtonTextAr(e.target.value)}
+                        placeholder="نص الزر"
+                      />
+                    </div>
+                  )}
 
                   {/* Redirect URL */}
-                  <div className="col-lg-12">
-                    <label className="mb-2">
-                      Redirect URL <span className="required">*</span>
-                    </label>
-                    <input
-                      id="redirectUrl"
-                      className="form-control"
-                      value={redirectUrl}
-                      onChange={(e) => setRedirectUrl(e.target.value)}
-                      placeholder="redirect Url"
-                    />
-                  </div>
+                  {showRedirectUrl && (
+                    <div className="col-lg-12">
+                      <label className="mb-2">Redirect URL</label>
+                      <input
+                        id="redirectUrl"
+                        className="form-control"
+                        value={redirectUrl}
+                        onChange={(e) => setRedirectUrl(e.target.value)}
+                        placeholder="redirect Url"
+                      />
+                    </div>
+                  )}
 
                   {/* Image uploader */}
                   <div className="col-lg-6">

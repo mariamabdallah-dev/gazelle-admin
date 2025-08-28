@@ -108,14 +108,21 @@ const ListImageCarousel = () => {
       const listItems = await res.json();
       console.log(listItems);
 
-      const flat = (listItems || []).map((x) => ({
-        Id: x?.ImageCarousel?.Id ?? 0,
-        Title: x?.ImageCarousel?.Title ?? "",
-        Name: x?.WidgetDetails?.Name ?? "",
-        IsPublished: !!x?.ImageCarousel?.IsPublished,
-        Image: x?.ImageCarousel?.ImageUrl1 ?? "",
-        _raw: x,
-      }));
+     const flat = (listItems || []).map((x) => {
+  const ic = x?.ImageCarousel ?? {};
+  const img1 = ic.ImageUrl1 ?? ic.imageUrl1 ?? "";
+  const img2 = ic.ImageUrl2 ?? ic.imageUrl2 ?? "";
+
+  return ({
+    Id: ic.Id ?? 0,
+    Title: ic.Title ?? ic.title ?? "",
+    Name: x?.WidgetDetails?.Name ?? "",
+    IsPublished: !!ic.IsPublished,
+    // If ImageUrl1 doesn't exist or is empty, use ImageUrl2
+    Image: (img1 || "").trim() || img2 || "",
+    _raw: x,
+  });
+});
 
       setRows(flat);
     } catch (e) {

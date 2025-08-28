@@ -17,7 +17,7 @@ const ListVideos = () => {
         },
         {
             name: 'Video Name',
-            selector: row => row.Name,
+            selector: row => row.Title,
             sortable: true,
         },
         {

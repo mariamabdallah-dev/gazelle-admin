@@ -25,20 +25,17 @@ const ManageImageCarousel = () => {
   const [imageText3, setImageText3] = useState("");
   const [imageText3Ar, setImageText3Ar] = useState("");
 
-  const [buttonUrl, setButtonUrl] = useState("");
-  const [buttonText, setButtonText] = useState("");
-  const [buttonTextAr, setButtonTextAr] = useState("");
 
-  const [buttonUrl1, setButtonUrl1] = useState("");
-  const [buttonUrl2, setButtonUrl2] = useState("");
-  const [buttonUrl3, setButtonUrl3] = useState("");
+  const [buttonUrl1, setButtonUrl1] = useState("");    // Text 1 button (Design 2)
+  const [buttonUrl2, setButtonUrl2] = useState("");    // Image 2 button (Design 2)
+  const [buttonUrl3, setButtonUrl3] = useState("");    // Image 3 button (Design 2)
 
-  const [buttonText1, setButtonText1] = useState("");
-  const [buttonText1Ar, setButtonText1Ar] = useState("");
-  const [buttonText2, setButtonText2] = useState("");
-  const [buttonText2Ar, setButtonText2Ar] = useState("");
-  const [buttonText3, setButtonText3] = useState("");
-  const [buttonText3Ar, setButtonText3Ar] = useState("");
+  const [buttonText1, setButtonText1] = useState("");      // Text 1 EN
+  const [buttonText1Ar, setButtonText1Ar] = useState("");  // Text 1 AR
+  const [buttonText2, setButtonText2] = useState("");      // Img 2 EN
+  const [buttonText2Ar, setButtonText2Ar] = useState("");  // Img 2 AR
+  const [buttonText3, setButtonText3] = useState("");      // Img 3 EN
+  const [buttonText3Ar, setButtonText3Ar] = useState("");  // Img 3 AR
 
   const [typeId, setTypeId] = useState(null); // 1 or 2
   const [isPublished, setIsPublished] = useState(false);
@@ -68,6 +65,40 @@ const ManageImageCarousel = () => {
   const fileInput2Ref = useRef(null);
   const fileInput3Ref = useRef(null);
   const isBlank = (v) => typeof v !== "string" || v.trim() === "";
+
+  // ---- Derived flags ----
+  const isDesign1 = Number(typeId) === 1; // Beauty
+  const isDesign2 = Number(typeId) === 2; // Blogs
+
+  // ---- Clear unused fields on design change ----
+  useEffect(() => {
+    if (isDesign1) {
+      // Use images 1,2,3 + GLOBAL button; clear per-item fields
+      setImageText1("");
+      setImageText1Ar("");
+      setButtonUrl1("");
+      setButtonText1("");
+      setButtonText1Ar("");
+
+      setImageText2("");
+      setImageText2Ar("");
+      setButtonUrl2("");
+      setButtonText2("");
+      setButtonText2Ar("");
+
+      setImageText3("");
+      setImageText3Ar("");
+      setButtonUrl3("");
+      setButtonText3("");
+      setButtonText3Ar("");
+      // Keep imageUrl1/2/3 and global button
+    } else if (isDesign2) {
+      // No global button in D2; no Image 1
+      setImageUrl1("");
+      // Keep Text1 + Img2/Img3 + their captions/buttons
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [typeId]);
 
   // ---- Loaders ----
   async function loadWidgets() {
@@ -102,10 +133,6 @@ const ManageImageCarousel = () => {
       setImageText2Ar(s.imageText2Ar ?? s.ImageText2Ar ?? "");
       setImageText3(s.imageText3 ?? s.ImageText3 ?? "");
       setImageText3Ar(s.imageText3Ar ?? s.ImageText3Ar ?? "");
-
-      setButtonUrl(s.buttonUrl ?? s.ButtonUrl ?? "");
-      setButtonText(s.buttonText ?? s.ButtonText ?? "");
-      setButtonTextAr(s.buttonTextAr ?? s.ButtonTextAr ?? "");
 
       setButtonUrl1(s.buttonUrl1 ?? s.ButtonUrl1 ?? "");
       setButtonUrl2(s.buttonUrl2 ?? s.ButtonUrl2 ?? "");
@@ -145,7 +172,6 @@ const ManageImageCarousel = () => {
       return;
     }
     const formdata = new FormData();
-    // Backend expects "Images" and returns array; keep as-is.
     formdata.append("Images", file);
     try {
       const response = await fetch(
@@ -167,65 +193,37 @@ const ManageImageCarousel = () => {
     e.target.value = "";
   };
 
-  // ---- Validation (one-by-one toasts) ----
+  // ---- Validation (per design) ----
   function isValid() {
-    if (isBlank(title)) {
-      toast.error("Title is required");
-      return false;
-    }
-    if (isBlank(titleAr)) {
-      toast.error("Title (Arabic) is required");
-      return false;
-    }
-    if (!widgetId || Number(widgetId) <= 0) {
-      toast.error("Widget is required");
-      return false;
-    }
+    if (isBlank(title)) { toast.error("Title is required"); return false; }
+    if (isBlank(titleAr)) { toast.error("Title (Arabic) is required"); return false; }
+    if (!widgetId || Number(widgetId) <= 0) { toast.error("Widget is required"); return false; }
     if (!typeId || ![1, 2].includes(Number(typeId))) {
       toast.error("Design is required (choose Design 1 or Design 2)");
       return false;
     }
 
-    // Require all three images for a carousel
-    if (isBlank(imageUrl1)) {
-      toast.error("Image 1 is required");
-      return false;
-    }
-    if (isBlank(imageUrl2)) {
-      toast.error("Image 2 is required");
-      return false;
-    }
-    if (isBlank(imageUrl3)) {
-      toast.error("Image 3 is required");
-      return false;
+    if (isDesign1) {
+      // D1: three images + global button
+      if (isBlank(imageUrl1)) { toast.error("Image 1 is required"); return false; }
+      if (isBlank(imageUrl2)) { toast.error("Image 2 is required"); return false; }
+      if (isBlank(imageUrl3)) { toast.error("Image 3 is required"); return false; }
+
+  
+
+      return true;
     }
 
-    // Global CTA
-    if (isBlank(buttonText)) {
-      toast.error("Global Button Text is required");
-      return false;
-    }
-    if (isBlank(buttonTextAr)) {
-      toast.error("Global Button Text (Arabic) is required");
-      return false;
-    }
-    if (isBlank(buttonUrl)) {
-      toast.error("Global Button URL is required");
-      return false;
-    }
-
-    // Per-image text & buttons (keep strict to avoid partials)
+    // D2: Text1 (+button) + Image2 (caption+button) + Image3 (caption+button)
     if (isBlank(imageText1) || isBlank(imageText1Ar)) {
-      toast.error("Image 1 text (EN & AR) is required");
+      toast.error("Text 1 (EN & AR) is required");
       return false;
     }
-    if (isBlank(buttonUrl1) || isBlank(buttonText1) || isBlank(buttonText1Ar)) {
-      toast.error("Image 1 button URL/Text (EN & AR) is required");
-      return false;
-    }
+    
 
+    if (isBlank(imageUrl2)) { toast.error("Image 2 is required"); return false; }
     if (isBlank(imageText2) || isBlank(imageText2Ar)) {
-      toast.error("Image 2 text (EN & AR) is required");
+      toast.error("Image 2 caption (EN & AR) is required");
       return false;
     }
     if (isBlank(buttonUrl2) || isBlank(buttonText2) || isBlank(buttonText2Ar)) {
@@ -233,8 +231,9 @@ const ManageImageCarousel = () => {
       return false;
     }
 
+    if (isBlank(imageUrl3)) { toast.error("Image 3 is required"); return false; }
     if (isBlank(imageText3) || isBlank(imageText3Ar)) {
-      toast.error("Image 3 text (EN & AR) is required");
+      toast.error("Image 3 caption (EN & AR) is required");
       return false;
     }
     if (isBlank(buttonUrl3) || isBlank(buttonText3) || isBlank(buttonText3Ar)) {
@@ -251,68 +250,38 @@ const ManageImageCarousel = () => {
     if (!isValid()) return;
 
     try {
-      let payload
-      if(parseInt(imageCarouselIdNum) === 0){
- payload = {
-        imageUrl1,
-        imageUrl2,
-        imageUrl3,
-        title,
-        titleAr,
-        buttonUrl,
-        buttonText,
-        buttonTextAr,
-        typeId: Number(typeId),
-        imageText1,
-        imageText1Ar,
-        imageText2,
-        imageText2Ar,
-        imageText3,
-        imageText3Ar,
-        buttonUrl1,
-        buttonUrl2,
-        buttonUrl3,
-        buttonText1,
-        buttonText1Ar,
-        buttonText2,
-        buttonText2Ar,
-        buttonText3,
-        buttonText3Ar,
-        isPublished,
-        widgetId: Number(widgetId),
-      };
-      }else{
-         payload = {
-        id: imageCarouselIdNum,
-        imageUrl1,
-        imageUrl2,
-        imageUrl3,
-        title,
-        titleAr,
-        buttonUrl,
-        buttonText,
-        buttonTextAr,
-        typeId: Number(typeId),
-        imageText1,
-        imageText1Ar,
-        imageText2,
-        imageText2Ar,
-        imageText3,
-        imageText3Ar,
-        buttonUrl1,
-        buttonUrl2,
-        buttonUrl3,
-        buttonText1,
-        buttonText1Ar,
-        buttonText2,
-        buttonText2Ar,
-        buttonText3,
-        buttonText3Ar,
-        isPublished,
-        widgetId: Number(widgetId),
-      };
-      }
-      
+      const payload = (parseInt(imageCarouselIdNum) === 0)
+        ? {
+            imageUrl1, imageUrl2, imageUrl3,
+            title, titleAr,
+            buttonUrl:"", buttonText:"", buttonTextAr:"",    // used only in D1
+            typeId: Number(typeId),
+            imageText1, imageText1Ar,
+            imageText2, imageText2Ar,
+            imageText3, imageText3Ar,
+            buttonUrl1, buttonUrl2, buttonUrl3,
+            buttonText1, buttonText1Ar,
+            buttonText2, buttonText2Ar,
+            buttonText3, buttonText3Ar,
+            isPublished,
+            widgetId: Number(widgetId),
+          }
+        : {
+            id: imageCarouselIdNum,
+            imageUrl1, imageUrl2, imageUrl3,
+            title, titleAr,
+            buttonUrl:"", buttonText:"", buttonTextAr:"",    // used only in D1
+            typeId: Number(typeId),
+            imageText1, imageText1Ar,
+            imageText2, imageText2Ar,
+            imageText3, imageText3Ar,
+            buttonUrl1, buttonUrl2, buttonUrl3,
+            buttonText1, buttonText1Ar,
+            buttonText2, buttonText2Ar,
+            buttonText3, buttonText3Ar,
+            isPublished,
+            widgetId: Number(widgetId),
+          };
 
       const res = await fetch(`${Variables.API_URL}Rasha/ImageCarousel/Upsert`, {
         method: "POST",
@@ -344,9 +313,7 @@ const ManageImageCarousel = () => {
               {imageCarouselIdNum === 0 ? "Add" : `Manage ${title || "Image Carousel"}`} Image Carousel
             </h2>
             <ul className="portalPath">
-              <li>
-                Home <AiOutlineRight />
-              </li>
+              <li>Home <AiOutlineRight /></li>
               <li>
                 <Link to="/admin/rasha/ImageCarousel">
                   ImageCarousel <AiOutlineRight />
@@ -382,7 +349,7 @@ const ManageImageCarousel = () => {
                       className="form-control"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
-                      placeholder="Carousel title"
+                      placeholder="Section title"
                     />
                   </div>
                   <div className="col-lg-6">
@@ -394,7 +361,7 @@ const ManageImageCarousel = () => {
                       className="form-control"
                       value={titleAr}
                       onChange={(e) => setTitleAr(e.target.value)}
-                      placeholder="عنوان "
+                      placeholder="العنوان"
                     />
                   </div>
 
@@ -407,10 +374,7 @@ const ManageImageCarousel = () => {
                       checked={isPublished}
                       onChange={(e) => setIsPublished(e.target.checked)}
                     />
-                    &nbsp;
-                    <label className="form-check-label" htmlFor="publish">
-                      Publish
-                    </label>
+                    &nbsp;<label className="form-check-label" htmlFor="publish">Publish</label>
                   </div>
 
                   {/* Widget select */}
@@ -441,296 +405,251 @@ const ManageImageCarousel = () => {
                     />
                   </div>
 
-                  {/* Global Button */}
-                  <div className="col-lg-6">
-                    <label className="mb-2">
-                      Global Button Text <span className="required">*</span>
-                    </label>
-                    <input
-                      id="buttonText"
-                      className="form-control"
-                      value={buttonText}
-                      onChange={(e) => setButtonText(e.target.value)}
-                      placeholder="e.g., Shop now"
-                    />
-                  </div>
-                  <div className="col-lg-6">
-                    <label className="mb-2">
-                      Global Button Text (Arabic) <span className="required">*</span>
-                    </label>
-                    <input
-                      id="buttonTextAr"
-                      className="form-control"
-                      value={buttonTextAr}
-                      onChange={(e) => setButtonTextAr(e.target.value)}
-                      placeholder="نص الزر العام"
-                    />
-                  </div>
-                  <div className="col-lg-12">
-                    <label className="mb-2">
-                      Global Button URL <span className="required">*</span>
-                    </label>
-                    <input
-                      id="buttonUrl"
-                      className="form-control"
-                      value={buttonUrl}
-                      onChange={(e) => setButtonUrl(e.target.value)}
-                      placeholder="button Url"
-                    />
-                  </div>
+                 
 
-                  {/* Image 1 block */}
+                  {/* ----- Blocks start ----- */}
                   <div className="col-12"><hr /></div>
-                  <div className="col-12"><h5>Image 1</h5></div>
-                  <div className="col-lg-6">
-                    <label className="mb-2">Image 1 (max 2MB)</label>
-                    <input
-                      ref={fileInput1Ref}
-                      type="file"
-                      accept="image/*"
-                      className="form-control"
-                      onChange={onFileInputChange(setImageUrl1)}
-                    />
-                    {imageUrl1 && (
-                      <div className="mt-2">
-                        <img
-                          src={Variables.API_PUBLISHED + imageUrl1}
-                          alt="img1"
-                          style={{ maxWidth: "100%", maxHeight: 200, display: "block" }}
-                        />
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-outline-danger mt-2"
-                          onClick={() => setImageUrl1("")}
-                        >
-                          Remove Image 1
-                        </button>
-                        <small className="text-muted d-block mt-2">URL: {imageUrl1}</small>
-                      </div>
-                    )}
-                  </div>
-                  <div className="col-lg-6">
-                    <label className="mb-2">
-                      Image 1 Text (EN) <span className="required">*</span>
-                    </label>
-                    <input
-                      className="form-control mb-3"
-                      value={imageText1}
-                      onChange={(e) => setImageText1(e.target.value)}
-                      placeholder="Caption for image 1"
-                    />
-                    <label className="mb-2">
-                      Image 1 Text (AR) <span className="required">*</span>
-                    </label>
-                    <input
-                      className="form-control mb-3"
-                      value={imageText1Ar}
-                      onChange={(e) => setImageText1Ar(e.target.value)}
-                      placeholder="نص الصورة ١"
-                    />
-                    <label className="mb-2">
-                      Image 1 Button URL <span className="required">*</span>
-                    </label>
-                    <input
-                      className="form-control mb-3"
-                      value={buttonUrl1}
-                      onChange={(e) => setButtonUrl1(e.target.value)}
-                      placeholder="button Url"
-                    />
-                    <div className="row">
-                      <div className="col-6">
-                        <label className="mb-2">
-                          Image 1 Button Text <span className="required">*</span>
-                        </label>
-                        <input
-                          className="form-control"
-                          value={buttonText1}
-                          onChange={(e) => setButtonText1(e.target.value)}
-                          placeholder="View"
-                        />
-                      </div>
-                      <div className="col-6">
-                        <label className="mb-2">
-                          Image 1 Button Text (AR) <span className="required">*</span>
-                        </label>
-                        <input
-                          className="form-control"
-                          value={buttonText1Ar}
-                          onChange={(e) => setButtonText1Ar(e.target.value)}
-                          placeholder="عرض"
-                        />
-                      </div>
-                    </div>
-                  </div>
 
-                  {/* Image 2 block */}
-                  <div className="col-12"><hr /></div>
-                  <div className="col-12"><h5>Image 2</h5></div>
-                  <div className="col-lg-6">
-                    <label className="mb-2">Image 2 (max 2MB)</label>
-                    <input
-                      ref={fileInput2Ref}
-                      type="file"
-                      accept="image/*"
-                      className="form-control"
-                      onChange={onFileInputChange(setImageUrl2)}
-                    />
-                    {imageUrl2 && (
-                      <div className="mt-2">
-                        <img
-                          src={Variables.API_PUBLISHED + imageUrl2}
-                          alt="img2"
-                          style={{ maxWidth: "100%", maxHeight: 200, display: "block" }}
-                        />
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-outline-danger mt-2"
-                          onClick={() => setImageUrl2("")}
-                        >
-                          Remove Image 2
-                        </button>
-                        <small className="text-muted d-block mt-2">URL: {imageUrl2}</small>
-                      </div>
-                    )}
-                  </div>
-                  <div className="col-lg-6">
-                    <label className="mb-2">
-                      Image 2 Text (EN) <span className="required">*</span>
-                    </label>
-                    <input
-                      className="form-control mb-3"
-                      value={imageText2}
-                      onChange={(e) => setImageText2(e.target.value)}
-                      placeholder="Caption for image 2"
-                    />
-                    <label className="mb-2">
-                      Image 2 Text (AR) <span className="required">*</span>
-                    </label>
-                    <input
-                      className="form-control mb-3"
-                      value={imageText2Ar}
-                      onChange={(e) => setImageText2Ar(e.target.value)}
-                      placeholder="نص الصورة ٢"
-                    />
-                    <label className="mb-2">
-                      Image 2 Button URL <span className="required">*</span>
-                    </label>
-                    <input
-                      className="form-control mb-3"
-                      value={buttonUrl2}
-                      onChange={(e) => setButtonUrl2(e.target.value)}
-                      placeholder="button Url"
-                    />
-                    <div className="row">
-                      <div className="col-6">
-                        <label className="mb-2">
-                          Image 2 Button Text <span className="required">*</span>
-                        </label>
+                  {isDesign1 && (
+                    <>
+                      {/* ======= Design 1: Image 1 / 2 / 3 ======= */}
+                      {/* Image 1 */}
+                      <div className="col-12"><h5>Image 1</h5></div>
+                      <div className="col-lg-6">
+                        <label className="mb-2">Image 1 (max 2MB)</label>
                         <input
+                          ref={fileInput1Ref}
+                          type="file"
+                          accept="image/*"
                           className="form-control"
-                          value={buttonText2}
-                          onChange={(e) => setButtonText2(e.target.value)}
-                          placeholder="View"
+                          onChange={onFileInputChange(setImageUrl1)}
                         />
+                        {imageUrl1 && (
+                          <div className="mt-2">
+                            <img src={Variables.API_PUBLISHED + imageUrl1} alt="img1"
+                                 style={{ maxWidth: "100%", maxHeight: 200, display: "block" }} />
+                            <button type="button" className="btn btn-sm btn-outline-danger mt-2"
+                                    onClick={() => setImageUrl1("")}>
+                              Remove Image 1
+                            </button>
+                            <small className="text-muted d-block mt-2">URL: {imageUrl1}</small>
+                          </div>
+                        )}
                       </div>
-                      <div className="col-6">
-                        <label className="mb-2">
-                          Image 2 Button Text (AR) <span className="required">*</span>
-                        </label>
-                        <input
-                          className="form-control"
-                          value={buttonText2Ar}
-                          onChange={(e) => setButtonText2Ar(e.target.value)}
-                          placeholder="عرض"
-                        />
-                      </div>
-                    </div>
-                  </div>
 
-                  {/* Image 3 block */}
-                  <div className="col-12"><hr /></div>
-                  <div className="col-12"><h5>Image 3</h5></div>
-                  <div className="col-lg-6">
-                    <label className="mb-2">Image 3 (max 2MB)</label>
-                    <input
-                      ref={fileInput3Ref}
-                      type="file"
-                      accept="image/*"
-                      className="form-control"
-                      onChange={onFileInputChange(setImageUrl3)}
-                    />
-                    {imageUrl3 && (
-                      <div className="mt-2">
-                        <img
-                          src={Variables.API_PUBLISHED + imageUrl3}
-                          alt="img3"
-                          style={{ maxWidth: "100%", maxHeight: 200, display: "block" }}
-                        />
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-outline-danger mt-2"
-                          onClick={() => setImageUrl3("")}
-                        >
-                          Remove Image 3
-                        </button>
-                        <small className="text-muted d-block mt-2">URL: {imageUrl3}</small>
-                      </div>
-                    )}
-                  </div>
-                  <div className="col-lg-6">
-                    <label className="mb-2">
-                      Image 3 Text (EN) <span className="required">*</span>
-                    </label>
-                    <input
-                      className="form-control mb-3"
-                      value={imageText3}
-                      onChange={(e) => setImageText3(e.target.value)}
-                      placeholder="Caption for image 3"
-                    />
-                    <label className="mb-2">
-                      Image 3 Text (AR) <span className="required">*</span>
-                    </label>
-                    <input
-                      className="form-control mb-3"
-                      value={imageText3Ar}
-                      onChange={(e) => setImageText3Ar(e.target.value)}
-                      placeholder="نص الصورة ٣"
-                    />
-                    <label className="mb-2">
-                      Image 3 Button URL <span className="required">*</span>
-                    </label>
-                    <input
-                      className="form-control mb-3"
-                      value={buttonUrl3}
-                      onChange={(e) => setButtonUrl3(e.target.value)}
-                      placeholder="button Url"
-                    />
-                    <div className="row">
-                      <div className="col-6">
-                        <label className="mb-2">
-                          Image 3 Button Text <span className="required">*</span>
-                        </label>
+                      {/* Image 2 */}
+                      <div className="col-12"><hr /></div>
+                      <div className="col-12"><h5>Image 2</h5></div>
+                      <div className="col-lg-6">
+                        <label className="mb-2">Image 2 (max 2MB)</label>
                         <input
+                          ref={fileInput2Ref}
+                          type="file"
+                          accept="image/*"
                           className="form-control"
-                          value={buttonText3}
-                          onChange={(e) => setButtonText3(e.target.value)}
-                          placeholder="View"
+                          onChange={onFileInputChange(setImageUrl2)}
                         />
+                        {imageUrl2 && (
+                          <div className="mt-2">
+                            <img src={Variables.API_PUBLISHED + imageUrl2} alt="img2"
+                                 style={{ maxWidth: "100%", maxHeight: 200, display: "block" }} />
+                            <button type="button" className="btn btn-sm btn-outline-danger mt-2"
+                                    onClick={() => setImageUrl2("")}>
+                              Remove Image 2
+                            </button>
+                            <small className="text-muted d-block mt-2">URL: {imageUrl2}</small>
+                          </div>
+                        )}
                       </div>
-                      <div className="col-6">
-                        <label className="mb-2">
-                          Image 3 Button Text (AR) <span className="required">*</span>
-                        </label>
-                        <input
-                          className="form-control"
-                          value={buttonText3Ar}
-                          onChange={(e) => setButtonText3Ar(e.target.value)}
-                          placeholder="عرض"
-                        />
-                      </div>
-                    </div>
-                  </div>
 
+                      {/* Image 3 */}
+                      <div className="col-12"><hr /></div>
+                      <div className="col-12"><h5>Image 3</h5></div>
+                      <div className="col-lg-6">
+                        <label className="mb-2">Image 3 (max 2MB)</label>
+                        <input
+                          ref={fileInput3Ref}
+                          type="file"
+                          accept="image/*"
+                          className="form-control"
+                          onChange={onFileInputChange(setImageUrl3)}
+                        />
+                        {imageUrl3 && (
+                          <div className="mt-2">
+                            <img src={Variables.API_PUBLISHED + imageUrl3} alt="img3"
+                                 style={{ maxWidth: "100%", maxHeight: 200, display: "block" }} />
+                            <button type="button" className="btn btn-sm btn-outline-danger mt-2"
+                                    onClick={() => setImageUrl3("")}>
+                              Remove Image 3
+                            </button>
+                            <small className="text-muted d-block mt-2">URL: {imageUrl3}</small>
+                          </div>
+                        )}
+                      </div>
+                    </>
+                  )}
+
+                  {isDesign2 && (
+                    <>
+                      {/* ======= Design 2: Text 1 + Image 2 + Image 3 (with captions/buttons) ======= */}
+                      {/* Text 1 */}
+                      <div className="col-12"><h5>Text 1</h5></div>
+                      <div className="col-lg-6">
+                        <label className="mb-2">Text 1 (EN) <span className="required">*</span></label>
+                        <input
+                          className="form-control mb-3"
+                          value={imageText1}
+                          onChange={(e) => setImageText1(e.target.value)}
+                          placeholder="e.g., Rasha’s Daily Mama Life Blogs"
+                        />
+                        <label className="mb-2">Text 1 (AR) <span className="required">*</span></label>
+                        <input
+                          className="form-control mb-3"
+                          value={imageText1Ar}
+                          onChange={(e) => setImageText1Ar(e.target.value)}
+                          placeholder="عنوان النص ١"
+                        />
+                      </div>
+                    
+
+                      {/* Image 2 + caption/button */}
+                      <div className="col-12"><hr /></div>
+                      <div className="col-12"><h5>Image 2</h5></div>
+                      <div className="col-lg-6">
+                        <label className="mb-2">Image 2 (max 2MB) <span className="required">*</span></label>
+                        <input
+                          ref={fileInput2Ref}
+                          type="file"
+                          accept="image/*"
+                          className="form-control"
+                          onChange={onFileInputChange(setImageUrl2)}
+                        />
+                        {imageUrl2 && (
+                          <div className="mt-2">
+                            <img src={Variables.API_PUBLISHED + imageUrl2} alt="img2"
+                                 style={{ maxWidth: "100%", maxHeight: 200, display: "block" }} />
+                            <button type="button" className="btn btn-sm btn-outline-danger mt-2"
+                                    onClick={() => setImageUrl2("")}>
+                              Remove Image 2
+                            </button>
+                            <small className="text-muted d-block mt-2">URL: {imageUrl2}</small>
+                          </div>
+                        )}
+                      </div>
+                      <div className="col-lg-6">
+                        <label className="mb-2">Image 2 Caption (EN) <span className="required">*</span></label>
+                        <input
+                          className="form-control mb-3"
+                          value={imageText2}
+                          onChange={(e) => setImageText2(e.target.value)}
+                          placeholder="Being a Mom of three"
+                        />
+                        <label className="mb-2">Image 2 Caption (AR) <span className="required">*</span></label>
+                        <input
+                          className="form-control mb-3"
+                          value={imageText2Ar}
+                          onChange={(e) => setImageText2Ar(e.target.value)}
+                          placeholder="أم لثلاثة أطفال"
+                        />
+                        <label className="mb-2">Image 2 Button URL <span className="required">*</span></label>
+                        <input
+                          className="form-control mb-3"
+                          value={buttonUrl2}
+                          onChange={(e) => setButtonUrl2(e.target.value)}
+                          placeholder="https://..."
+                        />
+                        <div className="row">
+                          <div className="col-6">
+                            <label className="mb-2">Image 2 Button Text <span className="required">*</span></label>
+                            <input
+                              className="form-control"
+                              value={buttonText2}
+                              onChange={(e) => setButtonText2(e.target.value)}
+                              placeholder="Read Blog"
+                            />
+                          </div>
+                          <div className="col-6">
+                            <label className="mb-2">Image 2 Button Text (AR) <span className="required">*</span></label>
+                            <input
+                              className="form-control"
+                              value={buttonText2Ar}
+                              onChange={(e) => setButtonText2Ar(e.target.value)}
+                              placeholder="اقرأ المدونة"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Image 3 + caption/button */}
+                      <div className="col-12"><hr /></div>
+                      <div className="col-12"><h5>Image 3</h5></div>
+                      <div className="col-lg-6">
+                        <label className="mb-2">Image 3 (max 2MB) <span className="required">*</span></label>
+                        <input
+                          ref={fileInput3Ref}
+                          type="file"
+                          accept="image/*"
+                          className="form-control"
+                          onChange={onFileInputChange(setImageUrl3)}
+                        />
+                        {imageUrl3 && (
+                          <div className="mt-2">
+                            <img src={Variables.API_PUBLISHED + imageUrl3} alt="img3"
+                                 style={{ maxWidth: "100%", maxHeight: 200, display: "block" }} />
+                            <button type="button" className="btn btn-sm btn-outline-danger mt-2"
+                                    onClick={() => setImageUrl3("")}>
+                              Remove Image 3
+                            </button>
+                            <small className="text-muted d-block mt-2">URL: {imageUrl3}</small>
+                          </div>
+                        )}
+                      </div>
+                      <div className="col-lg-6">
+                        <label className="mb-2">Image 3 Caption (EN) <span className="required">*</span></label>
+                        <input
+                          className="form-control mb-3"
+                          value={imageText3}
+                          onChange={(e) => setImageText3(e.target.value)}
+                          placeholder="Patience is Parenting main Advice"
+                        />
+                        <label className="mb-2">Image 3 Caption (AR) <span className="required">*</span></label>
+                        <input
+                          className="form-control mb-3"
+                          value={imageText3Ar}
+                          onChange={(e) => setImageText3Ar(e.target.value)}
+                          placeholder="الصبر هو نصيحة التربية الأساسية"
+                        />
+                        <label className="mb-2">Image 3 Button URL <span className="required">*</span></label>
+                        <input
+                          className="form-control mb-3"
+                          value={buttonUrl3}
+                          onChange={(e) => setButtonUrl3(e.target.value)}
+                          placeholder="https://..."
+                        />
+                        <div className="row">
+                          <div className="col-6">
+                            <label className="mb-2">Image 3 Button Text <span className="required">*</span></label>
+                            <input
+                              className="form-control"
+                              value={buttonText3}
+                              onChange={(e) => setButtonText3(e.target.value)}
+                              placeholder="Read Blog"
+                            />
+                          </div>
+                          <div className="col-6">
+                            <label className="mb-2">Image 3 Button Text (AR) <span className="required">*</span></label>
+                            <input
+                              className="form-control"
+                              value={buttonText3Ar}
+                              onChange={(e) => setButtonText3Ar(e.target.value)}
+                              placeholder="اقرأ المدونة"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                  {/* ----- Blocks end ----- */}
                 </div>
               </div>
             </div>
