@@ -13,6 +13,7 @@ import {
 } from "react-icons/md";
 import { FaVideo } from "react-icons/fa";
 import { TfiWidgetized } from "react-icons/tfi";
+import { IoIosContacts } from "react-icons/io";
 import {FaBlog } from "react-icons/fa"
 import logo from "../Images/Black-Logo.png";
 
@@ -113,7 +114,14 @@ const SideBar = (props) => {
               <span> Widgets</span>
             </NavLink>
           </li>
-
+<li>
+            <NavLink to="/admin/rasha/Contact">
+              <span className="icon">
+                <IoIosContacts  />
+              </span>
+              <span> Contact Us</span>
+            </NavLink>
+          </li>
           <br />
           <li>
             <button onClick={SwitchAccount} className="button-switch">

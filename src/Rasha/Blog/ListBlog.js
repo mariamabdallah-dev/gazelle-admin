@@ -23,18 +23,21 @@ const ListBlog = () => {
       sortable: true,
       wrap: true,
     },
-      {
-          name: "Image",
-          selector: (row) => (
-            <img
-              alt="preview"
-              src={Variables.API_PUBLISHED + row.Image}
-              style={{ width: "100px", padding: "5px" }}
-            />
-          ),
-          sortable: true,
-          wrap: true,
-        },
+    {
+      name: "Image",
+      selector: (row) =>
+        row.Image && row.Image.trim() !== "" ? (
+          <img
+            alt="preview"
+            src={Variables.API_PUBLISHED + row.Image}
+            style={{ width: "100px", padding: "5px" }}
+          />
+        ) : (
+          "-" // show dash if no image
+        ),
+      sortable: true,
+      wrap: true,
+    },
     {
       name: "Widget Name",
       selector: (row) => row.Name,
@@ -150,10 +153,7 @@ const ListBlog = () => {
             <div className="card">
               <div className="card-body">
                 <div className="col-12 mb-3 text-end">
-                  <NavLink
-                    to="/admin/rasha/Blog/0"
-                    className="btn btn-primary"
-                  >
+                  <NavLink to="/admin/rasha/Blog/0" className="btn btn-primary">
                     Add Blog
                   </NavLink>
                 </div>

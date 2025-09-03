@@ -18,6 +18,10 @@ import ListVideos from "../Rasha/Video/ListVideos";
 import ManageVideos from "../Rasha/Video/ManageVideos";
 import ListBlog from "../Rasha/Blog/ListBlog";
 import ManageBlog from "../Rasha/Blog/ManageBlog";
+import Contact from "../Rasha/Contact/Contact";
+import ContactViewPage  from "../Rasha/Contact/ContactViewPage";
+
+
 const AppRoutes2 = (props) => {
 
   return (
@@ -82,6 +86,10 @@ const AppRoutes2 = (props) => {
           path="/admin/rasha/Blog/:BlogID"
           element={<ManageBlog />}
         />
+
+             <Route path="/admin/rasha/Contact" element={<Contact />} />
+    <Route path="/admin/rasha/Contact/:id" element={<ContactViewPage />} />
+       
   
     </Routes>
   );

@@ -99,18 +99,7 @@ function isValid() {
     toast.error("Body is required");
     return false;
   }
-  if (isBlank(buttonText)) {
-    toast.error("Button Text is required");
-    return false;
-  }
-  if (isBlank(buttonUrl)) {
-    toast.error("Button URL is required");
-    return false;
-  }
-  if (isBlank(imageUrl)) {
-    toast.error("Image is required (upload an image)");
-    return false;
-  }
+
   if (!widgetId || Number(widgetId) <= 0) {
     toast.error("Widget is required");
     return false;
@@ -123,10 +112,7 @@ function isValid() {
     toast.error("Body (Arabic) is required");
     return false;
   }
-  if (isBlank(buttonTextAr)) {
-    toast.error("Button Text (Arabic) is required");
-    return false;
-  }
+ 
 
   return true;
 }
